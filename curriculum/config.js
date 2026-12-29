@@ -20,13 +20,13 @@ const CONFIG = {
 };
 
 const COURSE = {
-  badge: 'Ecosistema Google AI end-to-end',
-  title: 'Padroneggiare NotebookLM, Google AI Studio, Google Colab, Antigravity, Cloud Console e Vertex AI dal dossier alla produzione',
-  audience: "Pensato per chi progetta soluzioni digitali, governa processi aziendali o costruisce applicazioni con gli agenti AI e vuole una bussola rigorosa sull'intero ecosistema Google. L'obiettivo è eliminare la confusione tra strumenti che sembrano sovrapporsi e imparare a incastrarli in una catena pulita: studiare fonti complesse senza allucinazioni in NotebookLM, tarare prompt e contratti JSON in Google AI Studio, eseguire analisi dati ed esperimenti GPU in Google Colab, costruire software con gli agenti di Google Antigravity e portare in produzione servizi sicuri su Google Cloud Console, Vertex AI, Cloud Run e Google Workspace.",
+  badge: 'Ecosistema Google AI & Generative AI Leader',
+  title: 'Padroneggiare NotebookLM, AI Studio, Colab, Antigravity, Agent Platform, Customer Engagement Suite e SAIF dal dossier alla certificazione Leader',
+  audience: "Pensato per chi progetta soluzioni digitali, governa processi aziendali, costruisce applicazioni con gli agenti AI o prepara la certificazione ufficiale Google Cloud Generative AI Leader. L'obiettivo è eliminare la confusione tra strumenti e incastrarli in una catena rigorosa: studiare fonti senza allucinazioni in NotebookLM, tarare prompt e contratti JSON in Google AI Studio, analizzare dati su GPU in Google Colab, costruire software con gli agenti di Google Antigravity, adottare soluzioni pronte come Gemini Enterprise, Customer Engagement Suite e Document AI, e governare produzione, costi, sicurezza SAIF e Responsible AI su Google Cloud.",
   howTo: [
-    'Parti dalla mappa dell\'ecosistema: quindici stazioni divise in quattro livelli che mostrano come si passa dallo studio documentale al laboratorio modelli, ai notebook GPU, allo sviluppo agentico e all\'infrastruttura cloud.',
-    'Segui il percorso in nove moduli e quarantacinque capitoli: ciascun capitolo unisce spiegazione operativa, formule di costo o latenza, matrice comparativa e compromesso esplicito di ogni scelta.',
-    'Chiudi ogni modulo con la sintesi esecutiva, un caso reale in quattro tappe e sette mosse operative da usare subito nei tuoi progetti.',
+    'Parti dalla mappa dell\'ecosistema: diciassette stazioni divise in quattro livelli che mostrano come si passa dallo studio documentale al laboratorio modelli, ai notebook GPU, allo sviluppo agentico, alla sicurezza SAIF e alla piattaforma enterprise.',
+    'Segui il percorso in undici moduli e cinquantacinque capitoli: ciascun capitolo unisce spiegazione operativa, formule di costo o ROI, matrice comparativa e compromesso esplicito di ogni scelta.',
+    'Chiudi ogni modulo con la sintesi esecutiva, un caso reale in quattro tappe e sette mosse operative da usare subito nei progetti o negli scenari della certificazione Generative AI Leader.',
     'Quando un passaggio richiede un approfondimento sul tuo caso, apri il Tutor AI: oltre a risponderti in contesto, rielabora e integra il chiarimento direttamente nel capitolo o nel dizionario.'
   ]
 };
@@ -40,7 +40,9 @@ const MODULE_FILES = [
   ['m6_vertex_agenti.js', 'm6'],
   ['m7_deploy_dati_workspace.js', 'm7'],
   ['m8_governance_finops.js', 'm8'],
-  ['m9_google_colab.js', 'm9']
+  ['m9_google_colab.js', 'm9'],
+  ['m10_offerta_enterprise_cx.js', 'm10'],
+  ['m11_strategia_saif_certificazione.js', 'm11']
 ];
 
 module.exports = { CONFIG, COURSE, MODULE_FILES };

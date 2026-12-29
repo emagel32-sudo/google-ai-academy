@@ -1,13 +1,13 @@
 'use strict';
 
-// Mappa operativa dell'ecosistema Google AI (15 stazioni su 4 livelli + 2 flussi end-to-end).
+// Mappa operativa dell'ecosistema Google AI (17 stazioni su 4 livelli + 2 flussi end-to-end).
 const MAP = {
-  intro: "L'ecosistema Google per l'Intelligenza Artificiale non è un elenco disordinato di prodotti ma una linea a quattro reparti: sintesi fondata sulle fonti, laboratorio dei modelli, fabbrica agentica e notebook GPU, e piattaforma cloud di produzione. Tocca una stazione per vedere cosa presidia, perché è insostituibile e dove si inceppa se usata fuori ruolo.",
+  intro: "L'ecosistema Google per l'Intelligenza Artificiale non è un elenco disordinato di prodotti ma una linea a quattro reparti: sintesi fondata sulle fonti, laboratorio dei modelli, fabbrica agentica e notebook GPU, e piattaforma enterprise di produzione e customer experience. Tocca una stazione per vedere cosa presidia, perché è insostituibile e dove si inceppa se usata fuori ruolo.",
   tiers: [
     { label: '1 · Studio delle fonti e laboratorio modelli', nodes: ['notebooklm', 'ai_studio', 'gemini_models', 'live_api'] },
     { label: '2 · Sviluppo agentico, notebook GPU e automazione', nodes: ['antigravity_app', 'agy_customizations', 'google_colab', 'workspace_gas'] },
-    { label: '3 · Fondamenta Google Cloud, identità e costi', nodes: ['cloud_console_iam', 'secret_billing', 'model_armor_gov'] },
-    { label: '4 · Piattaforma enterprise, RAG, agenti e runtime', nodes: ['vertex_ai', 'rag_vector', 'adk_agent_engine', 'cloud_run_data'] }
+    { label: '3 · Fondamenta Google Cloud, sicurezza SAIF e governance', nodes: ['cloud_console_iam', 'secret_billing', 'model_armor_gov', 'saif_responsible_ai'] },
+    { label: '4 · Agent Platform, RAG, Customer Experience e runtime', nodes: ['vertex_ai', 'rag_vector', 'adk_agent_engine', 'customer_engagement_apis', 'cloud_run_data'] }
   ],
   nodes: [
     {
@@ -95,7 +95,7 @@ const MAP = {
       label: 'Google Cloud Console, Progetti e IAM',
       role: 'Governo identità, permessi e confini cloud',
       module: 'm5',
-      linkedTo: ['secret_billing', 'vertex_ai', 'cloud_run_data', 'agy_customizations'],
+      linkedTo: ['secret_billing', 'saif_responsible_ai', 'vertex_ai', 'cloud_run_data', 'agy_customizations'],
       whatItDoes: 'Organizza le risorse in Progetti isolati, attiva le singole API di servizio e assegna permessi granulari a utenti e Service Account tramite ruoli IAM e Workload Identity Federation.',
       whyMatters: 'Garantisce che ogni servizio o pipeline CI acceda esclusivamente alle risorse strettamente necessarie con credenziali temporanee, eliminando il rischio di file JSON segreti abbandonati sui portatili.',
       ifItJams: 'Mescolare prototipi sperimentali e servizi di produzione nello stesso progetto con ruoli Editor generici trasforma un errore di test in un incidente sui dati reali o sulle quote condivise.'
@@ -111,21 +111,41 @@ const MAP = {
       ifItJams: 'Un budget configurato solo per inviare un\'email a fine mese senza tetti rigidi sulle quote RPM e TPM avvisa quando un loop notturno ha già bruciato migliaia di euro di chiamate.'
     },
     {
+      id: 'model_armor_gov',
+      label: 'Model Armor, Evaluation, Logging e FinOps',
+      role: 'Scudo sui prompt, collaudo qualità e controllo costi',
+      module: 'm8',
+      linkedTo: ['vertex_ai', 'adk_agent_engine', 'secret_billing', 'saif_responsible_ai'],
+      whatItDoes: 'Ispeziona input e output contro prompt injection e fuga di dati personali con Model Armor, misura le regressioni con dataset di valutazione, traccia latenze in Cloud Trace e ottimizza il routing dei modelli.',
+      whyMatters: 'Converte una demo brillante in un impianto industriale difendibile davanti a revisori, garanti privacy EU AI Act e controllo di gestione.',
+      ifItJams: 'Aggiornare un prompt di sistema o cambiare versione del modello in produzione senza rieseguire una batteria di casi di test certificati degrada la precisione sui casi critici senza che nessuno se ne accorga.'
+    },
+    {
+      id: 'saif_responsible_ai',
+      label: 'SAIF, Security Command Center e Responsible AI',
+      role: 'Sicurezza del ciclo ML, privacy, equità e strategia Leader',
+      module: 'm11',
+      linkedTo: ['cloud_console_iam', 'model_armor_gov', 'vertex_ai', 'customer_engagement_apis'],
+      whatItDoes: 'Applica i sei pilastri del Secure AI Framework contro data poisoning ed evasion, vigila sulla postura cloud con Security Command Center e presidia anonimizzazione, equità per sottogruppi e Human-in-the-Loop.',
+      whyMatters: 'Allinea ogni iniziativa alla strategia Buy-before-Build e ai criteri decisionali della certificazione Google Cloud Generative AI Leader, evitando blocchi legali o fughe di dati dai flussi RAG.',
+      ifItJams: 'Confidare nella sola cifratura predefinita lasciando permessi IAM ampi, oppure inviare dati personali non anonimizzati in strumenti non approvati, espone l\'azienda a violazioni GDPR e bias discriminatori.'
+    },
+    {
       id: 'vertex_ai',
-      label: 'Vertex AI e Model Garden',
-      role: 'Piattaforma AI enterprise e catalogo modelli',
+      label: 'Vertex AI (Gemini Enterprise Agent Platform)',
+      role: 'Piattaforma AI enterprise e Model Garden',
       module: 'm6',
-      linkedTo: ['cloud_console_iam', 'ai_studio', 'rag_vector', 'adk_agent_engine', 'model_armor_gov'],
+      linkedTo: ['cloud_console_iam', 'ai_studio', 'rag_vector', 'adk_agent_engine', 'customer_engagement_apis', 'model_armor_gov'],
       whatItDoes: 'Espone oltre duecento modelli proprietari, partner e open-weight sotto contratto enterprise Google Cloud, con scelta della regione europea, throughput riservato, batch massivi e servizio di valutazione.',
       whyMatters: 'Permette di passare dal prototipo di AI Studio alla produzione regolamentata cambiando poche righe di inizializzazione dell\'SDK unificato e ottenendo garanzie contrattuali di disponibilità e riservatezza.',
       ifItJams: 'Accendere endpoint dedicati con acceleratori GPU per modelli aperti quando il traffico è intermittente genera costi orari continui anche di notte a traffico nullo.'
     },
     {
       id: 'rag_vector',
-      label: 'Vertex AI Search, RAG Engine e Vector Search',
+      label: 'Agent Search (Vertex AI Search), RAG e Vector Search',
       role: 'Memoria aziendale indicizzata e recupero semantico',
       module: 'm6',
-      linkedTo: ['vertex_ai', 'adk_agent_engine', 'cloud_run_data'],
+      linkedTo: ['vertex_ai', 'adk_agent_engine', 'customer_engagement_apis', 'cloud_run_data'],
       whatItDoes: 'Indicizza archivi privati su Cloud Storage, BigQuery o portali aziendali combinando ricerca lessicale e vettoriale basata sull\'algoritmo ScaNN per fornire ai modelli solo i frammenti pertinenti e citati.',
       whyMatters: 'Scala l\'approccio fondato sulle fonti di NotebookLM a milioni di documenti dinamici, rispettando i permessi di lettura di ciascun dipendente e abbattendo i token inviati a ogni domanda.',
       ifItJams: 'Spezzare tabelle e contratti in blocchi ciechi da poche righe senza conservare titoli e metadati fa recuperare frammenti mutilati che inducono il modello a conclusioni errate.'
@@ -135,10 +155,20 @@ const MAP = {
       label: 'ADK, Agent Studio e Vertex AI Agent Engine',
       role: 'Costruzione e runtime gestito per sistemi multi-agente',
       module: 'm6',
-      linkedTo: ['vertex_ai', 'rag_vector', 'cloud_run_data', 'model_armor_gov'],
+      linkedTo: ['vertex_ai', 'rag_vector', 'customer_engagement_apis', 'cloud_run_data', 'model_armor_gov'],
       whatItDoes: 'Fornisce il framework Python code-first Agent Development Kit e la tela visiva Agent Studio per orchestrare squadre di agenti, eseguendoli su Agent Engine con memoria di sessione, sandbox codice e protocollo A2A.',
       whyMatters: 'Evita di reinventare a mano la gestione dello stato conversazionale, dei tentativi falliti, del tracciamento dei passi e della collaborazione sicura tra agenti specializzati.',
       ifItJams: 'Creare una rete di cinque agenti che dialogano liberamente senza condizioni di arresto e senza un orchestratore deterministico moltiplica la latenza e rischia rimpalli infiniti.'
+    },
+    {
+      id: 'customer_engagement_apis',
+      label: 'Gemini Enterprise, Customer Engagement Suite e API AI',
+      role: 'Ricerca dipendenti, contact center AI e API pre-addestrate',
+      module: 'm10',
+      linkedTo: ['vertex_ai', 'rag_vector', 'adk_agent_engine', 'saif_responsible_ai'],
+      whatItDoes: 'Unisce Gemini Enterprise per la ricerca interna multi-sorgente, la Customer Engagement Suite (Conversational Agents, Agent Assist, Insights, CCaaS) e le API pronte come Document AI, Vision e Speech.',
+      whyMatters: 'Offre il tempo al valore più rapido dell\'ecosistema applicando il principio Buy-before-Build: risolve ricerca aziendale, assistenza clienti ed estrazione moduli senza addestrare modelli né mantenere pipeline ML.',
+      ifItJams: 'Usare Cloud Vision OCR grezzo quando servono i campi strutturati di Document AI, oppure confondere Agent Assist per l\'operatore umano con Conversational Agents per il cliente finale, fa fallire il progetto.'
     },
     {
       id: 'cloud_run_data',
@@ -149,16 +179,6 @@ const MAP = {
       whatItDoes: 'Ospita su Cloud Run API e interfacce containerizzate che scalano a zero, porta Gemini dentro le tabelle analitiche con BigQuery ML e protegge le app web e mobile tramite Firebase Genkit e App Check.',
       whyMatters: 'Connette i modelli al vero software usato dalle persone e ai dati aziendali già residenti nel data warehouse, pagando il calcolo al decimo di secondo solo quando arriva traffico reale.',
       ifItJams: 'Lasciare concorrenza a uno o dimenticare i timeout di streaming su Cloud Run moltiplica gli avvii a freddo e tronca a metà le risposte lunghe generate dagli agenti.'
-    },
-    {
-      id: 'model_armor_gov',
-      label: 'Model Armor, Evaluation, Logging e FinOps',
-      role: 'Scudo di sicurezza, collaudo qualità e governo continuo',
-      module: 'm8',
-      linkedTo: ['vertex_ai', 'adk_agent_engine', 'secret_billing'],
-      whatItDoes: 'Ispeziona input e output contro prompt injection e fuga di dati personali con Model Armor, misura le regressioni con dataset di valutazione, traccia latenze in Cloud Trace e ottimizza il routing dei modelli.',
-      whyMatters: 'Converte una demo brillante in un impianto industriale difendibile davanti a revisori, garanti privacy EU AI Act e controllo di gestione.',
-      ifItJams: 'Aggiornare un prompt di sistema o cambiare versione del modello in produzione senza rieseguire una batteria di casi di test certificati degrada la precisione sui casi critici senza che nessuno se ne accorga.'
     }
   ],
   flows: [

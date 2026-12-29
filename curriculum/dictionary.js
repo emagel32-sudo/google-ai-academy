@@ -351,6 +351,66 @@ const DICTIONARY = [
     term: 'Workload Identity Federation',
     meaning: 'Meccanismo di fiducia crittografica che consente a sistemi esterni come GitHub Actions di ottenere token temporanei Google Cloud senza mai generare né salvare chiavi statiche a lunga scadenza.',
     practice: 'È lo standard moderno per tutte le pipeline di deploy automatico verso Cloud Run e Vertex AI: nessuna chiave statica da rubare o ruotare a mano.'
+  },
+  {
+    term: 'Agent Assist vs Conversational Agents vs Insights',
+    meaning: 'Triade operativa della Customer Engagement Suite: Conversational Agents parla direttamente col cliente via voce o chat, Agent Assist affianca in tempo reale l\'operatore umano durante la chiamata e Conversational Insights analizza a posteriori tutte le conversazioni concluse.',
+    practice: 'Negli scenari di contact center guarda chi riceve l\'output e quando: prima o al posto dell\'umano è Conversational Agents, durante la chiamata umana è Agent Assist, dopo su grandi volumi è Insights.'
+  },
+  {
+    term: 'Agent Platform AutoML e Feature Store',
+    meaning: 'Servizi della Gemini Enterprise Agent Platform (ex Vertex AI) per addestrare modelli tabellari o visivi sulle proprie etichette senza ingegneri ML (AutoML) e per servire le stesse feature coerenti tra training e produzione (Feature Store).',
+    practice: 'Usa AutoML quando hai dati etichettati specifici di dominio ma nessun team data science; usa Feature Store per eliminare il disallineamento tra addestramento ed esercizio.'
+  },
+  {
+    term: 'Agent Search (ex Vertex AI Search)',
+    meaning: 'Nome aggiornato 2026 nella certificazione Generative AI Leader per il motore chiavi in mano di ricerca generativa e RAG pre-costruito destinato a siti web e applicazioni rivolte ai clienti.',
+    practice: 'Ricorda la coppia d\'esame: per i dipendenti che cercano tra SharePoint, Jira e Drive usa Gemini Enterprise; per i clienti che cercano sul tuo portale o e-commerce usa Agent Search.'
+  },
+  {
+    term: 'AI Hypercomputer',
+    meaning: 'Architettura infrastrutturale integrata di Google Cloud che combina acceleratori TPU e GPU, rete ad altissima velocità, software ottimizzato e modelli flessibili di consumo on-demand o riservato.',
+    practice: 'Rappresenta il primo dei cinque livelli del panorama Gen AI: un\'impresa lo noleggia a consumo tramite Google Cloud anziché immobilizzare capitali in data center proprietari.'
+  },
+  {
+    term: 'Anonimizzazione vs Pseudonimizzazione',
+    meaning: 'L\'anonimizzazione rimuove in modo irreversibile ogni legame identificativo inclusi i quasi-identificatori come CAP e data di nascita; la pseudonimizzazione sostituisce i nomi con codici reversibili tramite una chiave custodita a parte.',
+    practice: 'Se un dataset deve essere totalmente irriconoscibile per test o condivisione esterna serve l\'anonimizzazione; se a fine analisi devi riassociare l\'esito al cliente serve la pseudonimizzazione.'
+  },
+  {
+    term: 'Customer Engagement Suite (CCAI e CCaaS)',
+    meaning: 'Portafoglio Google Cloud per il servizio clienti (noto anche come Gemini Enterprise for Customer Experience) che unisce Contact Center as a Service telefonico cloud, Conversational Agents, Agent Assist e Conversational Insights.',
+    practice: 'Può sostituire l\'intera telefonia on-premise con CCaaS elastico oppure innestare i soli moduli AI sopra una piattaforma contact center partner già esistente.'
+  },
+  {
+    term: 'Document AI, Cloud Vision e Video Intelligence',
+    meaning: 'API AI pre-addestrate di Google Cloud utilizzabili senza dati di training: Cloud Vision esegue OCR grezzo e classifica singole immagini, Document AI estrae campi strutturati da moduli e fatture, Video Intelligence traccia scene e oggetti nel tempo.',
+    practice: 'Non confondere mai Vision OCR con Document AI: se devi estrarre coppie chiave-valore da contratti, bolle o moduli fiscali la scelta corretta è sempre Document AI.'
+  },
+  {
+    term: 'Extensions vs Functions vs Data Stores vs Plugins',
+    meaning: 'Tassonomia ufficiale degli strumenti per agenti: le Extensions chiamano API esterne eseguite direttamente dalla piattaforma, le Functions delegano la validazione ed esecuzione alla tua applicazione, i Data Stores forniscono grounding documentale e i Plugins estendono l\'agente in software terzi.',
+    practice: 'Per operazioni delicate che muovono denaro o modificano record critici scegli sempre Functions, così il tuo codice applicativo controlla i permessi prima di eseguire.'
+  },
+  {
+    term: 'Gemini Code Assist e Gemini Cloud Assist',
+    meaning: 'Assistenti enterprise integrati rispettivamente negli IDE aziendali per scrivere, spiegare e revisionare codice rispettando la codebase privata (Code Assist) e nella Cloud Console per progettare, diagnosticare e ottimizzare risorse GCP (Cloud Assist).',
+    practice: 'Affiancano Google Antigravity nelle grandi organizzazioni che desiderano assistenza governata da IAM e indennizzo enterprise dentro gli editor e la console cloud.'
+  },
+  {
+    term: 'Prompting: Zero/Few-Shot, Chaining, CoT e ReAct',
+    meaning: 'Famiglia di tecniche per guidare l\'output senza riaddestrare: Zero/One/Few-shot varia il numero di esempi, Prompt chaining spezza il flusso in tappe verificabili, Chain-of-Thought esplicita i passaggi logici e ReAct alterna ragionamento e uso di strumenti.',
+    practice: 'È sempre la prima leva da applicare perché costa meno di tutte; ricorda però che né gli esempi né il Role prompting possono fornire fatti recenti mancanti, per i quali serve il Grounding.'
+  },
+  {
+    term: 'SAIF (Secure AI Framework) e Security Command Center',
+    meaning: 'SAIF è il quadro volontario Google in sei pilastri per proteggere l\'intero ciclo di vita ML da data poisoning, evasion e prompt injection; Security Command Center è la piattaforma centralizzata che rileva rischi di postura e minacce sull\'intera organizzazione Google Cloud.',
+    practice: 'Combina sempre IAM a privilegio minimo, Security Command Center contro bucket o endpoint esposti, Model Armor sui prompt e filtri di permesso utente sugli indici RAG.'
+  },
+  {
+    term: 'Temperature, Top-P e Top-K (Sampling)',
+    meaning: 'Parametri di decodifica che regolano la scelta del token successivo: Temperature controlla la casualità complessiva, Top-P adatta dinamicamente il paniere di parole alla certezza del modello e Top-K fissa un numero rigido di candidati.',
+    practice: 'Abbassare la Temperature rende le risposte più uniformi e ripetibili, ma non cura mai le allucinazioni dovute a conoscenza assente o superata.'
   }
 ];
 

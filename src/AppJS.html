@@ -45,18 +45,18 @@
   }
 };
   const COURSE = {
-  "badge": "Ecosistema Google AI end-to-end",
-  "title": "Padroneggiare NotebookLM, Google AI Studio, Google Colab, Antigravity, Cloud Console e Vertex AI dal dossier alla produzione",
-  "audience": "Pensato per chi progetta soluzioni digitali, governa processi aziendali o costruisce applicazioni con gli agenti AI e vuole una bussola rigorosa sull'intero ecosistema Google. L'obiettivo è eliminare la confusione tra strumenti che sembrano sovrapporsi e imparare a incastrarli in una catena pulita: studiare fonti complesse senza allucinazioni in NotebookLM, tarare prompt e contratti JSON in Google AI Studio, eseguire analisi dati ed esperimenti GPU in Google Colab, costruire software con gli agenti di Google Antigravity e portare in produzione servizi sicuri su Google Cloud Console, Vertex AI, Cloud Run e Google Workspace.",
+  "badge": "Ecosistema Google AI & Generative AI Leader",
+  "title": "Padroneggiare NotebookLM, AI Studio, Colab, Antigravity, Agent Platform, Customer Engagement Suite e SAIF dal dossier alla certificazione Leader",
+  "audience": "Pensato per chi progetta soluzioni digitali, governa processi aziendali, costruisce applicazioni con gli agenti AI o prepara la certificazione ufficiale Google Cloud Generative AI Leader. L'obiettivo è eliminare la confusione tra strumenti e incastrarli in una catena rigorosa: studiare fonti senza allucinazioni in NotebookLM, tarare prompt e contratti JSON in Google AI Studio, analizzare dati su GPU in Google Colab, costruire software con gli agenti di Google Antigravity, adottare soluzioni pronte come Gemini Enterprise, Customer Engagement Suite e Document AI, e governare produzione, costi, sicurezza SAIF e Responsible AI su Google Cloud.",
   "howTo": [
-    "Parti dalla mappa dell'ecosistema: quindici stazioni divise in quattro livelli che mostrano come si passa dallo studio documentale al laboratorio modelli, ai notebook GPU, allo sviluppo agentico e all'infrastruttura cloud.",
-    "Segui il percorso in nove moduli e quarantacinque capitoli: ciascun capitolo unisce spiegazione operativa, formule di costo o latenza, matrice comparativa e compromesso esplicito di ogni scelta.",
-    "Chiudi ogni modulo con la sintesi esecutiva, un caso reale in quattro tappe e sette mosse operative da usare subito nei tuoi progetti.",
+    "Parti dalla mappa dell'ecosistema: diciassette stazioni divise in quattro livelli che mostrano come si passa dallo studio documentale al laboratorio modelli, ai notebook GPU, allo sviluppo agentico, alla sicurezza SAIF e alla piattaforma enterprise.",
+    "Segui il percorso in undici moduli e cinquantacinque capitoli: ciascun capitolo unisce spiegazione operativa, formule di costo o ROI, matrice comparativa e compromesso esplicito di ogni scelta.",
+    "Chiudi ogni modulo con la sintesi esecutiva, un caso reale in quattro tappe e sette mosse operative da usare subito nei progetti o negli scenari della certificazione Generative AI Leader.",
     "Quando un passaggio richiede un approfondimento sul tuo caso, apri il Tutor AI: oltre a risponderti in contesto, rielabora e integra il chiarimento direttamente nel capitolo o nel dizionario."
   ]
 };
   const MAP = {
-  "intro": "L'ecosistema Google per l'Intelligenza Artificiale non è un elenco disordinato di prodotti ma una linea a quattro reparti: sintesi fondata sulle fonti, laboratorio dei modelli, fabbrica agentica e notebook GPU, e piattaforma cloud di produzione. Tocca una stazione per vedere cosa presidia, perché è insostituibile e dove si inceppa se usata fuori ruolo.",
+  "intro": "L'ecosistema Google per l'Intelligenza Artificiale non è un elenco disordinato di prodotti ma una linea a quattro reparti: sintesi fondata sulle fonti, laboratorio dei modelli, fabbrica agentica e notebook GPU, e piattaforma enterprise di produzione e customer experience. Tocca una stazione per vedere cosa presidia, perché è insostituibile e dove si inceppa se usata fuori ruolo.",
   "tiers": [
     {
       "label": "1 · Studio delle fonti e laboratorio modelli",
@@ -77,19 +77,21 @@
       ]
     },
     {
-      "label": "3 · Fondamenta Google Cloud, identità e costi",
+      "label": "3 · Fondamenta Google Cloud, sicurezza SAIF e governance",
       "nodes": [
         "cloud_console_iam",
         "secret_billing",
-        "model_armor_gov"
+        "model_armor_gov",
+        "saif_responsible_ai"
       ]
     },
     {
-      "label": "4 · Piattaforma enterprise, RAG, agenti e runtime",
+      "label": "4 · Agent Platform, RAG, Customer Experience e runtime",
       "nodes": [
         "vertex_ai",
         "rag_vector",
         "adk_agent_engine",
+        "customer_engagement_apis",
         "cloud_run_data"
       ]
     }
@@ -221,6 +223,7 @@
       "module": "m5",
       "linkedTo": [
         "secret_billing",
+        "saif_responsible_ai",
         "vertex_ai",
         "cloud_run_data",
         "agy_customizations"
@@ -245,15 +248,46 @@
       "ifItJams": "Un budget configurato solo per inviare un'email a fine mese senza tetti rigidi sulle quote RPM e TPM avvisa quando un loop notturno ha già bruciato migliaia di euro di chiamate."
     },
     {
+      "id": "model_armor_gov",
+      "label": "Model Armor, Evaluation, Logging e FinOps",
+      "role": "Scudo sui prompt, collaudo qualità e controllo costi",
+      "module": "m8",
+      "linkedTo": [
+        "vertex_ai",
+        "adk_agent_engine",
+        "secret_billing",
+        "saif_responsible_ai"
+      ],
+      "whatItDoes": "Ispeziona input e output contro prompt injection e fuga di dati personali con Model Armor, misura le regressioni con dataset di valutazione, traccia latenze in Cloud Trace e ottimizza il routing dei modelli.",
+      "whyMatters": "Converte una demo brillante in un impianto industriale difendibile davanti a revisori, garanti privacy EU AI Act e controllo di gestione.",
+      "ifItJams": "Aggiornare un prompt di sistema o cambiare versione del modello in produzione senza rieseguire una batteria di casi di test certificati degrada la precisione sui casi critici senza che nessuno se ne accorga."
+    },
+    {
+      "id": "saif_responsible_ai",
+      "label": "SAIF, Security Command Center e Responsible AI",
+      "role": "Sicurezza del ciclo ML, privacy, equità e strategia Leader",
+      "module": "m11",
+      "linkedTo": [
+        "cloud_console_iam",
+        "model_armor_gov",
+        "vertex_ai",
+        "customer_engagement_apis"
+      ],
+      "whatItDoes": "Applica i sei pilastri del Secure AI Framework contro data poisoning ed evasion, vigila sulla postura cloud con Security Command Center e presidia anonimizzazione, equità per sottogruppi e Human-in-the-Loop.",
+      "whyMatters": "Allinea ogni iniziativa alla strategia Buy-before-Build e ai criteri decisionali della certificazione Google Cloud Generative AI Leader, evitando blocchi legali o fughe di dati dai flussi RAG.",
+      "ifItJams": "Confidare nella sola cifratura predefinita lasciando permessi IAM ampi, oppure inviare dati personali non anonimizzati in strumenti non approvati, espone l'azienda a violazioni GDPR e bias discriminatori."
+    },
+    {
       "id": "vertex_ai",
-      "label": "Vertex AI e Model Garden",
-      "role": "Piattaforma AI enterprise e catalogo modelli",
+      "label": "Vertex AI (Gemini Enterprise Agent Platform)",
+      "role": "Piattaforma AI enterprise e Model Garden",
       "module": "m6",
       "linkedTo": [
         "cloud_console_iam",
         "ai_studio",
         "rag_vector",
         "adk_agent_engine",
+        "customer_engagement_apis",
         "model_armor_gov"
       ],
       "whatItDoes": "Espone oltre duecento modelli proprietari, partner e open-weight sotto contratto enterprise Google Cloud, con scelta della regione europea, throughput riservato, batch massivi e servizio di valutazione.",
@@ -262,12 +296,13 @@
     },
     {
       "id": "rag_vector",
-      "label": "Vertex AI Search, RAG Engine e Vector Search",
+      "label": "Agent Search (Vertex AI Search), RAG e Vector Search",
       "role": "Memoria aziendale indicizzata e recupero semantico",
       "module": "m6",
       "linkedTo": [
         "vertex_ai",
         "adk_agent_engine",
+        "customer_engagement_apis",
         "cloud_run_data"
       ],
       "whatItDoes": "Indicizza archivi privati su Cloud Storage, BigQuery o portali aziendali combinando ricerca lessicale e vettoriale basata sull'algoritmo ScaNN per fornire ai modelli solo i frammenti pertinenti e citati.",
@@ -282,12 +317,28 @@
       "linkedTo": [
         "vertex_ai",
         "rag_vector",
+        "customer_engagement_apis",
         "cloud_run_data",
         "model_armor_gov"
       ],
       "whatItDoes": "Fornisce il framework Python code-first Agent Development Kit e la tela visiva Agent Studio per orchestrare squadre di agenti, eseguendoli su Agent Engine con memoria di sessione, sandbox codice e protocollo A2A.",
       "whyMatters": "Evita di reinventare a mano la gestione dello stato conversazionale, dei tentativi falliti, del tracciamento dei passi e della collaborazione sicura tra agenti specializzati.",
       "ifItJams": "Creare una rete di cinque agenti che dialogano liberamente senza condizioni di arresto e senza un orchestratore deterministico moltiplica la latenza e rischia rimpalli infiniti."
+    },
+    {
+      "id": "customer_engagement_apis",
+      "label": "Gemini Enterprise, Customer Engagement Suite e API AI",
+      "role": "Ricerca dipendenti, contact center AI e API pre-addestrate",
+      "module": "m10",
+      "linkedTo": [
+        "vertex_ai",
+        "rag_vector",
+        "adk_agent_engine",
+        "saif_responsible_ai"
+      ],
+      "whatItDoes": "Unisce Gemini Enterprise per la ricerca interna multi-sorgente, la Customer Engagement Suite (Conversational Agents, Agent Assist, Insights, CCaaS) e le API pronte come Document AI, Vision e Speech.",
+      "whyMatters": "Offre il tempo al valore più rapido dell'ecosistema applicando il principio Buy-before-Build: risolve ricerca aziendale, assistenza clienti ed estrazione moduli senza addestrare modelli né mantenere pipeline ML.",
+      "ifItJams": "Usare Cloud Vision OCR grezzo quando servono i campi strutturati di Document AI, oppure confondere Agent Assist per l'operatore umano con Conversational Agents per il cliente finale, fa fallire il progetto."
     },
     {
       "id": "cloud_run_data",
@@ -304,20 +355,6 @@
       "whatItDoes": "Ospita su Cloud Run API e interfacce containerizzate che scalano a zero, porta Gemini dentro le tabelle analitiche con BigQuery ML e protegge le app web e mobile tramite Firebase Genkit e App Check.",
       "whyMatters": "Connette i modelli al vero software usato dalle persone e ai dati aziendali già residenti nel data warehouse, pagando il calcolo al decimo di secondo solo quando arriva traffico reale.",
       "ifItJams": "Lasciare concorrenza a uno o dimenticare i timeout di streaming su Cloud Run moltiplica gli avvii a freddo e tronca a metà le risposte lunghe generate dagli agenti."
-    },
-    {
-      "id": "model_armor_gov",
-      "label": "Model Armor, Evaluation, Logging e FinOps",
-      "role": "Scudo di sicurezza, collaudo qualità e governo continuo",
-      "module": "m8",
-      "linkedTo": [
-        "vertex_ai",
-        "adk_agent_engine",
-        "secret_billing"
-      ],
-      "whatItDoes": "Ispeziona input e output contro prompt injection e fuga di dati personali con Model Armor, misura le regressioni con dataset di valutazione, traccia latenze in Cloud Trace e ottimizza il routing dei modelli.",
-      "whyMatters": "Converte una demo brillante in un impianto industriale difendibile davanti a revisori, garanti privacy EU AI Act e controllo di gestione.",
-      "ifItJams": "Aggiornare un prompt di sistema o cambiare versione del modello in produzione senza rieseguire una batteria di casi di test certificati degrada la precisione sui casi critici senza che nessuno se ne accorga."
     }
   ],
   "flows": [
@@ -3784,6 +3821,771 @@
       "Prima di tentare un fine-tuning LoRA su Gemma 3 in Colab, costruisci un dataset golden di almeno cento casi reali e misura l'accuratezza ottenibile con soli System Instructions e Structured Outputs.",
       "Appena un notebook deve leggere dati personali reali dei clienti o girare in automatico a orari fissi, portalo su Colab Enterprise con Runtime Template privato, spegnimento idle attivo ed eliminazione dei dischi non più usati."
     ]
+  },
+  {
+    "id": "m10",
+    "number": 10,
+    "code": "Modulo 10",
+    "title": "Fondamenti Gen AI Leader 2026, mappa Gemini Enterprise, Customer Engagement Suite e API pre-addestrate",
+    "question": "Come si collegano i fondamenti del Machine Learning, la qualità dei dati, la nuova nomenclatura Google Cloud 2026, la suite per i contact center e le API pre-addestrate nelle decisioni d'esame e d'impresa?",
+    "summary": "Governare l'adozione aziendale dell'intelligenza artificiale richiede anzitutto confini concettuali netti tra Machine Learning predittivo, NLP tradizionale e Gen AI creativa, lungo i cinque livelli ufficiali che vanno dall'infrastruttura AI Hypercomputer fino alle applicazioni pronte. La qualità del risultato dipende dalla natura dei dati — dove conta il contenuto e mai il contenitore — e dalle sei dimensioni che prevengono bias e fallimenti silenziosi. Con la convergenza Google Cloud 2026, Vertex AI evolve in Gemini Enterprise Agent Platform, affiancando Gemini Enterprise per i dipendenti, Agent Search per i clienti esterni e gli assistenti Code e Cloud Assist. Sul fronte relazione clienti, la Customer Engagement Suite articola Conversational Agents, CCaaS, Agent Assist e Conversational Insights, mentre Extensions, Functions, Data Stores, API pre-addestrate e AutoML completano l'arsenale.",
+    "minutes": 55,
+    "chapters": [
+      {
+        "id": "m10c1",
+        "title": "Fondamenti ML vs Gen AI, i cinque livelli del panorama AI e il ciclo MLOps",
+        "paragraphs": [
+          "Nel lessico esecutivo occorre distinguere quattro cerchi concentrici. L'<strong>Intelligenza Artificiale</strong> è la disciplina ampia dei sistemi che imitano capacità cognitive. Il <strong>Machine Learning predittivo</strong> impara dai dati storici per classificare o stimare numeri futuri, come il rischio di abbandono di un cliente, senza creare contenuti inediti. L'<strong>NLP non generativo</strong> analizza testi esistenti per estrarre entità o punteggi di sentimento. La <strong>Generative AI</strong> produce invece testo, codice, immagini, audio o video originali attraverso quattro verbi di valore aziendale: <strong>Creare</strong>, <strong>Sintetizzare</strong>, <strong>Scoprire</strong> e <strong>Automatizzare</strong>.",
+          "I modelli apprendono secondo tre paradigmi fondamentali. L'apprendimento <strong>supervisionato</strong> usa coppie di input ed etichette note per insegnare previsioni accurate. Quello <strong>non supervisionato</strong> esplora dati privi di etichette per scovare gruppi nascosti o anomalie contabili. L'apprendimento <strong>per rinforzo</strong> ottimizza una strategia tramite ricompense e penalità successive, ed è alla base di <strong>RLHF</strong> per allineare i modelli generativi alle preferenze umane. Sul piano architetturale i modelli linguistici autoregressivi generano un token dopo l'altro, mentre i <strong>modelli di diffusione</strong> come <strong>Imagen</strong> e <strong>Veo</strong> scolpiscono immagini e video rimuovendo rumore passo dopo passo.",
+          "Non va inoltre confuso un modello <em>multilingue</em>, che padroneggia molte lingue umane nello stesso formato testuale, con un modello <em>multimodale</em> capace di incrociare testo, immagini, audio e video. Google organizza l'intero panorama Gen AI in <strong>cinque livelli ufficiali</strong> dal basso verso l'alto. Alla base sta <strong>Infrastructure</strong>, con AI Hypercomputer, TPU e GPU noleggiabili a consumo senza immobilizzare capitali. Salendo troviamo <strong>Models</strong> con Gemini, Gemma, Imagen e Veo, poi <strong>Platforms</strong> con Gemini Enterprise Agent Platform, Model Garden e Agent Search, quindi <strong>Agents</strong> autonomi e in cima <strong>Applications</strong> pronte all'uso.",
+          "Anche sulla sovranità fisica del modello l'esame distingue due scelte opposte. <strong>Gemma</strong> offre <em>pesi aperti</em> scaricabili che l'azienda può modificare ed eseguire ovunque in autonomia. Al contrario, eseguire <strong>Gemini su Google Distributed Cloud</strong> porta il modello proprietario gestito da Google direttamente nel data center isolato del cliente per obblighi normativi, senza mai cederne i pesi. Questa chiarezza permette di negoziare con precisione requisiti di sicurezza, manutenzione e proprietà intellettuale.",
+          "Qualunque modello vive infine dentro un <strong>ciclo MLOps ricorsivo</strong> scandito in cinque stazioni consecutive. Si parte da <strong>Ingestion</strong> dei flussi grezzi con Pub/Sub e Cloud Storage e <strong>Preparation</strong> su Dataflow e BigQuery, proseguendo con <strong>Training</strong>, <strong>Deployment</strong> e <strong>Management</strong> continuo. Nell'ultima fase si sorveglia il <strong>Model Drift</strong>, cioè il degrado dovuto al mutare delle abitudini reali rispetto ai dati storici. Per evitare l'incoerenza tra addestramento ed esercizio, detta <em>training-serving skew</em>, si centralizzano le variabili calcolate dentro <strong>Agent Platform Feature Store</strong>."
+        ],
+        "formulas": [
+          {
+            "title": "Condizione di coerenza MLOps contro il training-serving skew e il drift",
+            "expr": "Affidabilità nel tempo = Definizioni identiche in Feature Store (Training = Serving) + Riaddestramento o nuovo Grounding appena Drift > Soglia",
+            "example": "Se la variabile «spesa media 30 giorni» include i resi in addestramento su BigQuery ma li esclude nel codice online, il modello sbaglia subito in produzione: Feature Store serve esattamente la stessa formula a entrambi."
+          }
+        ],
+        "code": {
+          "title": "I cinque livelli del panorama Gen AI e la pipeline MLOps su Google Cloud",
+          "lines": [
+            "Livello 5 Applications   -> Gemini app, Gemini for Workspace, Customer Engagement Suite",
+            "Livello 4 Agents         -> Agenti autonomi multi-passo con memoria, ragionamento e strumenti",
+            "Livello 3 Platforms      -> Gemini Enterprise Agent Platform, Model Garden, Agent Search",
+            "Livello 2 Models         -> Gemini, Gemma (open-weight), Imagen e Veo (diffusione)",
+            "Livello 1 Infrastructure -> AI Hypercomputer, TPU e GPU on-demand su rete Google Cloud",
+            "Ciclo MLOps              -> Ingestion (Pub/Sub, GCS) -> Prep (Dataflow, BQ) -> Train -> Deploy -> Manage"
+          ],
+          "note": "Il ciclo ML è ricorsivo: i segnali raccolti in Management riaprono Ingestion e Preparation quando il mondo esterno cambia."
+        },
+        "table": {
+          "title": "Confronto tra paradigmi di apprendimento e architetture nei casi d'esame",
+          "headers": [
+            "Paradigma o famiglia",
+            "Dato richiesto in ingresso",
+            "Meccanismo chiave",
+            "Caso aziendale tipico"
+          ],
+          "rows": [
+            [
+              "ML supervisionato predittivo",
+              "Storico con etichetta bersaglio nota",
+              "Minimizza l'errore tra previsione ed etichetta reale",
+              "Stimare il prezzo di un immobile o classificare spam"
+            ],
+            [
+              "ML non supervisionato",
+              "Dati grezzi privi di etichette",
+              "Raggruppa per somiglianza o isola punti anomali",
+              "Segmentare clienti ignoti o scovare transazioni insolite"
+            ],
+            [
+              "Rinforzo e RLHF",
+              "Ambiente o giudici umani che premiano",
+              "Massimizza la ricompensa cumulativa per tentativi",
+              "Allineare il tono sicuro di un LLM o guidare robotica"
+            ],
+            [
+              "Diffusione (Imagen e Veo)",
+              "Prompt descrittivo o immagine guida",
+              "Denoising iterativo a partire da rumore casuale",
+              "Generare foto prodotto editoriali e spot video coerenti"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Usare ML predittivo supervisionato quando serve un numero o una classe storica precisa, riservando la Gen AI ai compiti di creazione, sintesi, scoperta e automazione linguistica o multimodale.",
+          "alternative": "Sostituire modelli statistici tabellari veloci ed economici con un grande modello generativo per prevedere serie numeriche pure.",
+          "why": "Un modello predittivo tabellare offre accuratezza calibrata, spiegabilità matematica e costi centesimali sulle previsioni strutturate.",
+          "tradeoff": "Richiede di mantenere in azienda una bacheca ordinata dove convivono modelli predittivi classici e agenti generativi."
+        }
+      },
+      {
+        "id": "m10c2",
+        "title": "Tipi di dati, etichettatura e le sei dimensioni della qualità dati",
+        "paragraphs": [
+          "La prima trappola da disinnescare nella strategia dati riguarda la differenza tra <strong>dati strutturati</strong> e <strong>dati non strutturati</strong>. I dati strutturati seguono uno schema rigido di campi numerici, date e codici interrogabili con calcoli esatti. I dati non strutturati comprendono invece testo libero, email, contratti PDF, fotografie, registrazioni vocali e filmati. La regola aurea stabilisce che <strong>conta il contenuto e mai il contenitore</strong>. Diecimila recensioni scritte a parole libere restano dati non strutturati anche quando risiedono ordinate dentro una colonna di una tabella SQL.",
+          "Un secondo asse totalmente indipendente dalla struttura distingue i <strong>dati etichettati</strong> dai <strong>dati non etichettati</strong>. Possono esistere tabelle strutturate senza etichetta e fotografie non strutturate perfettamente etichettate. Nell'ingegneria ML un'<strong>etichetta</strong> è esclusivamente la risposta corretta del compito che vogliamo insegnare al modello, come «fattura duplicata» o «saldatura difettosa». Un numero di matricola, l'identificativo del file, la data di caricamento o l'autore del documento sono semplici metadati tecnici e non costituiscono mai un'etichetta di addestramento.",
+          "Con i modelli generativi la scarsa igiene dei dati diventa ancora più insidiosa perché il sistema <strong>fallisce in silenzio</strong>. Un programma tradizionale alimentato con un campo sporco si arresta con un messaggio d'errore esplicito che allerta subito i tecnici. Un modello linguistico alimentato con procedure obsolete o contraddittorie non va invece in crash: confeziona una risposta grammaticalmente impeccabile, sicura nel tono e del tutto errata nei fatti, ingannando chi non controlla le fonti.",
+          "Occorre inoltre sfatare un equivoco diffuso nei reparti operativi: un modello in produzione <strong>non impara dalle richieste che serve in inferenza</strong>. I suoi pesi matematici sono congelati al momento del rilascio. Se un utente corregge in chat una tariffa sbagliata, quella correzione vale solo dentro la finestra temporanea della conversazione corrente e scompare per tutti gli altri colleghi. Per rendere stabile una conoscenza nuova occorre aggiornare il Data Store di grounding, modificare il prompt di sistema o avviare un ciclo dedicato di fine-tuning.",
+          "Per valutare un patrimonio informativo prima di qualunque progetto AI si applicano le <strong>sei dimensioni ufficiali della qualità dati</strong>. La <strong>Completezza</strong> verifica sia l'assenza di buchi nei campi critici sia l'equilibrio tra tutti i segmenti reali: sottogruppi di utenti o casi sottorappresentati generano direttamente <em>bias</em> sistematici nelle risposte. Seguono la <strong>Coerenza</strong> tra sistemi diversi, la <strong>Rilevanza</strong> rispetto all'obiettivo, la <strong>Disponibilità</strong> tecnica e legale, il <strong>Formato</strong> leggibile dalle macchine e il <strong>Costo</strong> sostenibile di raccolta, pulizia ed etichettatura."
+        ],
+        "example": {
+          "title": "La colonna SQL ingannevole e il bias nascosto nei reclami regionali",
+          "text": "Una banca esporta da BigQuery una colonna contenente cinquantamila note libere di reclamo: pur uscendo da un database relazionale, il team la tratta correttamente come <strong>dato non strutturato non etichettato</strong>. Prima di addestrare un classificatore controlla la <strong>Completezza</strong> e scopre che mancano quasi tutti i ticket del canale mobile giovane: colmare quel vuoto evita un grave bias generazionale in produzione."
+        },
+        "table": {
+          "title": "Le sei dimensioni ufficiali della qualità dati nella valutazione Gen AI",
+          "headers": [
+            "Dimensione",
+            "Domanda di controllo esecutivo",
+            "Effetto se trascurata",
+            "Azione correttiva pratica"
+          ],
+          "rows": [
+            [
+              "Completezza",
+              "Copriamo tutti i campi e tutti i sottogruppi reali?",
+              "Bias verso le minoranze o risposte monche",
+              "Campionare i segmenti mancanti prima del rilascio"
+            ],
+            [
+              "Coerenza",
+              "Due reparti registrano lo stesso fatto nello stesso modo?",
+              "Il modello riceve regole opposte e oscilla",
+              "Allineare unità di misura e versioni vigenti"
+            ],
+            [
+              "Rilevanza",
+              "I dati aiutano davvero a risolvere questo specifico compito?",
+              "Rumore nel contesto e costi token gonfiati",
+              "Filtrare log inutili e allegati fuori tema"
+            ],
+            [
+              "Disponibilità",
+              "Possiamo accedere legalmente e subito al dato vivo?",
+              "Progetti bloccati dal garante privacy o da silos chiusi",
+              "Verificare consensi, permessi IAM e connettori"
+            ],
+            [
+              "Formato",
+              "I file sono leggibili senza corruzioni o scansioni cieche?",
+              "Tabelle spezzate e numeri letti male",
+              "Standardizzare su JSON, Parquet o PDF puliti con Document AI"
+            ],
+            [
+              "Costo",
+              "Quanto costa acquisire, pulire, etichettare e conservare?",
+              "Spesa dati superiore al beneficio del progetto",
+              "Partire da grounding su fonti esistenti o API pre-addestrate"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Investire prima sulla pulizia, completezza dei sottogruppi e aggiornamento continuo dei Data Store di grounding, ricordando che l'inferenza non aggiorna mai i pesi del modello.",
+          "alternative": "Lanciare il modello su archivi sporchi confidando che impari da solo giorno dopo giorno grazie alle correzioni scritte dagli utenti in chat.",
+          "why": "I pesi in esercizio sono statici e i dati incoerenti producono fallimenti silenziosi impossibili da intercettare con i soli monitoraggi di rete.",
+          "tradeoff": "Richiede una governance editoriale chiara sui documenti aziendali prima ancora di scegliere l'interfaccia conversazionale."
+        }
+      },
+      {
+        "id": "m10c3",
+        "title": "Mappa dei nuovi nomi Google Cloud 2026, Gemini Enterprise e Code/Cloud Assist",
+        "paragraphs": [
+          "Nel 2026 Google Cloud ha unificato la propria nomenclatura attorno al paradigma degli agenti aziendali, ed è fondamentale padroneggiare la corrispondenza esatta tra nomi storici e nuovi nomi ufficiali. La piattaforma <strong>Vertex AI</strong> assume il nome di <strong>Gemini Enterprise Agent Platform</strong>, abbreviata spesso in <strong>Agent Platform</strong>. Allo stesso modo <strong>Vertex AI Search</strong> diventa <strong>Agent Search</strong>, mentre Vertex AI Studio e Agent Designer convergono nell'unico ambiente <strong>Agent Studio</strong>.",
+          "La stessa razionalizzazione tocca i servizi specialistici del catalogo. Vertex AI AutoML e Vertex AI Feature Store prendono rispettivamente il nome di <strong>Agent Platform AutoML</strong> e <strong>Agent Platform Feature Store</strong>. Sul versante della produttività aziendale, la soluzione prima nota come Google Agentspace diventa <strong>Gemini Enterprise</strong>. In parallelo <strong>NotebookLM</strong> prende in ambito cloud anche il nome di <strong>Gemini Notebook</strong>, affiancato dalla <strong>Gemini Notebook API</strong> per integrare sintesi fondate sulle fonti nei flussi applicativi.",
+          "Chiariti i nomi, un leader deve saper collocare senza esitazioni le cinque superfici rivolte alle persone. La <strong>Gemini app</strong> serve la produttività individuale quotidiana, mentre i <strong>Gems</strong> permettono di salvare e condividere assistenti con istruzioni fisse. <strong>Gemini for Google Workspace</strong> lavora dentro Gmail, Docs, Sheets, Slides e Meet sui file d'ufficio dell'utente. Quando invece occorre un punto d'ingresso unico per tutti i <em>dipendenti</em> sull'intero sapere sparso in azienda, la risposta corretta è <strong>Gemini Enterprise</strong>.",
+          "<strong>Gemini Enterprise</strong> collega con connettori nativi gli archivi Google e i sistemi terzi come <strong>SharePoint</strong>, <strong>Confluence</strong>, <strong>Jira</strong> e <strong>ServiceNow</strong>. Ogni ricerca rispetta rigorosamente i permessi ACL dell'utente interrogante, così nessuno vede mai sintesi tratte da documenti non autorizzati. La piattaforma include inoltre un <strong>Workflow Builder no-code</strong> con cui i team operativi automatizzano attività trasversali senza scrivere codice. Se invece il motore di ricerca va incorporato nel sito pubblico o nell'app per i <em>clienti esterni</em>, si adotta <strong>Agent Search</strong>.",
+          "Accanto agli utenti di business operano infine due copiloti verticali per i team tecnici. <strong>Gemini Code Assist</strong> affianca gli sviluppatori dentro l'IDE e nelle pull request per generare funzioni, scrivere test unitari, spiegare codice legacy e applicare standard interni sul codice privato aziendale. <strong>Gemini Cloud Assist</strong> vive invece nella Google Cloud Console per aiutare architetti e sistemisti a disegnare topologie cloud, diagnosticare incidenti dai log, ottimizzare costi e rafforzare regole IAM e sicurezza."
+        ],
+        "code": {
+          "title": "Tabella di conversione rapida della nomenclatura Google Cloud Next 2026",
+          "lines": [
+            "Vertex AI                      -> Gemini Enterprise Agent Platform (Agent Platform)",
+            "Vertex AI Search               -> Agent Search (ricerca e RAG per app/clienti esterni)",
+            "Vertex AI Studio + Designer    -> Agent Studio (progettazione prompt e agenti)",
+            "Vertex AI AutoML / FeatureStore-> Agent Platform AutoML / Agent Platform Feature Store",
+            "Google Agentspace              -> Gemini Enterprise (hub dipendenti + Workflow Builder no-code)",
+            "NotebookLM                     -> Gemini Notebook + Gemini Notebook API"
+          ],
+          "note": "Regola lampo per i quesiti di scenario: dipendenti interni su SharePoint/Jira = Gemini Enterprise; clienti esterni sul tuo portale = Agent Search."
+        },
+        "table": {
+          "title": "Bussola di scelta tra gli assistenti e le piattaforme dell'offerta Gemini 2026",
+          "headers": [
+            "Prodotto Google",
+            "Utente destinatario",
+            "Dove pesca i dati",
+            "Capacità distintiva chiave"
+          ],
+          "rows": [
+            [
+              "Gemini for Google Workspace",
+              "Singolo collaboratore in ufficio",
+              "Docs, Gmail, Sheets, Slides e Drive",
+              "Scrittura e sintesi direttamente dentro i file personali e di team"
+            ],
+            [
+              "Gemini Enterprise",
+              "Dipendenti dell'intera impresa",
+              "Workspace + SharePoint, Confluence, Jira, ServiceNow",
+              "Ricerca federata con rispetto permessi ACL utente e Workflow Builder no-code"
+            ],
+            [
+              "Agent Search",
+              "Clienti esterni o utenti di app custom",
+              "Data Store configurati dallo sviluppatore su GCP",
+              "API e widget di ricerca generativa citata integrabili nel tuo sito"
+            ],
+            [
+              "Gemini Code Assist",
+              "Sviluppatori software",
+              "Repository di codice nell'IDE e standard aziendali",
+              "Completamento, refactoring, generazione test e modernizzazione codice"
+            ],
+            [
+              "Gemini Cloud Assist",
+              "Architetti cloud, SRE e FinOps",
+              "Configurazioni, metriche, log e costi del progetto GCP",
+              "Diagnosi guasti infrastrutturali, disegno architetture e consigli costi/IAM"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Adottare Gemini Enterprise per abbattere i silos informativi interni dei dipendenti e Agent Search per costruire esperienze di ricerca citata rivolte ai clienti esterni.",
+          "alternative": "Costruire da zero connettori personalizzati e gestione permessi verso SharePoint, Jira e Confluence solo per offrire una ricerca interna ai colleghi.",
+          "why": "Gemini Enterprise eredita nativamente le liste di controllo accessi dei sistemi sorgente ed espone subito il Workflow Builder no-code.",
+          "tradeoff": "Richiede una licenza per postazione aziendale e una configurazione iniziale coordinata con gli amministratori delle identità."
+        }
+      },
+      {
+        "id": "m10c4",
+        "title": "Customer Engagement Suite (CCAI): Conversational Agents, Agent Assist, Insights e CCaaS",
+        "paragraphs": [
+          "Il servizio clienti è uno dei terreni dove l'intelligenza artificiale genera ritorni misurabili in poche settimane, purché non si confondano strumenti nati per attori e momenti diversi. Google Cloud raccoglie l'intera offerta sotto il nome di <strong>Customer Engagement Suite</strong>, evoluzione di Contact Center AI nota anche come <strong>Gemini Enterprise for Customer Experience</strong>. L'architettura si divide in quattro componenti precisi che possono essere adottati insieme oppure innestati su un centralino telefonico già esistente.",
+          "Il primo pilastro sono i <strong>Conversational Agents</strong>, agenti virtuali vocali e testuali che dialogano <em>direttamente col cliente finale</em> ventiquattro ore su ventiquattro. La loro forza industriale risiede nell'architettura ibrida. Impiegano <strong>flussi deterministici</strong> rigorosi per i passaggi obbligatori come verifica identità, codici OTP e massimali, affiancando <strong>risposte generative ancorate</strong> ai manuali per le domande libere. Risolvendo le richieste al primo contatto senza intervento umano, riducono le code e tagliano il <strong>costo medio per contatto</strong>.",
+          "Il secondo pilastro è <strong>Contact Center as a Service</strong>, siglato <strong>CCaaS</strong>: la piattaforma cloud completa di telefonia, code multicanale, instradamento intelligente e integrazione CRM. Si sceglie CCaaS quando l'azienda vuole sostituire centralini fisici rigidi con un'infrastruttura elastica gestita da Google. Il sistema assorbe così i picchi stagionali improvvisi e trasferisce la chiamata dall'agente virtuale all'operatore umano conservando tutto il contesto già raccolto.",
+          "Il terzo pilastro è <strong>Agent Assist</strong>, e qui cade uno dei trabocchetti classici d'esame. Agent Assist non parla col cliente da solo: è il <strong>copilota in tempo reale dell'operatore umano</strong> mentre la telefonata o la chat è già in corso. Ascolta il dialogo dal vivo, propone istantaneamente allo schermo dell'addetto la scheda normativa pertinente, suggerisce la risposta migliore, offre coaching sul tono e redige il riassunto di fine chiamata. Di conseguenza Agent Assist abbatte il <strong>tempo medio di gestione</strong> e accelera la formazione dei neoassunti, ma <em>non riduce il numero di contatti</em> entranti.",
+          "Il quarto pilastro è <strong>Conversational Insights</strong>, che lavora invece <em>a posteriori</em> sull'intero archivio delle conversazioni già concluse, sia umane sia virtuali. Analizzando trascrizioni e tracce audio su grandi numeri, fa emergere i motivi reali di contatto, le variazioni di sentimento, le pause anomale e le cause radice dei reclami ricorrenti. I responsabili operativi scoprono così se un picco di telefonate dipende da un bug dell'app mobile o da una fattura poco chiara, intervenendo a monte sul processo."
+        ],
+        "formulas": [
+          {
+            "title": "Impatto economico distinto tra Conversational Agents e Agent Assist nel contact center",
+            "expr": "Spesa totale = Contatti totali × (1 - Tasso risoluzione Conversational Agents) × Tempo medio umano ridotto da Agent Assist × Costo minuto operatore",
+            "example": "Su 100.000 contatti mensili, i Conversational Agents ne chiudono in autonomia il 45%. Sui restanti 55.000 gestiti da umani, Agent Assist taglia la durata media da 8 a 5,5 minuti grazie a ricerca istantanea e riassunto automatico."
+          }
+        ],
+        "example": {
+          "title": "Smistamento chirurgico dei tre strumenti AI in una compagnia assicurativa",
+          "text": "Dopo una grandinata estiva le chiamate triplicano. Il <strong>CCaaS</strong> regge l'urto di rete, mentre i <strong>Conversational Agents</strong> raccolgono in autonomia le denunce standard riducendo la coda. Sui sinistri complessi passati agli esperti interviene <strong>Agent Assist</strong> suggerendo in diretta i massimali di polizza. A fine settimana <strong>Conversational Insights</strong> rivela che il venti per cento delle chiamate nasceva da un modulo PDF poco chiaro sul sito."
+        },
+        "table": {
+          "title": "Matrice distintiva dei quattro componenti della Customer Engagement Suite",
+          "headers": [
+            "Componente suite",
+            "Chi lo usa direttamente",
+            "Momento in cui agisce",
+            "Metrica primaria migliorata"
+          ],
+          "rows": [
+            [
+              "Conversational Agents",
+              "Il cliente finale (voce o chat)",
+              "Prima dell'operatore, in self-service h24",
+              "Tasso di contenimento e minor costo per contatto"
+            ],
+            [
+              "CCaaS",
+              "Intera struttura contact center",
+              "Infrastruttura continua di coda e routing",
+              "Disponibilità multicanale ed elasticità sui picchi"
+            ],
+            [
+              "Agent Assist",
+              "L'operatore umano al terminale",
+              "Durante la singola conversazione viva",
+              "Riduzione tempo medio di gestione AHT e onboarding"
+            ],
+            [
+              "Conversational Insights",
+              "Manager CX, qualità e analisti",
+              "Dopo la chiusura su migliaia di contatti",
+              "Scoperta motivi di contatto, sentiment e cause radice"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Combinare flussi deterministici e risposte generative nei Conversational Agents per deflazionare i contatti ripetitivi, affiancando Agent Assist agli umani sui casi ad alta empatia o complessità.",
+          "alternative": "Affidare rimborsi e verifiche d'identità a un chatbot puramente libero senza binari deterministici, oppure aspettarsi che Agent Assist riduca le chiamate in ingresso.",
+          "why": "I binari deterministici garantiscono il rispetto delle procedure obbligatorie, mentre ogni modulo della suite colpisce la propria leva specifica di costo o qualità.",
+          "tradeoff": "Richiede una progettazione congiunta tra chi disegna i dialoghi automatici e chi cura la base documentale letta dagli operatori."
+        }
+      },
+      {
+        "id": "m10c5",
+        "title": "Strumenti per agenti (Extensions, Functions, Data Stores, Plugins) e API AI pre-addestrate",
+        "paragraphs": [
+          "Un agente su <strong>Gemini Enterprise Agent Platform</strong> passa dalle parole ai fatti attraverso quattro categorie ufficiali di strumenti che bisogna distinguere con rigore. Le <strong>Extensions</strong> sono connettori gestiti in cui è direttamente la piattaforma cloud a eseguire la chiamata verso l'API esterna e a riportare il dato nel ciclo dell'agente. Le <strong>Functions</strong> usano invece il Function Calling delegato. Il modello propone funzione e parametri JSON, ma lascia alla <em>tua applicazione</em> il compito di controllare i permessi ed eseguire l'azione critica.",
+          "La terza categoria sono i <strong>Data Stores</strong>, archivi indicizzati di PDF, siti web o tabelle BigQuery che forniscono grounding citato all'agente. Basta aggiornare i file nel Data Store per dare risposte fresche in pochi minuti senza mai riaddestrare i pesi del modello. La quarta categoria sono i <strong>Plugins</strong> verso applicazioni esterne. Tra i cataloghi Google Cloud vale inoltre una distinzione netta: <strong>Google Cloud API Library</strong> attiva i servizi di progetto, <strong>Model Garden</strong> espone oltre duecento modelli e <strong>Agent Garden</strong> offre schemi di agenti e strumenti pronti.",
+          "Prima di costruire agenti custom o addestrare reti neurali, un leader verifica sempre se il problema è già risolto dalle <strong>Pre-built AI APIs</strong>. Queste interfacce pre-addestrate funzionano subito via chiamata REST senza dataset di training e senza competenze di Machine Learning. Sul fronte visivo e documentale ogni servizio ha un bersaglio preciso. <strong>Cloud Vision API</strong> analizza una singola immagine per OCR grezzo, oggetti o volti. <strong>Document AI</strong> comprende invece l'impaginazione di moduli, fatture e contratti estraendo campi chiave-valore strutturati, mentre <strong>Video Intelligence API</strong> segue oggetti e cambi d'inquadratura lungo il tempo.",
+          "La stessa precisione guida le API linguistiche e vocali pronte all'uso. <strong>Speech-to-Text</strong> converte flussi parlati in testo scritto e <strong>Text-to-Speech</strong> sintetizza voci naturali per sistemi telefonici o chioschi. Per il multilinguismo, <strong>Cloud Translation API</strong> traduce stringhe dinamiche e messaggi, mentre <strong>Document Translation</strong> traduce interi file PDF, Word o presentazioni mantenendo intatti impaginazione grafica, tabelle e stili originali. <strong>Cloud Natural Language API</strong> estrae infine entità, sintassi, categorie e sentimento da testi standard a costi minimi.",
+          "Esistono infine casi in cui il dominio aziendale è così specifico che un'API generica pre-addestrata non basta. Si pensi al riconoscimento visivo di cinque difetti esclusivi sulle proprie ceramiche industriali oppure alla previsione di insolvenza su colonne storiche proprietarie. Quando l'azienda possiede dati ben puliti ed etichettati ma non dispone di ingegneri ML, la scelta esatta è <strong>Agent Platform AutoML</strong>. Il servizio seleziona l'architettura migliore, addestra, valuta ed espone un modello su misura senza scrivere una riga di codice matematico."
+        ],
+        "code": {
+          "title": "Regola decisionale rapida tra Extensions, Functions, Pre-built APIs e AutoML",
+          "lines": [
+            "Azione eseguita direttamente da Agent Platform?   -> Extension (es. Code Interpreter, connettore gestito)",
+            "Azione eseguita e validata dal tuo backend app?   -> Function (il modello propone JSON, il tuo codice agisce)",
+            "Zero dati di training + compito standard pronto?  -> Pre-built AI API (Document AI, Vision, Video, Speech)",
+            "Dati proprietari etichettati + zero team ML?      -> Agent Platform AutoML (modello custom senza codice ML)"
+          ],
+          "note": "Non usare Cloud Vision per estrarre campi contabili da mille fatture strutturate: quello è il mestiere nativo di Document AI."
+        },
+        "example": {
+          "title": "Automazione sinistri esteri combinando Document Translation, Document AI e Functions",
+          "text": "Un cliente invia una fattura medica in tedesco in formato PDF. Il flusso chiama prima <strong>Document Translation</strong> per ottenere il PDF tradotto con layout identico, poi passa il file a <strong>Document AI</strong> per estrarre importi e date certi. Infine un agente su <strong>Agent Platform</strong> verifica le clausole sul <strong>Data Store</strong> di polizza ed emette una <strong>Function</strong> di liquidazione che il gestionale bancario valida prima del bonifico."
+        },
+        "table": {
+          "title": "Guida alla scelta tra API AI pre-addestrate e AutoML su Google Cloud",
+          "headers": [
+            "Servizio Google Cloud",
+            "Input e compito specifico",
+            "Dati di training richiesti",
+            "Differenza chiave da non confondere"
+          ],
+          "rows": [
+            [
+              "Document AI",
+              "Fatture, moduli, ricevute, documenti identità",
+              "Nessuno sui processori predefiniti",
+              "Capisce layout e campi strutturati, non fa solo OCR piatto"
+            ],
+            [
+              "Cloud Vision API",
+              "Singola foto per OCR grezzo, oggetti, loghi, moderazione",
+              "Nessuno",
+              "Lavora su immagini statiche singole, non su moduli complessi o video"
+            ],
+            [
+              "Video Intelligence API",
+              "Filmati per tracking oggetti, scene e minutaggio",
+              "Nessuno",
+              "Analizza la continuità temporale tra fotogrammi e cambi scena"
+            ],
+            [
+              "Translation vs Document Translation",
+              "Stringhe di testo vs interi file PDF/Office impaginati",
+              "Nessuno",
+              "Document Translation preserva fedelmente grafica e tabelle del file"
+            ],
+            [
+              "Agent Platform AutoML",
+              "Immagini, tabelle, testo o video specifici della tua azienda",
+              "Dataset proprietario etichettato pulito",
+              "Crea un modello custom proprietario senza scrivere codice ML"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Adottare le Pre-built AI APIs per tutti i compiti standard su documenti, voce e traduzioni, usare Functions per le transazioni critiche controllate dal proprio codice e riservare AutoML ai soli domini proprietari etichettati.",
+          "alternative": "Addestrare modelli custom da zero per leggere fatture standard o lasciare che un agente chiami direttamente endpoint bancari irreversibili senza controllo applicativo.",
+          "why": "Le API pre-addestrate vanno in produzione in un giorno senza raccogliere dati, mentre le Functions mantengono il tuo backend custode finale dei permessi.",
+          "tradeoff": "Le API pre-addestrate seguono tassonomie generali e vanno affiancate da AutoML o Gemini quando le categorie sono uniche della tua azienda."
+        }
+      }
+    ],
+    "caseStudy": {
+      "title": "Trasformazione omni-canale e documentale di una multiservizi europea con la suite Google Cloud 2026",
+      "context": "Una utility energetica con tre milioni di clienti e quattromila dipendenti affronta tre problemi: gli operatori interni perdono venti minuti a cercare procedure sparse tra SharePoint, Confluence e ServiceNow; il call center è sommerso da chiamate ripetitive sulle bollette e da pratiche PDF multilingua; un team vorrebbe addestrare da zero un LLM sulle conversazioni sperando che impari da solo in esercizio.",
+      "steps": [
+        {
+          "label": "1. Correzione dei falsi miti sui dati e sblocco dei dipendenti con Gemini Enterprise",
+          "detail": "L'architetto ferma subito l'idea del modello che impara in inferenza, bonifica i documenti obsoleti secondo le sei dimensioni di qualità dati e attiva Gemini Enterprise per i dipendenti con connettori ACL verso SharePoint, Confluence e ServiceNow più Workflow Builder no-code."
+        },
+        {
+          "label": "2. Ricerca esterna con Agent Search e smistamento documentale pre-addestrato",
+          "detail": "Sul portale clienti pubblico viene integrato Agent Search ancorato a Data Stores aggiornati, mentre gli allegati esteri delle volture vengono processati in automatico con Document Translation e Document AI senza dover raccogliere dati di training."
+        },
+        {
+          "label": "3. Ridisegno del contact center con la Customer Engagement Suite",
+          "detail": "I Conversational Agents ibridi assumono il primo contatto riducendo del quaranta per cento le chiamate agli umani e usando Functions validate dal backend per le rateizzazioni; sulle chiamate complesse Agent Assist dimezza il tempo di gestione degli operatori."
+        },
+        {
+          "label": "4. Miglioramento continuo con Conversational Insights e AutoML mirato",
+          "detail": "Conversational Insights analizza a posteriori tutte le chiusure scoprendo una dicitura ambigua in bolletta, mentre sulle foto dei contatori guasti etichettate dai tecnici viene addestrato senza ingegneri ML un classificatore preciso su Agent Platform AutoML."
+        }
+      ],
+      "outcome": "Il costo medio per contatto scende del trentotto per cento, il tempo di gestione umano cala di due minuti a chiamata grazie ad Agent Assist, i dipendenti trovano procedure certificate rispettando i permessi aziendali e nessuna risposta cade in fallimenti silenziosi da fonti superate."
+    },
+    "firstMoves": [
+      "Classifica sempre i tuoi dati guardando il contenuto e mai il contenitore: testi liberi dentro una colonna SQL restano dati non strutturati, e un ID o una data non sono mai un'etichetta ML.",
+      "Prima di approvare un dataset per AI, passalo al vaglio delle sei dimensioni ufficiali — Completezza dei sottogruppi, Coerenza, Rilevanza, Disponibilità, Formato e Costo — per prevenire bias e fallimenti silenziosi.",
+      "Ricorda ai referenti di business che un modello in produzione non impara dalle richieste servite: progetta fin dal giorno uno l'aggiornamento dei Data Stores e il monitoraggio del Model Drift.",
+      "Aggiorna il vocabolario architetturale alla mappa 2026: Gemini Enterprise per la ricerca interna multi-sorgente dei dipendenti, Agent Search per i portali clienti esterni e Agent Platform per lo sviluppo e MLOps.",
+      "Nel contact center abbina ogni obiettivo allo strumento esatto: Conversational Agents per ridurre i contatti e il costo unitario, Agent Assist per ridurre la durata delle chiamate umane e Conversational Insights per l'analisi a posteriori.",
+      "Scegli Functions anziché Extensions ogni volta che un'azione dell'agente modifica dati critici o muove denaro e richiede validazione deterministica dentro il tuo backend applicativo.",
+      "Prima di avviare un progetto di addestramento custom, verifica se Document AI, Document Translation, Speech-to-Text o Video Intelligence risolvono già il compito a zero dati di training, usando Agent Platform AutoML solo sui domini proprietari etichettati."
+    ]
+  },
+  {
+    "id": "m11",
+    "number": 11,
+    "code": "Modulo 11",
+    "title": "Ingegneria dell'output, strategia AI, SAIF, Responsible AI e certificazione Leader",
+    "question": "Come si scelgono con rigore economico le leve per migliorare le risposte di un modello, quali sette passi guidano un progetto AI aziendale evitando i rischi di sicurezza SAIF e privacy, e come si affrontano gli scenari della certificazione Google Cloud Generative AI Leader?",
+    "minutes": 55,
+    "summary": "La leadership nell'Intelligenza Artificiale generativa non consiste nello scrivere l'algoritmo più complesso, ma nello scegliere la leva più semplice, sicura e misurabile per risolvere un problema reale di business. Questo modulo chiude il percorso coprendo i Domini 3 e 4 della certificazione Google Cloud Generative AI Leader: la diagnosi dei limiti dei foundation model e la scala progressiva dal Prompt Engineering al Grounding fino al Fine-Tuning; la regola Buy-before-Build e i sette passi ufficiali di adozione aziendale; la protezione dell'intero ciclo di vita tramite il Secure AI Framework (SAIF) e Security Command Center; l'applicazione concreta della Responsible AI tra anonimizzazione, pseudonimizzazione, equità per sottogruppi e presidio umano; infine il metodo pratico per smascherare le trappole ricorrenti negli scenari d'esame.",
+    "chapters": [
+      {
+        "id": "m11c1",
+        "title": "Limiti dei Foundation Model, tecniche di Prompting e parametri di campionamento",
+        "paragraphs": [
+          "Ogni modello fondazionale presenta limiti strutturali che un responsabile deve saper diagnosticare prima di stanziare budget. La <strong>dipendenza dai dati</strong> riguarda la copertura: il modello ignora documenti privati mai visti in addestramento. Il <strong>knowledge cutoff</strong> riguarda invece il tempo: il modello non conosce nulla di ciò che è accaduto dopo la chiusura della raccolta dati. In entrambi i casi, invece di ammettere l'ignoranza, un modello linguistico tende a produrre <strong>allucinazioni</strong> fluide e sicure di sé.",
+          "La regola cardine di Google Cloud abbina a ogni difetto il rimedio più economico seguendo una scala rigorosa. Si parte sempre dal <strong>Prompt Engineering</strong> per correggere formato, tono e struttura senza toccare i pesi. Si passa poi a <strong>Grounding e RAG</strong> quando mancano fatti freschi o proprietari, distinguendo tra dati <em>first-party</em> creati dall'azienda, dati <em>third-party</em> acquisiti da fornitori e <em>world data</em> pubblici via Google Search. Solo se resta un divario persistente di stile o gergo specialistico si valuta il <strong>Prompt Tuning</strong> con pesi congelati o il <strong>Fine-Tuning</strong> completo.",
+          "Anche le tecniche di scrittura del prompt seguono una tassonomia precisa richiesta in sede di progettazione e certificazione. Lo schema <strong>Zero-shot</strong> impartisce solo l'istruzione; <strong>One-shot</strong> e <strong>Few-shot</strong> aggiungono uno o pochi esempi variegati per fissare uno schema di uscita senza esagerare fino all'irrigidirsi sugli esempi. Il <strong>Role prompting</strong> assegna un ruolo professionale che orienta vocabolario e taglio, ma non aggiunge mai conoscenze fattuali mancanti.",
+          "Quando il compito richiede più passaggi logici entrano in gioco tre architetture superiori. Il <strong>Prompt chaining</strong> spezza un lavoro complesso in prompt sequenziali con output intermedi ispezionabili, portando il controllo qualità a metà catena. Il <strong>Chain-of-Thought</strong> chiede al modello di esplicitare il ragionamento passo dopo passo prima del verdetto, rendendo verificabili calcoli e deduzioni. Lo schema <strong>ReAct</strong> alterna ragionamento e azioni esterne di ricerca o calcolo, costituendo il motore concettuale degli agenti.",
+          "A valle del prompt agiscono i parametri di campionamento e sicurezza. La <strong>Temperature</strong> regola quanto nettamente il modello favorisce i token più probabili: abbassarla aumenta la coerenza tra risposte ripetute, ma non elimina mai un'allucinazione causata da fatti assenti. Il parametro <strong>Top-P</strong> seleziona in modo adattivo il nucleo minimo di parole che raggiunge una probabilità cumulativa, a differenza del numero fisso di <strong>Top-K</strong>. Infine il tetto <strong>Max output tokens</strong> tronca a metà frase le risposte troppo lunghe, mentre i <strong>Safety settings</strong> fissano soglie di blocco per categoria di danno."
+        ],
+        "formulas": [
+          {
+            "title": "Scala di costo e manutenzione delle leve di miglioramento dell'output",
+            "expr": "1. Prompt Engineering (minuti, zero infra)  <  2. Grounding / RAG (fatti freschi e citati)  <  3. Prompt Tuning / Fine-Tuning (pesi o soft-prompt su centinaia di esempi)  +  HITL sui casi ad alto rischio",
+            "example": "Se un assistente assicurativo cita massimali dell'anno scorso, abbassare la temperatura a zero o riaddestrare il modello ogni mese è un errore progettuale: il rimedio corretto è aggiornare il documento nel Data Store RAG mantenendo revisione umana sulle liquidazioni."
+          }
+        ],
+        "table": {
+          "title": "Diagnosi del sintomo e scelta immediata della leva corretta",
+          "headers": [
+            "Sintomo osservato in esercizio",
+            "Causa radice reale",
+            "Rimedio raccomandato da Google Cloud",
+            "Falso rimedio da evitare"
+          ],
+          "rows": [
+            [
+              "Risposta inventata su prezzi o norme recenti",
+              "Superamento del knowledge cutoff temporale",
+              "Grounding con Google Search o RAG su listini correnti",
+              "Abbassare la temperatura o fare fine-tuning continuo"
+            ],
+            [
+              "Formato disordinato o tono inadatto al destinatario",
+              "Istruzione ambigua e assenza di esempi guida",
+              "Role prompting unito a due o tre esempi Few-shot",
+              "Cambiare piattaforma cloud o addestrare un modello da zero"
+            ],
+            [
+              "Errori su deduzioni logiche a più passaggi",
+              "Salto diretto alla conclusione senza passaggi intermedi",
+              "Chain-of-Thought o scomposizione in Prompt chaining",
+              "Alzare Top-P o allungare solo il limite di token"
+            ],
+            [
+              "Risposta corretta che si interrompe a metà frase",
+              "Raggiungimento del tetto Max output tokens",
+              "Aumentare Max output tokens e chiedere sintesi nel prompt",
+              "Ripetere il fine-tuning del modello fondazionale"
+            ],
+            [
+              "Degrado lento delle prestazioni dopo alcuni mesi",
+              "Model drift dovuto al mutamento dei dati reali in ingresso",
+              "Monitoraggio continuo su Agent Platform e ricalibrazione",
+              "Trattarlo come un guasto di rete temporaneo"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Fissare in produzione una versione stabile del modello, collaudare ogni nuova versione contro i propri KPI aziendali prima della promozione e presidiare le decisioni critiche con Human-in-the-Loop.",
+          "alternative": "Puntare a occhi chiusi all'alias mobile dell'ultimo modello rilasciato eliminando la revisione umana appena i primi test sembrano fluidi.",
+          "why": "Il prompt engineering e il RAG riducono la frequenza degli errori statistici, ma solo un revisore umano prima dell'effetto giuridico o finanziario intercetta il singolo caso anomalo ad alto impatto.",
+          "tradeoff": "Richiede una coda di approvazione rapida per le pratiche sopra soglia e una sessione periodica di test quando una versione stabile si avvicina al ritiro programmato."
+        }
+      },
+      {
+        "id": "m11c2",
+        "title": "Strategia Buy-before-Build, i sette passi di adozione e misura del ROI",
+        "paragraphs": [
+          "Una trasformazione AI efficace parte sempre da un problema aziendale misurabile e lavora a ritroso verso la tecnologia, mai il contrario. Le soluzioni generative ricadono in quattro famiglie: generazione di testo, immagini o video, codice ed <strong>esperienze personalizzate</strong>. La vera personalizzazione genera contenuti sui dati specifici di ciascun individuo e non si limita a ordinare una lista uguale per tutti.",
+          "Nella scelta architetturale la decisione incrocia <strong>requisiti di business</strong> — obiettivi, utenti, budget, scadenze e obblighi normativi che restringono il campo — con <strong>vincoli tecnici</strong> come qualità dei dati, integrazioni, competenze e infrastruttura. Il principio guida è <strong>Buy-before-Build</strong>: si sceglie sempre la profondità costruttiva più semplice che soddisfa il requisito. Prima un'applicazione pronta come Gemini for Workspace o Gemini Enterprise, poi una soluzione ancorata ai dati con Agent Search, quindi un modello affinato; addestrare un foundation model da zero non è quasi mai giustificato per un'impresa.",
+          "Google Cloud raccomanda una sequenza ordinata in <strong>sette passi per integrare la Gen AI</strong>. Si parte definendo visione e casi d'uso, valutando la prontezza di dati e persone e selezionando la soluzione più adatta. Seguono poi un pilota circoscritto, l'istituzione di governance e sicurezza, l'integrazione su scala graduale e la misura continua. Un pilota ben progettato trasforma l'incertezza in evidenza economica: anche fermare in due settimane un caso con dati immaturi è un pieno successo strategico.",
+          "Un errore frequente nei piloti è far provare lo strumento solo ad amministratori dotati di permessi completi, dimenticando di testare i confini di accesso reali prima dell'apertura ai reparti. Sul fronte organizzativo occorre invece bilanciare la spinta <strong>Top-down</strong> della direzione, che fissa priorità, budget e regole d'uso, con l'energia <strong>Bottom-up</strong> dei team operativi che scoprono sul campo gli attriti quotidiani e diventano campioni interni di adozione.",
+          "Infine, il valore va dimostrato con <strong>KPI di risultato aziendale</strong> fissati insieme a una linea di base prima del lancio: ore risparmiate per pratica, riduzione del costo per contatto, tasso di conversione o soddisfazione cliente. Contare solo il numero di prompt inviati o i punteggi su benchmark accademici pubblici misura l'attività ma non il valore. Il calcolo del <strong>ROI</strong> deve sempre confrontare il beneficio totale con il costo totale di esercizio, inclusi preparazione dati, licenze, revisione umana e gestione del cambiamento."
+        ],
+        "formulas": [
+          {
+            "title": "ROI netto di un'iniziativa Gen AI su base annua",
+            "expr": "ROI (%) = [ (Valore annuo misurato su baseline - Costi totali di licenze, token, dati, governance e formazione) / Costi totali ] * 100",
+            "example": "Se un sistema Agent Assist riduce di 90 secondi la gestione di 120.000 chiamate annue generando 75.000 euro di capacità recuperata a fronte di 25.000 euro complessivi tra piattaforma, integrazione e formazione operatori, il ROI netto del primo anno è pari al 200%."
+          }
+        ],
+        "code": {
+          "title": "I 7 passi ufficiali Google Cloud per implementare una soluzione Gen AI trasformativa",
+          "lines": [
+            "1. VISIONE E USE CASE  : Parti dal problema di business e fissa KPI e baseline pre-lancio",
+            "2. READINESS           : Verifica disponibilità e qualità dei dati, competenze e vincoli legali",
+            "3. SELEZIONE SOLUZIONE : Applica la scala Ready-to-use -> Grounded -> Tuned (Buy before Build)",
+            "4. PILOTA              : Testa con utenti reali e permessi ristretti per raccogliere evidenze rapide",
+            "5. GOVERNANCE & SEC    : Blinda IAM, SAIF, privacy e policy d'uso prima di allargare il bacino",
+            "6. INTEGRAZIONE & SCALA: Collega i processi core e accompagna le persone col change management",
+            "7. MISURA E ITERAZIONE : Confronta i KPI di business con la baseline, correggi il drift e ottimizza"
+          ],
+          "note": "Quando uno scenario aziendale descrive un progetto AI bloccato o deludente, risali sempre a quale dei sette passi è stato saltato: nella maggioranza dei casi manca la verifica dati al passo 2, la governance al passo 5 o la baseline al passo 1."
+        },
+        "table": {
+          "title": "Profondità costruttiva: quando comprare pronto, ancorare o personalizzare",
+          "headers": [
+            "Livello di adozione",
+            "Esempio nell'ecosistema Google",
+            "Tempo al valore e sforzo tecnico",
+            "Quando è la scelta vincente"
+          ],
+          "rows": [
+            [
+              "1 · Prodotto pronto (Ready-to-use)",
+              "Gemini app, Gems, Gemini for Workspace, Gemini Enterprise",
+              "Giorni · Zero sviluppo ML",
+              "Produttività trasversale dei dipendenti e ricerca interna standard"
+            ],
+            [
+              "2 · Soluzione ancorata (Grounded)",
+              "Agent Search, Conversational Agents con Data Store",
+              "Settimane · Configurazione low-code",
+              "Risposte citate su cataloghi, polizze o portali clienti aggiornati spesso"
+            ],
+            [
+              "3 · Modello affinato (Tuned)",
+              "Fine-tuning su Agent Platform o LoRA su Gemma 3",
+              "Settimane/Mesi · Dataset curato ed eval",
+              "Stile proprietario rigido o distillazione su un compito ad altissimo volume"
+            ],
+            [
+              "4 · Agente custom (Code-first)",
+              "ADK su Agent Engine, Cloud Run e RAG APIs su misura",
+              "Mesi · Team software e MLOps",
+              "Processi core differenzianti intrecciati a transazioni e logiche proprietarie"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Adottare soluzioni prebuilt governate per la produttività generale dei dipendenti e concentrare il budget di sviluppo custom su Agent Platform solo sui pochi processi clienti davvero differenzianti.",
+          "alternative": "Costruire internamente da zero un chatbot aziendale per riassumere email e cercare PDF su Drive quando Gemini for Workspace e Gemini Enterprise lo fanno già nativamente.",
+          "why": "Ricostruire in casa funzionalità standard assorbe mesi di ingegneria e manutenzione continua senza creare alcun vantaggio competitivo rispetto ai concorrenti.",
+          "tradeoff": "Impone di accettare i flussi standard del prodotto chiavi in mano sulle attività interne non strategiche."
+        }
+      },
+      {
+        "id": "m11c3",
+        "title": "Secure AI Framework (SAIF), minacce al ciclo ML e Security Command Center",
+        "paragraphs": [
+          "La <strong>Secure AI</strong> non va confusa né con l'uso dell'AI per la cybersecurity né con i soli principi etici di equità. Significa proteggere dati, modelli, infrastrutture e interazioni da attacchi e abusi lungo <strong>tutte le fasi del ciclo di vita ML</strong>. Poiché un attaccante colpisce sempre l'anello più debole tra ingestione dati, addestramento, rilascio e monitoraggio, quel singolo anello scoperto definisce il rischio reale dell'intero impianto.",
+          "Le minacce specifiche ai sistemi AI agiscono in momenti diversi e richiedono difese distinte. Il <strong>Data poisoning</strong> inquina i dati di addestramento o le fonti documentali per alterare il comportamento futuro del modello. La sola cifratura non lo ferma se il file falsificato entra da un canale autorizzato: servono controlli di provenienza e filtri sulle anomalie. L'attacco di <strong>Evasion</strong> costruisce invece input ingannevoli in fase di inferenza contro un modello già addestrato, mentre la <strong>Prompt injection</strong> tenta di scavalcare le istruzioni di sistema o sottrarre segreti.",
+          "Un vettore di fuga spesso sottovalutato dai team nasce dalle <strong>fonti di Grounding e RAG</strong>. Anche se il modello base non è mai stato addestrato su stipendi o contratti riservati, indicizzare una cartella condivisa senza filtri di permesso consente a qualunque utente interno di estrarre quelle cifre tramite una domanda ben formulata. Il recupero documentale deve quindi applicare sempre i permessi di lettura dell'utente richiedente.",
+          "Per dare alle imprese un metodo organico, Google ha pubblicato il <strong>Secure AI Framework (SAIF)</strong>, un quadro volontario in <strong>sei elementi cardine</strong>. I primi tre chiedono di estendere solide fondamenta di sicurezza cloud, ampliare rilevamento e risposta alle minacce AI e automatizzare le difese. Gli altri tre impongono di armonizzare i controlli di piattaforma, adattare le difese tramite <em>red teaming</em> continuo e contestualizzare i rischi AI nei processi di business.",
+          "Su Google Cloud l'attuazione di SAIF poggia su un modello di <strong>responsabilità condivisa</strong>: Google blinda l'infrastruttura fisica e la cifratura predefinita, mentre il cliente governa identità, dati e uso accettabile. Ricorda che la cifratura automatica non protegge mai un dato da chi ha ricevuto un permesso IAM eccessivo. Gli strumenti operativi lavorano in squadra: infrastruttura <em>secure-by-design</em>, <strong>IAM</strong> a privilegio minimo, <strong>Security Command Center</strong> per rilevare vulnerabilità di postura su tutta l'organizzazione come bucket pubblici esposti, <strong>Model Armor</strong> sui prompt e monitoraggio continuo dei carichi."
+        ],
+        "table": {
+          "title": "Mappa delle minacce AI, fase colpita e presidio Google Cloud secondo SAIF",
+          "headers": [
+            "Minaccia o vulnerabilità",
+            "Fase del ciclo ML colpita",
+            "Perché il controllo classico fallisce",
+            "Presidio efficace su Google Cloud"
+          ],
+          "rows": [
+            [
+              "Data poisoning",
+              "Ingestione e preparazione dati",
+              "Il file malevolo è cifrato e arriva da un fornitore autenticato",
+              "Verifica di provenienza, screening anomalie e versioning dei dataset"
+            ],
+            [
+              "Evasion e Prompt injection",
+              "Inferenza e uso dell'agente",
+              "Il firewall di rete vede una normale richiesta HTTPS legittima",
+              "Model Armor in ingresso/uscita, separazione istruzioni e red teaming"
+            ],
+            [
+              "Esfiltrazione via RAG interno",
+              "Recupero da Data Store aziendale",
+              "Il Service Account dell'app legge tutto l'archivio senza distinguere chi chiede",
+              "Permissions-aware grounding allineato alle ACL dell'utente finale"
+            ],
+            [
+              "Bucket o endpoint lasciato pubblico",
+              "Configurazione e deploy cloud",
+              "Errore umano di configurazione in un progetto secondario",
+              "Security Command Center a livello Organizzazione e policy restrittive"
+            ],
+            [
+              "Abuso da chiamante autorizzato",
+              "Esercizio quotidiano",
+              "La cifratura a riposo non ferma un account interno compromesso",
+              "IAM a privilegio minimo, Workload Monitoring e Cloud Audit Logs"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Attivare Security Command Center a livello organizzazione insieme a IAM a privilegio minimo, Model Armor e verifica dei permessi utente su ogni indice di grounding fin dal pilota.",
+          "alternative": "Affidarsi alla sola cifratura automatica a riposo di Google Cloud rimandando la revisione dei permessi IAM e delle posture dei bucket a dopo il lancio in produzione.",
+          "why": "La cifratura predefinita protegge i dischi fisici ma decifra trasparentemente i dati per chiunque possieda un ruolo IAM troppo ampio o acceda a una risorsa mal configurata.",
+          "tradeoff": "Richiede il coordinamento preventivo tra team AI e sicurezza cloud prima di collegare archivi aziendali veri."
+        }
+      },
+      {
+        "id": "m11c4",
+        "title": "Responsible AI in azienda: Privacy, Anonimizzazione, Equità e presidio umano",
+        "paragraphs": [
+          "La <strong>Responsible AI</strong> non è un manifesto filosofico opzionale, ma un requisito operativo che protegge fiducia dei clienti, reputazione del marchio e conformità legale. I <strong>Google AI Principles</strong> poggiano su tre pilastri congiunti: innovazione coraggiosa, sviluppo e rilascio responsabili, progresso collaborativo. Questi principi guidano i prodotti Google, ma la <strong>responsabilità giuridica e l'accountability finale</strong> per le decisioni prese con l'AI restano sempre in capo all'organizzazione che mette in esercizio la soluzione.",
+          "Sul fronte della riservatezza occorre padroneggiare due tecniche che gli esami e i garanti distinguono con nettezza chirurgica. L'<strong>Anonimizzazione</strong> rimuove o trasforma gli identificatori in modo totalmente irreversibile per chiunque, neutralizzando anche i <em>quasi-identificatori</em> come la combinazione di codice postale, data di nascita e professione. La <strong>Pseudonimizzazione</strong> sostituisce invece i nomi diretti con codici o token reversibili tramite una tabella di raccordo custodita separatamente: riduce l'esposizione durante l'analisi, ma il dato resta giuridicamente personale finché il ricollegamento è possibile.",
+          "Ricorda inoltre che <strong>ogni prompt inviato a un servizio esterno è una comunicazione di dati</strong>: nessun filtro sull'output può cancellare informazioni riservate già spedite in ingresso su uno strumento consumer non approvato. La difesa corretta combina l'adozione di servizi enterprise con impegno contrattuale a non addestrare sui dati del cliente, regole chiare per il personale e redazione preventiva dei campi sensibili.",
+          "Anche <strong>Trasparenza</strong> e <strong>Spiegabilità</strong> rispondono a due domande diverse. La trasparenza opera a livello di sistema: dichiarare apertamente all'utente che sta interagendo con un'intelligenza artificiale e documentare limiti e scopo del modello tramite <em>Model Cards</em>. La spiegabilità riguarda invece il singolo verdetto tramite <em>feature attributions</em> calcolate sul modello stesso. Una giustificazione scritta a posteriori da un LLM può infatti suonare fluida senza riflettere davvero ciò che ha guidato la decisione.",
+          "Infine, l'<strong>Equità (Fairness)</strong> contro i <em>bias</em> non si dimostra mai guardando solo l'accuratezza media globale o cancellando la colonna del genere o della regione, perché restano variabili proxy correlate. L'unica prova valida consiste nel <strong>misurare tassi di errore ed esiti separatamente per ciascun sottogruppo</strong>. Sui contenuti multimediali generati, la filigrana impercettibile <strong>SynthID</strong> tutela la tracciabilità dell'origine artificiale, mentre sulle decisioni ad alto impatto per le persone resta obbligatorio il presidio <strong>Human-in-the-Loop</strong> graduato per rischio prima che l'esito produca effetti."
+        ],
+        "table": {
+          "title": "Le cinque dimensioni della Responsible AI e come verificarle concretamente",
+          "headers": [
+            "Dimensione",
+            "Domanda di controllo per il leader",
+            "Evidenza concreta richiesta",
+            "Falsa sicurezza da respingere"
+          ],
+          "rows": [
+            [
+              "Privacy dei dati",
+              "Il dato deve essere irriconoscibile per sempre o ricollegabile a fine analisi?",
+              "Anonimizzazione sui quasi-identificatori oppure Pseudonimizzazione con chiave isolata",
+              "Togliere solo nome e cognome lasciando CAP, nascita e storico acquisti"
+            ],
+            [
+              "Trasparenza",
+              "L'utente sa di parlare con un'AI e conosciamo i confini del modello?",
+              "Avviso chiaro in interfaccia, Model Card aggiornata e filigrana SynthID sui media",
+              "Nascondere la natura automatica del bot per sembrare più umani"
+            ],
+            [
+              "Spiegabilità",
+              "Possiamo motivare perché questa singola richiesta ha ricevuto questo esito?",
+              "Citazioni puntuali alle fonti RAG o feature attributions per singola predizione",
+              "Chiedere a un secondo prompt generativo di inventare una giustificazione plausibile"
+            ],
+            [
+              "Bias ed Equità",
+              "Il sistema penalizza sistematicamente una categoria di utenti o territori?",
+              "Audit comparativo dei tassi di errore e approvazione su ciascun sottogruppo",
+              "Accontentarsi del 96% di accuratezza media o rimuovere una sola colonna anagrafica"
+            ],
+            [
+              "Accountability e HITL",
+              "Chi risponde dell'esito e chi blocca un errore grave prima che colpisca il cliente?",
+              "Business owner nominato e approvazione umana preventiva sui casi ad alto rischio",
+              "Delegare il blocco definitivo alla sola confidenza numerica del modello"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Applicare l'anonimizzazione irreversibile quando i dataset escono dal perimetro operativo per studio o test, e usare la pseudonimizzazione con chiave separata in KMS quando il processo richiede di ricollegare l'esito al cliente.",
+          "alternative": "Copiare estratti reali di reclami clienti con nomi e numeri di polizza dentro bucket di test condivisi confidando nel fatto che il bucket è interno all'azienda.",
+          "why": "Un dataset di test non protetto allarga inutilmente la superficie di esposizione dei dati personali e blocca il visto di conformità legale alla vigilia del rilascio.",
+          "tradeoff": "Richiede uno stadio automatico di mascheramento o tokenizzazione nella pipeline di preparazione dei dati prima di alimentare ambienti di valutazione."
+        }
+      },
+      {
+        "id": "m11c5",
+        "title": "Guida alla certificazione Google Cloud Generative AI Leader: metodo e trappole",
+        "paragraphs": [
+          "La certificazione ufficiale <strong>Google Cloud Generative AI Leader</strong> valida la capacità di guidare l'adozione aziendale dell'AI generativa scegliendo i prodotti, le tecniche di miglioramento e le regole di governance corrette senza scrivere codice. L'esame dura novanta minuti, presenta tra cinquanta e sessanta domande a scelta multipla su scenari di business, ha validità triennale e non richiede prerequisiti tecnici formali.",
+          "Il programma ufficiale è ripartito in <strong>quattro domini pesati</strong>. I Fondamenti di Gen AI valgono circa il trenta per cento e l'Offerta Gen AI di Google Cloud circa il trentacinque per cento. Le Tecniche per migliorare l'output pesano per il venti per cento, mentre le Strategie di business chiudono al quindici per cento. Quasi due terzi della prova dipendono quindi dalla padronanza cristallina dei concetti base e del catalogo prodotti Google con i nuovi nomi introdotti nel 2026.",
+          "La dinamica delle domande segue uno schema costante: tre righe descrivono un'azienda, un obiettivo concreto e un <strong>vincolo dominante</strong> come rapidità di avvio, freschezza dei dati, riservatezza, assenza di sviluppatori ML o controllo dei costi. I tre distrattori sbagliati raramente citano tecnologie inesistenti: propongono quasi sempre prodotti o tecniche reali di Google Cloud applicati però al problema sbagliato o con uno sforzo ingegneristico sproporzionato.",
+          "Per superare la prova al primo tentativo occorre allenare il riflesso sulle <strong>trappole classiche</strong>. Se i fatti aziendali cambiano ogni settimana, il fine-tuning è sempre la risposta errata e vince il Grounding con RAG. Se il modello inventa fatti mancanti, abbassare la temperatura non serve. Se un prodotto pronto come Gemini for Workspace, Gemini Enterprise o Agent Search copre già il bisogno, avviare uno sviluppo custom o addestrare un modello da zero è un distrattore. E nelle decisioni ad alto impatto, qualunque opzione che elimini la revisione umana in nome della velocità va scartata."
+        ],
+        "formulas": [
+          {
+            "title": "Ripartizione strategica dello studio e bussola del tempo in esame",
+            "expr": "Peso esame = 30% Fondamenti + 35% Offerta Google Cloud + 20% Miglioramento Output + 15% Strategia, SAIF e Responsible AI   ·   Ritmo = ~90 secondi per scenario",
+            "example": "Su 60 domande in 90 minuti hai un minuto e mezzo pieno a quesito: investi i primi 25 secondi per cerchiare obiettivo e vincolo (es. «senza ingegneri ML», «dati che cambiano ogni giorno», «supportare l'operatore umano in chiamata») e la risposta corretta si isola quasi da sola."
+          }
+        ],
+        "table": {
+          "title": "Le otto trappole più frequenti negli scenari Generative AI Leader e come evitarle",
+          "headers": [
+            "Parola-chiave nello scenario",
+            "Trappola tipica (distrattore plausibile)",
+            "Risposta corretta da leader Google Cloud",
+            "Regola lampo da ricordare"
+          ],
+          "rows": [
+            [
+              "«Le polizze o i listini cambiano ogni due settimane»",
+              "Fare fine-tuning periodico del modello sui nuovi PDF",
+              "Ancorare le risposte con RAG / Agent Search sul Data Store aggiornato",
+              "I fatti mutevoli vogliono RAG, mai fine-tuning"
+            ],
+            [
+              "«Il bot inventa dati con tono molto sicuro»",
+              "Portare la Temperature a zero per eliminare le invenzioni",
+              "Collegare una fonte verificata tramite Grounding o RAG",
+              "La temperatura regola la varietà, non la verità"
+            ],
+            [
+              "«Aiutare gli operatori umani durante la telefonata»",
+              "Sostituire il canale con Conversational Agents o leggere Insights",
+              "Attivare Agent Assist dentro la Customer Engagement Suite",
+              "Col cliente = Conversational Agents; con l'operatore live = Agent Assist"
+            ],
+            [
+              "«Cercare policy interne tra Drive, Jira e SharePoint»",
+              "Costruire da zero una pipeline RAG custom in Python",
+              "Adottare Gemini Enterprise con connettori permission-aware",
+              "Dipendenti interni = Gemini Enterprise; sito clienti = Agent Search"
+            ],
+            [
+              "«Prototipare agenti aziendali con dati soggetti a IAM»",
+              "Usare account personali su Google AI Studio gratuito",
+              "Lavorare in Agent Studio su Gemini Enterprise Agent Platform",
+              "AI Studio per test rapidi esterni; Agent Studio per perimetro enterprise"
+            ],
+            [
+              "«Estrarre campi strutturati da migliaia di moduli PDF»",
+              "Usare Cloud Vision OCR grezzo o addestrare una rete da zero",
+              "Usare l'API pre-addestrata Document AI",
+              "Testo grezzo = Vision; campi di moduli e fatture = Document AI"
+            ],
+            [
+              "«Eseguire il modello sui propri server per obbligo fisico»",
+              "Scegliere Gemini Flash nel cloud pubblico cambiando regione",
+              "Usare pesi aperti Gemma su hardware proprio o Google Distributed Cloud",
+              "Apertura dei pesi e luogo fisico di esecuzione sono due cose distinte"
+            ],
+            [
+              "«Automatizzare blocchi fidi o triage clinico più in fretta»",
+              "Rimuovere la verifica umana fidandosi dei Safety settings",
+              "Mantenere Human-in-the-Loop preventivo graduato sul rischio",
+              "Ad alto rischio l'umano approva sempre prima dell'effetto"
+            ]
+          ]
+        },
+        "choice": {
+          "choice": "Leggere ogni scenario d'esame e ogni progetto reale cercando la soluzione Google Cloud più semplice, già confezionata e governata che soddisfa esattamente il vincolo dichiarato.",
+          "alternative": "Scegliere d'istinto l'opzione tecnologicamente più sofisticata, come l'addestramento custom o il modello con più parametri, anche quando un servizio pronto risolve il problema in metà tempo.",
+          "why": "Sia l'esame Generative AI Leader sia la sana gestione aziendale premiano la proporzionalità tra problema, costo, tempo al valore e controllo del rischio.",
+          "tradeoff": "Richiede a chi ha un profilo molto tecnico di frenare la tentazione di costruire su misura ciò che esiste già come servizio gestito."
+        }
+      }
+    ],
+    "caseStudy": {
+      "title": "Adozione governata Gen AI in una compagnia assicurativa multicanale",
+      "context": "Una compagnia assicurativa con ottocento liquidatori e un contact center da due milioni di chiamate annue aveva avviato tre iniziative scoordinate: analisti che incollavano reclami reali in chat pubbliche, uno sviluppo custom bloccato da sei mesi per cercare manuali sinistri e la proposta di riaddestrare un LLM a ogni aggiornamento tariffario. La direzione rischi aveva congelato tutto alla vigilia del rilascio.",
+      "steps": [
+        {
+          "label": "1 · Riallineamento Buy-before-Build e KPI di baseline",
+          "detail": "Il responsabile AI ferma il progetto di fine-tuning continuo, misura i tempi medi attuali di gestione pratica e applica la regola Buy-before-Build: attiva Gemini for Workspace e Gemini Enterprise per la ricerca interna dei dipendenti rispettando le ACL esistenti."
+        },
+        {
+          "label": "2 · Customer Engagement Suite e Document AI sui sinistri",
+          "detail": "Nel contact center introduce Conversational Agents solo per le richieste standard di stato pratica, affianca gli operatori umani in chiamata con Agent Assist, usa Document AI per estrarre i campi dai moduli CAI scansionati e analizza le cause di reclamo con Conversational Insights."
+        },
+        {
+          "label": "3 · Blindatura SAIF e Security Command Center",
+          "detail": "Prima di scalare il pilota, il team sicurezza applica i sei elementi SAIF: ruoli IAM a privilegio minimo, scansione continua di postura con Security Command Center, filtro Model Armor contro prompt injection nei moduli web e verifica dei permessi utente sui Data Store RAG."
+        },
+        {
+          "label": "4 · Privacy differenziata, audit di equità e HITL",
+          "detail": "I dataset storici esportati per la valutazione vengono anonimizzati rimuovendo anche i quasi-identificatori territoriali, mentre nei flussi operativi si usa la pseudonimizzazione reversibile; un audit per sottogruppi verifica l'assenza di bias geografici e ogni diniego di rimborso richiede firma Human-in-the-Loop."
+        }
+      ],
+      "outcome": "La compagnia sblocca il visto legale in quattro settimane, riduce del 28% il tempo medio di gestione chiamata grazie ad Agent Assist, azzera l'uso di strumenti consumer non governati e ottiene un ROI verificato nel primo trimestre con piena tracciabilità SAIF e Responsible AI."
+    },
+    "firstMoves": [
+      "Davanti a risposte imprecise di un modello, segui sempre l'ordine economico: prima migliora il prompt con istruzioni ed esempi Few-shot, poi collega dati freschi via Grounding o RAG, e ricorri al Fine-Tuning solo come ultima leva per stile o compiti ripetitivi.",
+      "Non abbassare mai la Temperature sperando di curare un'allucinazione su fatti mancanti e non usare mai il Fine-Tuning per rincorrere listini o norme che cambiano ogni mese.",
+      "Prima di approvare uno sviluppo custom, verifica se un'offerta pronta copre già l'ottanta per cento del bisogno: Gemini Enterprise per la conoscenza interna dei dipendenti, Agent Search per i portali clienti e Customer Engagement Suite per il contact center.",
+      "Fissa sempre KPI di valore aziendale e misura la baseline prima di avviare il pilota, collaudando fin da subito i permessi di accesso realistici anziché usare solo utenze amministrative.",
+      "Applica i sei pilastri SAIF su ogni stadio del ciclo ML attivando IAM a privilegio minimo, Security Command Center sull'organizzazione, Model Armor sui canali esposti e filtri di permesso utente sulle fonti RAG.",
+      "Distingui con rigore legale Anonimizzazione irreversibile (attenta anche ai quasi-identificatori) e Pseudonimizzazione reversibile con chiave separata, evitando qualsiasi invio di dati personali reali in prompt consumer.",
+      "Misura l'equità del sistema confrontando gli errori sui singoli sottogruppi anziché fidarti della media globale, e mantieni sempre un'approvazione Human-in-the-Loop preventiva sulle decisioni che impattano diritti, salute o denaro."
+    ]
   }
 ];
   const DICTIONARY = [
@@ -4136,6 +4938,66 @@
     "term": "Workload Identity Federation",
     "meaning": "Meccanismo di fiducia crittografica che consente a sistemi esterni come GitHub Actions di ottenere token temporanei Google Cloud senza mai generare né salvare chiavi statiche a lunga scadenza.",
     "practice": "È lo standard moderno per tutte le pipeline di deploy automatico verso Cloud Run e Vertex AI: nessuna chiave statica da rubare o ruotare a mano."
+  },
+  {
+    "term": "Agent Assist vs Conversational Agents vs Insights",
+    "meaning": "Triade operativa della Customer Engagement Suite: Conversational Agents parla direttamente col cliente via voce o chat, Agent Assist affianca in tempo reale l'operatore umano durante la chiamata e Conversational Insights analizza a posteriori tutte le conversazioni concluse.",
+    "practice": "Negli scenari di contact center guarda chi riceve l'output e quando: prima o al posto dell'umano è Conversational Agents, durante la chiamata umana è Agent Assist, dopo su grandi volumi è Insights."
+  },
+  {
+    "term": "Agent Platform AutoML e Feature Store",
+    "meaning": "Servizi della Gemini Enterprise Agent Platform (ex Vertex AI) per addestrare modelli tabellari o visivi sulle proprie etichette senza ingegneri ML (AutoML) e per servire le stesse feature coerenti tra training e produzione (Feature Store).",
+    "practice": "Usa AutoML quando hai dati etichettati specifici di dominio ma nessun team data science; usa Feature Store per eliminare il disallineamento tra addestramento ed esercizio."
+  },
+  {
+    "term": "Agent Search (ex Vertex AI Search)",
+    "meaning": "Nome aggiornato 2026 nella certificazione Generative AI Leader per il motore chiavi in mano di ricerca generativa e RAG pre-costruito destinato a siti web e applicazioni rivolte ai clienti.",
+    "practice": "Ricorda la coppia d'esame: per i dipendenti che cercano tra SharePoint, Jira e Drive usa Gemini Enterprise; per i clienti che cercano sul tuo portale o e-commerce usa Agent Search."
+  },
+  {
+    "term": "AI Hypercomputer",
+    "meaning": "Architettura infrastrutturale integrata di Google Cloud che combina acceleratori TPU e GPU, rete ad altissima velocità, software ottimizzato e modelli flessibili di consumo on-demand o riservato.",
+    "practice": "Rappresenta il primo dei cinque livelli del panorama Gen AI: un'impresa lo noleggia a consumo tramite Google Cloud anziché immobilizzare capitali in data center proprietari."
+  },
+  {
+    "term": "Anonimizzazione vs Pseudonimizzazione",
+    "meaning": "L'anonimizzazione rimuove in modo irreversibile ogni legame identificativo inclusi i quasi-identificatori come CAP e data di nascita; la pseudonimizzazione sostituisce i nomi con codici reversibili tramite una chiave custodita a parte.",
+    "practice": "Se un dataset deve essere totalmente irriconoscibile per test o condivisione esterna serve l'anonimizzazione; se a fine analisi devi riassociare l'esito al cliente serve la pseudonimizzazione."
+  },
+  {
+    "term": "Customer Engagement Suite (CCAI e CCaaS)",
+    "meaning": "Portafoglio Google Cloud per il servizio clienti (noto anche come Gemini Enterprise for Customer Experience) che unisce Contact Center as a Service telefonico cloud, Conversational Agents, Agent Assist e Conversational Insights.",
+    "practice": "Può sostituire l'intera telefonia on-premise con CCaaS elastico oppure innestare i soli moduli AI sopra una piattaforma contact center partner già esistente."
+  },
+  {
+    "term": "Document AI, Cloud Vision e Video Intelligence",
+    "meaning": "API AI pre-addestrate di Google Cloud utilizzabili senza dati di training: Cloud Vision esegue OCR grezzo e classifica singole immagini, Document AI estrae campi strutturati da moduli e fatture, Video Intelligence traccia scene e oggetti nel tempo.",
+    "practice": "Non confondere mai Vision OCR con Document AI: se devi estrarre coppie chiave-valore da contratti, bolle o moduli fiscali la scelta corretta è sempre Document AI."
+  },
+  {
+    "term": "Extensions vs Functions vs Data Stores vs Plugins",
+    "meaning": "Tassonomia ufficiale degli strumenti per agenti: le Extensions chiamano API esterne eseguite direttamente dalla piattaforma, le Functions delegano la validazione ed esecuzione alla tua applicazione, i Data Stores forniscono grounding documentale e i Plugins estendono l'agente in software terzi.",
+    "practice": "Per operazioni delicate che muovono denaro o modificano record critici scegli sempre Functions, così il tuo codice applicativo controlla i permessi prima di eseguire."
+  },
+  {
+    "term": "Gemini Code Assist e Gemini Cloud Assist",
+    "meaning": "Assistenti enterprise integrati rispettivamente negli IDE aziendali per scrivere, spiegare e revisionare codice rispettando la codebase privata (Code Assist) e nella Cloud Console per progettare, diagnosticare e ottimizzare risorse GCP (Cloud Assist).",
+    "practice": "Affiancano Google Antigravity nelle grandi organizzazioni che desiderano assistenza governata da IAM e indennizzo enterprise dentro gli editor e la console cloud."
+  },
+  {
+    "term": "Prompting: Zero/Few-Shot, Chaining, CoT e ReAct",
+    "meaning": "Famiglia di tecniche per guidare l'output senza riaddestrare: Zero/One/Few-shot varia il numero di esempi, Prompt chaining spezza il flusso in tappe verificabili, Chain-of-Thought esplicita i passaggi logici e ReAct alterna ragionamento e uso di strumenti.",
+    "practice": "È sempre la prima leva da applicare perché costa meno di tutte; ricorda però che né gli esempi né il Role prompting possono fornire fatti recenti mancanti, per i quali serve il Grounding."
+  },
+  {
+    "term": "SAIF (Secure AI Framework) e Security Command Center",
+    "meaning": "SAIF è il quadro volontario Google in sei pilastri per proteggere l'intero ciclo di vita ML da data poisoning, evasion e prompt injection; Security Command Center è la piattaforma centralizzata che rileva rischi di postura e minacce sull'intera organizzazione Google Cloud.",
+    "practice": "Combina sempre IAM a privilegio minimo, Security Command Center contro bucket o endpoint esposti, Model Armor sui prompt e filtri di permesso utente sugli indici RAG."
+  },
+  {
+    "term": "Temperature, Top-P e Top-K (Sampling)",
+    "meaning": "Parametri di decodifica che regolano la scelta del token successivo: Temperature controlla la casualità complessiva, Top-P adatta dinamicamente il paniere di parole alla certezza del modello e Top-K fissa un numero rigido di candidati.",
+    "practice": "Abbassare la Temperature rende le risposte più uniformi e ripetibili, ma non cura mai le allucinazioni dovute a conoscenza assente o superata."
   }
 ];
 

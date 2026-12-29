@@ -2,7 +2,7 @@
 
 Percorso formativo operativo sull'intero **ecosistema Google per l'Intelligenza Artificiale**, integrato come **18ª Academy v3** in **Solo-CTO Academy Hub**.
 
-## Architettura didattica (9 moduli · 45 capitoli · Mappa 15 stazioni · Dizionario 70 termini)
+## Architettura didattica (11 moduli · 55 capitoli · Mappa 17 stazioni · Dizionario 82 termini)
 
 1. **Modulo 1 — Geografia dell'Ecosistema, Modelli Gemini e Scelta dello Strumento**
    Confini tra NotebookLM, AI Studio, Google Colab, Antigravity, Cloud Console, Vertex AI e Workspace; famiglie Gemini (Neon, Carbon, Helium, Hydrogen, Argon, Flash, Live) e Gemma 3; tokenizzazione multimodale, Context Caching, Batch API e confini di privacy tra piani gratuiti ed enterprise.
@@ -15,13 +15,17 @@ Percorso formativo operativo sull'intero **ecosistema Google per l'Intelligenza 
 5. **Modulo 5 — Google Cloud Console: Progetti, IAM, Segreti e Controllo Costi**
    Gerarchia GCP, attivazione API, IAM a privilegio minimo, Workload Identity Federation senza chiavi JSON scaricate, Secret Manager, Cloud Billing con Budget Alert, quote RPM/TPM e residenza dati UE (`europe-west8` Milano).
 6. **Modulo 6 — Vertex AI e Gemini Enterprise Agent Platform**
-   Passaggio da AI Studio a Vertex AI con SDK unificato, Model Garden (oltre 200 modelli), Vertex AI Search, RAG Engine e Vector Search 2.0 (ScaNN), Agent Development Kit (ADK), Agent Studio, Agent Engine, protocollo A2A, Evaluation Service e Model Armor.
+   Passaggio da AI Studio a Vertex AI con SDK unificato, Model Garden (oltre 200 modelli), Agent Search / Vertex AI Search, RAG Engine e Vector Search 2.0 (ScaNN), Agent Development Kit (ADK), Agent Studio, Agent Engine, protocollo A2A, Evaluation Service e Model Armor.
 7. **Modulo 7 — Messa in Produzione: Cloud Run, BigQuery AI, Firebase e Workspace**
    Contenitori serverless su Cloud Run con streaming e scala a zero, `ML.GENERATE_TEXT` e `VECTOR_SEARCH` in BigQuery SQL, Firebase Studio, Genkit e App Check, automazione Google Workspace e Apps Script, osservabilità con Cloud Logging e Cloud Trace.
 8. **Modulo 8 — Governance, Sicurezza, FinOps AI e Metodo End-to-End**
    Difesa da prompt injection indiretta, unit economics e model routing, conformità EU AI Act e GDPR, flusso operativo in cinque stazioni dal dossier alla produzione e checklist di collaudo pre-rilascio.
 9. **Modulo 9 — Google Colab e Colab Enterprise: Notebook Python, GPU Cloud, Data Science Agent e MLOps**
    Runtime effimeri e persistenza Drive/Cloud Storage, Colab Secrets (`userdata.get`), GPU/TPU (`T4`, `L4`, `G4`, `A100`, `H100`) e Compute Units, esecuzione remota con `google-colab-cli` e `colab-mcp`, Gemini in Colab e Data Science Agent, valutazioni batch e fine-tuning LoRA/QLoRA su Gemma 3, e Colab Enterprise su Vertex AI e BigQuery Studio con IAM, VPC privata e schedulazioni headless.
+10. **Modulo 10 — Fondamenti ML, Offerta Enterprise 2026, Customer Engagement Suite e API Pre-addestrate**
+    ML predittivo vs Gen AI, modelli di diffusione, i 5 livelli del panorama Gen AI (AI Hypercomputer, Modelli, Piattaforme, Agenti, Applicazioni) e ciclo MLOps con Feature Store; tipi di dati e 6 dimensioni della qualità; mappa rinominazioni 2026 (`Gemini Enterprise Agent Platform`, `Agent Search`, `Agent Studio`, `Gemini Enterprise` ex Agentspace), `Gemini Code Assist` e `Cloud Assist`; `Customer Engagement Suite` (`Conversational Agents`, `Agent Assist`, `Conversational Insights`, `CCaaS`); `Extensions` vs `Functions` vs `Data Stores` vs `Plugins` e API AI pronte (`Document AI`, `Cloud Vision`, `Video Intelligence`, `Speech`, `Translation`, `AutoML`).
+11. **Modulo 11 — Ingegneria dell'Output, Strategia AI, SAIF, Responsible AI e Certificazione Leader**
+    Data dependency vs knowledge cutoff, tecniche `Zero/One/Few-shot`, `Role prompting`, `Prompt chaining`, `Chain-of-Thought` e `ReAct`, parametri `Temperature`, `Top-P`, `Top-K`; principio `Buy-before-Build`, i 7 passi ufficiali di adozione Google Cloud e calcolo del ROI su baseline; `Secure AI Framework (SAIF)`, `Data poisoning` vs `Evasion` e `Security Command Center`; `Responsible AI` (`Anonimizzazione` vs `Pseudonimizzazione`, `Trasparenza` vs `Spiegabilità`, equità per sottogruppi, `SynthID`, `Human-in-the-Loop`) e guida pratica alle trappole d'esame **Google Cloud Generative AI Leader**.
 
 ## Comandi
 
