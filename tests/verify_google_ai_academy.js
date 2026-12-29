@@ -49,7 +49,7 @@ for (const dir of [srcDir, curDir, distDir]) {
 }
 console.log('✓ Nessuna chiave o URL /exec reale in src/, curriculum/ e dist/');
 
-console.log('\n=== 3. CONTENUTI (11 MODULI · 55 CAPITOLI · ECOSISTEMA GOOGLE AI & GEN AI LEADER) ===');
+console.log('\n=== 3. CONTENUTI (12 MODULI · 61 CAPITOLI · ECOSISTEMA GOOGLE AI, GEN AI LEADER & AI ULTRA PERSONALE) ===');
 const { CONFIG, COURSE, MODULE_FILES } = require(path.join(curDir, 'config.js'));
 const { MAP } = require(path.join(curDir, 'map.js'));
 const { DICTIONARY } = require(path.join(curDir, 'dictionary.js'));
@@ -61,7 +61,7 @@ assert.equal(CONFIG.stateVersion, 3);
 assert.ok(CONFIG.oldStorageKeys.includes('google_ai_academy_state_v2'));
 assert.equal(CONFIG.coachFn, 'apiAskGoogleAiTutor');
 
-assert.equal(MODULES.length, 11, '11 moduli completi sull\'ecosistema Google AI e Generative AI Leader');
+assert.equal(MODULES.length, 12, '12 moduli completi sull\'ecosistema Google AI, Generative AI Leader e Google AI Ultra personale');
 const chapterIds = new Set();
 let totalChapters = 0;
 MODULES.forEach((m, mi) => {
@@ -69,7 +69,8 @@ MODULES.forEach((m, mi) => {
   assert.equal(m.number, mi + 1, `${m.id}: numero`);
   assert.equal(m.code, `Modulo ${mi + 1}`, `${m.id}: codice`);
   assert.ok(m.title && m.question && m.summary && m.minutes > 0, `${m.id}: titolo, domanda, sintesi, minuti`);
-  assert.equal(m.chapters.length, 5, `${m.id}: esattamente 5 capitoli`);
+  const expectedCh = m.id === 'm12' ? 6 : 5;
+  assert.equal(m.chapters.length, expectedCh, `${m.id}: esattamente ${expectedCh} capitoli`);
   totalChapters += m.chapters.length;
   for (const ch of m.chapters) {
     assert.ok(/^m\d+c\d+$/.test(ch.id) && !chapterIds.has(ch.id), `Id capitolo non valido o duplicato: ${ch.id}`);
@@ -93,10 +94,11 @@ MODULES.forEach((m, mi) => {
   assert.equal(m.checks, undefined, `${m.id}: nessuna domanda di verifica`);
   assert.equal(m.interview, undefined, `${m.id}: nessuna domanda da colloquio`);
   const w = countNetWords(m);
-  assert.ok(w >= 2600 && w <= 6800, `${m.id}: ${w} parole fuori dalla profondità richiesta`);
-  console.log(`  ✓ ${m.code} · ${m.title}: ${w} parole, ${m.chapters.length} capitoli, 5 diagrammi`);
+  const maxW = m.chapters.length === 6 ? 7800 : 6800;
+  assert.ok(w >= 2600 && w <= maxW, `${m.id}: ${w} parole fuori dalla profondità richiesta`);
+  console.log(`  ✓ ${m.code} · ${m.title}: ${w} parole, ${m.chapters.length} capitoli, ${m.chapters.length} diagrammi`);
 });
-assert.equal(totalChapters, 55, 'Attesi 55 capitoli totali');
+assert.equal(totalChapters, 61, 'Attesi 61 capitoli totali');
 
 assert.equal(MAP.nodes.length, 17, 'Mappa con 17 nodi');
 const nodeIds = MAP.nodes.map((n) => n.id);
@@ -278,8 +280,8 @@ for (const m of MODULES) {
   }
 }
 fe.click({ 'data-toggle-done': 'm2' });
-assert.equal(fe.nodes['global-progress-text'].textContent, '9%', 'Avanzamento globale aggiornato (1 di 11 = 9%)');
-console.log('✓ 3 schede e 55 diagrammi SVG verificati su tutti gli 11 moduli e 55 capitoli');
+assert.equal(fe.nodes['global-progress-text'].textContent, '8%', 'Avanzamento globale aggiornato (1 di 12 = 8%)');
+console.log('✓ 3 schede e 61 diagrammi SVG verificati su tutti i 12 moduli e 61 capitoli');
 
 console.log('\n=== 5. BACKEND GAS E PONTE PWA ===');
 const props = new Map();

@@ -25,8 +25,8 @@ const COURSE = {
   audience: "Pensato per chi progetta soluzioni digitali, governa processi aziendali, costruisce applicazioni con gli agenti AI o prepara la certificazione ufficiale Google Cloud Generative AI Leader. L'obiettivo è eliminare la confusione tra strumenti e incastrarli in una catena rigorosa: studiare fonti senza allucinazioni in NotebookLM, tarare prompt e contratti JSON in Google AI Studio, analizzare dati su GPU in Google Colab, costruire software con gli agenti di Google Antigravity, adottare soluzioni pronte come Gemini Enterprise, Customer Engagement Suite e Document AI, e governare produzione, costi, sicurezza SAIF e Responsible AI su Google Cloud.",
   howTo: [
     'Parti dalla mappa dell\'ecosistema: diciassette stazioni divise in quattro livelli che mostrano come si passa dallo studio documentale al laboratorio modelli, ai notebook GPU, allo sviluppo agentico, alla sicurezza SAIF e alla piattaforma enterprise.',
-    'Segui il percorso in undici moduli e cinquantacinque capitoli: ciascun capitolo unisce spiegazione operativa, formule di costo o ROI, matrice comparativa e compromesso esplicito di ogni scelta.',
-    'Chiudi ogni modulo con la sintesi esecutiva, un caso reale in quattro tappe e sette mosse operative da usare subito nei progetti o negli scenari della certificazione Generative AI Leader.',
+    'Segui il percorso in dodici moduli e sessantuno capitoli: undici moduli sull\'ecosistema aziendale e certificazione Generative AI Leader, più il Modulo 12 (sei capitoli) dedicato all\'uso personale con account Gmail e piano Google AI Ultra.',
+    'Chiudi ogni modulo con la sintesi esecutiva, un caso reale in quattro tappe e sette mosse operative da usare subito nei progetti, nella vita quotidiana o negli scenari della certificazione Generative AI Leader.',
     'Quando un passaggio richiede un approfondimento sul tuo caso, apri il Tutor AI: oltre a risponderti in contesto, rielabora e integra il chiarimento direttamente nel capitolo o nel dizionario.'
   ]
 };
@@ -42,7 +42,8 @@ const MODULE_FILES = [
   ['m8_governance_finops.js', 'm8'],
   ['m9_google_colab.js', 'm9'],
   ['m10_offerta_enterprise_cx.js', 'm10'],
-  ['m11_strategia_saif_certificazione.js', 'm11']
+  ['m11_strategia_saif_certificazione.js', 'm11'],
+  ['m12_gemini_ultra_personale.js', 'm12']
 ];
 
 module.exports = { CONFIG, COURSE, MODULE_FILES };
