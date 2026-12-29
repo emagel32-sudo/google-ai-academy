@@ -1,0 +1,22 @@
+name: CI — Build & Verify Solo-CTO Tech Academy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build GAS & Standalone Bundles
+        run: npm run build
+      - name: Run Verification Suite
+        run: npm test
+      - name: Verifica che src/AppJS.html sia aggiornato
+        run: git diff --exit-code -- src/AppJS.html

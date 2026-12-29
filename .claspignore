@@ -1,0 +1,10 @@
+**/.git/**
+node_modules/**
+curriculum/**
+scripts/**
+tests/**
+dist/**
+.github/**
+README.md
+package.json
+LICENSE
