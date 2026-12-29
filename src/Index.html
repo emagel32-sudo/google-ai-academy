@@ -903,6 +903,15 @@
       margin: 0.95rem 0;
       display: grid;
       gap: 0.85rem;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: clip;
+      break-inside: avoid;
+    }
+    .ac-flow-node, .ac-dec-q, .ac-dec-yes, .ac-dec-fallback, .ac-comp-zone, .ac-comp-bridge, .ac-layer {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
     .ac-diag-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
     .ac-diag-badge {
@@ -969,7 +978,7 @@
     /* 2. DECISION TREE (BIVI SÌ / NO) */
     .ac-dec-tree { display: grid; gap: 0.55rem; }
     .ac-dec-step { display: grid; gap: 0.45rem; }
-    .ac-dec-row { display: grid; grid-template-columns: 1fr; gap: 0.5rem; align-items: stretch; }
+    .ac-dec-row { display: grid; grid-template-columns: 1fr; gap: 0.45rem; align-items: stretch; }
     .ac-dec-q {
       background: var(--card); border: 1.5px solid #93c5fd; border-left: 4px solid var(--primary);
       border-radius: 0.75rem; padding: 0.75rem 0.85rem;
@@ -985,7 +994,7 @@
     .ac-dec-qtext { font-size: 0.88rem; font-weight: 700; line-height: 1.4; color: var(--foreground); }
     .ac-dec-branch-yes {
       display: flex; align-items: center; gap: 0.35rem;
-      font-size: 0.73rem; font-weight: 800; color: #15803d; padding-left: 0.4rem;
+      font-size: 0.73rem; font-weight: 800; color: #15803d; padding-left: 0.65rem;
     }
     html.dark .ac-dec-branch-yes { color: #86efac; }
     .ac-dec-branch-yes svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
@@ -997,13 +1006,17 @@
     .ac-dec-yes-sub { font-size: 0.8rem; line-height: 1.45; color: var(--foreground); }
     .ac-dec-no {
       display: inline-flex; align-items: center; gap: 0.35rem;
-      font-size: 0.74rem; font-weight: 700; color: #b45309; padding-left: 0.75rem;
+      font-size: 0.74rem; font-weight: 700; color: #b45309; padding-left: 0.55rem;
     }
     html.dark .ac-dec-no { color: #fcd34d; }
     .ac-dec-no svg { width: 1rem; height: 1rem; flex-shrink: 0; }
     .ac-dec-fallback {
       background: var(--d-bg); border: 2px solid var(--d-bd); border-radius: 0.75rem;
       padding: 0.8rem 0.95rem; display: flex; align-items: flex-start; gap: 0.65rem;
+    }
+    @media (max-width: 759px) {
+      .ac-dec-branch-yes svg { transform: rotate(90deg); }
+      .ac-dec-yes { margin-left: 0.8rem; border-left: 3.5px solid var(--d-fg); }
     }
     @media (min-width: 760px) {
       .ac-dec-row { grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); align-items: center; }
@@ -1038,9 +1051,13 @@
       background: var(--accent); border: 1.5px dashed var(--primary); color: var(--primary);
       max-width: 11rem; margin: 0 auto;
     }
-    .ac-comp-bridge svg { width: 1.4rem; height: 1.4rem; }
+    .ac-comp-bridge svg { width: 1.4rem; height: 1.4rem; flex-shrink: 0; }
     .ac-comp-bridge-lbl { font-size: 0.76rem; font-weight: 800; line-height: 1.2; }
     .ac-comp-bridge-sub { font-size: 0.71rem; line-height: 1.35; color: var(--foreground); }
+    @media (max-width: 719px) {
+      .ac-comp-bridge { max-width: none; width: 100%; flex-direction: row; justify-content: flex-start; text-align: left; gap: 0.65rem; padding: 0.6rem 0.8rem; }
+      .ac-comp-bridge svg { transform: rotate(90deg); }
+    }
 
     /* 4. ARCHITECTURAL LAYERS */
     .ac-layers { display: grid; gap: 0.5rem; }
@@ -1066,8 +1083,37 @@
       .ta-stats .ta-stat-value { font-size: 1.02rem; margin-top: 0; text-align: right; }
       .ac-formula { padding: 0.8rem 0.85rem; }
       .ac-formula-expr { font-size: 0.82rem; }
-      .ac-diag { padding: 0.85rem 0.9rem; }
-      .ac-comp-bridge { max-width: none; width: 100%; flex-direction: row; justify-content: center; text-align: left; }
+      .ac-diag { padding: 0.78rem 0.72rem; gap: 0.7rem; }
+      .ac-layer-meta { white-space: normal; line-height: 1.3; max-width: 100%; }
+    }
+    @media (max-width: 520px) {
+      .ac-diag { padding: 0.72rem 0.65rem; gap: 0.65rem; border-radius: 0.75rem; margin-left: -0.2rem; margin-right: -0.2rem; }
+      .ac-diag-title { font-size: 0.94rem; line-height: 1.3; }
+      .ac-diag-cap { font-size: 0.8rem; line-height: 1.5; }
+      .ac-diag-ico { width: 1.85rem; height: 1.85rem; border-radius: 0.48rem; }
+      .ac-diag-ico svg { width: 1.02rem; height: 1.02rem; }
+      .ac-flow-node { padding: 0.66rem 0.72rem; gap: 0.36rem; }
+      .ac-flow-title { font-size: 0.89rem; }
+      .ac-flow-act { font-size: 0.82rem; line-height: 1.44; }
+      .ac-flow-conn { padding: 0; }
+      .ac-flow-conn svg { width: 1.15rem; height: 1.15rem; }
+      .ac-dec-q { padding: 0.64rem 0.72rem; gap: 0.5rem; }
+      .ac-dec-diamond { width: 1.48rem; height: 1.48rem; }
+      .ac-dec-diamond span { font-size: 0.76rem; }
+      .ac-dec-qtext { font-size: 0.85rem; }
+      .ac-dec-yes { padding: 0.6rem 0.72rem; margin-left: 0.65rem; }
+      .ac-dec-yes-title { font-size: 0.85rem; }
+      .ac-dec-yes-sub { font-size: 0.79rem; }
+      .ac-dec-fallback { padding: 0.68rem 0.75rem; gap: 0.55rem; }
+      .ac-comp-head { padding: 0.6rem 0.72rem; gap: 0.5rem; }
+      .ac-comp-title { font-size: 0.89rem; }
+      .ac-comp-list { padding: 0.6rem 0.72rem 0.6rem 1.5rem; font-size: 0.81rem; gap: 0.32rem; }
+      .ac-comp-rule { padding: 0.5rem 0.72rem; font-size: 0.75rem; }
+      .ac-layer { padding: 0.6rem 0.72rem; gap: 0.42rem; }
+      .ac-layer-main { flex-basis: 100%; gap: 0.52rem; }
+      .ac-layer-title { font-size: 0.88rem; }
+      .ac-layer-det { font-size: 0.8rem; }
+      .ac-layer-meta { margin-left: 2.35rem; font-size: 0.71rem; }
     }
   </style>
 </head>
