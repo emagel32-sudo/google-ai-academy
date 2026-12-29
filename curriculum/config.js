@@ -21,11 +21,11 @@ const CONFIG = {
 
 const COURSE = {
   badge: 'Ecosistema Google AI end-to-end',
-  title: 'Padroneggiare NotebookLM, Google AI Studio, Antigravity, Cloud Console e Vertex AI dal dossier alla produzione',
-  audience: "Pensato per chi progetta soluzioni digitali, governa processi aziendali o costruisce applicazioni con gli agenti AI e vuole una bussola rigorosa sull'intero ecosistema Google. L'obiettivo è eliminare la confusione tra strumenti che sembrano sovrapporsi e imparare a incastrarli in una catena pulita: studiare fonti complesse senza allucinazioni in NotebookLM, tarare prompt e contratti JSON in Google AI Studio, costruire e collaudare software con gli agenti di Google Antigravity e portare in produzione servizi sicuri e sostenibili su Google Cloud Console, Vertex AI, Cloud Run e Google Workspace.",
+  title: 'Padroneggiare NotebookLM, Google AI Studio, Google Colab, Antigravity, Cloud Console e Vertex AI dal dossier alla produzione',
+  audience: "Pensato per chi progetta soluzioni digitali, governa processi aziendali o costruisce applicazioni con gli agenti AI e vuole una bussola rigorosa sull'intero ecosistema Google. L'obiettivo è eliminare la confusione tra strumenti che sembrano sovrapporsi e imparare a incastrarli in una catena pulita: studiare fonti complesse senza allucinazioni in NotebookLM, tarare prompt e contratti JSON in Google AI Studio, eseguire analisi dati ed esperimenti GPU in Google Colab, costruire software con gli agenti di Google Antigravity e portare in produzione servizi sicuri su Google Cloud Console, Vertex AI, Cloud Run e Google Workspace.",
   howTo: [
-    'Parti dalla mappa dell\'ecosistema: quattordici stazioni divise in quattro livelli che mostrano come si passa dallo studio documentale al laboratorio modelli, allo sviluppo agentico e all\'infrastruttura cloud.',
-    'Segui il percorso in otto moduli e quaranta capitoli: ciascun capitolo unisce spiegazione operativa, formule di costo o latenza, matrice comparativa e compromesso esplicito di ogni scelta.',
+    'Parti dalla mappa dell\'ecosistema: quindici stazioni divise in quattro livelli che mostrano come si passa dallo studio documentale al laboratorio modelli, ai notebook GPU, allo sviluppo agentico e all\'infrastruttura cloud.',
+    'Segui il percorso in nove moduli e quarantacinque capitoli: ciascun capitolo unisce spiegazione operativa, formule di costo o latenza, matrice comparativa e compromesso esplicito di ogni scelta.',
     'Chiudi ogni modulo con la sintesi esecutiva, un caso reale in quattro tappe e sette mosse operative da usare subito nei tuoi progetti.',
     'Quando un passaggio richiede un approfondimento sul tuo caso, apri il Tutor AI: oltre a risponderti in contesto, rielabora e integra il chiarimento direttamente nel capitolo o nel dizionario.'
   ]
@@ -39,7 +39,8 @@ const MODULE_FILES = [
   ['m5_cloud_console.js', 'm5'],
   ['m6_vertex_agenti.js', 'm6'],
   ['m7_deploy_dati_workspace.js', 'm7'],
-  ['m8_governance_finops.js', 'm8']
+  ['m8_governance_finops.js', 'm8'],
+  ['m9_google_colab.js', 'm9']
 ];
 
 module.exports = { CONFIG, COURSE, MODULE_FILES };

@@ -1,7 +1,7 @@
 {
   "name": "google-ai-academy",
   "version": "3.1.0",
-  "description": "Google AI Ecosystem Academy v3.1 (PRJ-037): percorso operativo in 8 moduli e 40 capitoli sull'ecosistema Google per l'Intelligenza Artificiale — modelli Gemini e Gemma, NotebookLM, Google AI Studio, Google Antigravity, Google Cloud Console, Vertex AI, Cloud Run, Workspace e Governance FinOps.",
+  "description": "Google AI Ecosystem Academy v3.1 (PRJ-037): percorso operativo in 9 moduli e 45 capitoli sull'ecosistema Google per l'Intelligenza Artificiale — modelli Gemini e Gemma, NotebookLM, Google AI Studio, Google Colab e Colab Enterprise, Google Antigravity, Google Cloud Console, Vertex AI, Cloud Run, Workspace e Governance FinOps.",
   "private": true,
   "scripts": {
     "build": "node scripts/build.js",
@@ -12,6 +12,8 @@
     "gemini",
     "notebooklm",
     "google-ai-studio",
+    "google-colab",
+    "colab-enterprise",
     "antigravity",
     "google-cloud",
     "vertex-ai",

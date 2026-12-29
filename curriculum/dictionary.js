@@ -93,9 +93,29 @@ const DICTIONARY = [
     practice: 'Abilitalo ogni volta che la risposta richiede calcoli finanziari, statistiche, conversioni o grafici esatti: i modelli linguistici non devono mai fare aritmetica a memoria.'
   },
   {
+    term: 'Colab Compute Units',
+    meaning: 'Unità di calcolo prepagate o incluse nei piani Colab Pro, Pro+ e Google AI Pro o Ultra con validità fino a novanta giorni, scalate a velocità variabile in base alla GPU o TPU allocata.',
+    practice: 'Sviluppa e pulisci i dati su CPU gratuita e commuta su GPU L4 o A100 solo per il ciclo pesante, disconnettendo subito il runtime a fine corsa per non bruciare unità a vuoto.'
+  },
+  {
+    term: 'Colab Enterprise',
+    meaning: 'Ambiente di notebook Python gestito dentro Vertex AI e BigQuery Studio che unisce l\'interfaccia Colab a permessi IAM, Runtime Template in rete VPC privata senza IP pubblico e schedulazioni headless.',
+    practice: 'È il passaggio obbligatorio appena un notebook elabora dati personali reali dei clienti o deve girare in automatico ogni notte senza presidio umano.'
+  },
+  {
+    term: 'Colab Secrets (userdata)',
+    meaning: 'Caveau cifrato personale laterale di Google Colab che custodisce chiavi API e token fuori dal file .ipynb, esponendoli al codice Python solo tramite userdata.get sui quaderni autorizzati.',
+    practice: 'Impedisce la fuga accidentale di GEMINI_API_KEY quando condividi un notebook su Google Drive o lo pubblichi in un repository GitHub.'
+  },
+  {
     term: 'Context Caching',
     meaning: 'Meccanismo implicito o esplicito della Gemini API e di Vertex AI che memorizza in memoria veloce un lungo prefisso di token già elaborato, abbattendo costi e tempi sulle chiamate successive.',
     practice: 'Fondamentale quando interroghi decine di volte lo stesso manuale tecnico, codice base o video lungo con domande diverse nella stessa ora.'
+  },
+  {
+    term: 'Data Science Agent (Colab)',
+    meaning: 'Agente analitico basato su Gemini integrato in Google Colab che ispeziona dataset grezzi, propone un piano di analisi, scrive ed esegue celle Python, corregge gli errori e sintetizza i risultati.',
+    practice: 'Chiedigli sempre come primo passo un profilo di qualità dei dati con valori nulli, duplicati ed estremi anomali prima di accettare grafici o modelli predittivi.'
   },
   {
     term: 'Files API (Google AI Studio)',
@@ -178,6 +198,11 @@ const DICTIONARY = [
     practice: 'Permette a un singolo progettista di pubblicare strumenti interni completi a costo infrastrutturale zero, purché entro il limite di sei minuti per esecuzione.'
   },
   {
+    term: 'Google Colab (Colaboratory)',
+    meaning: 'Ambiente di notebook Python ospitato nel cloud Google con runtime Linux effimeri, accesso immediato a GPU e TPU e controllo remoto da terminale o agenti tramite google-colab-cli e colab-mcp.',
+    practice: 'Ideale per valutazioni batch di prompt, calcolo massivo di embedding ed esplorazione dati pesante, salvando sempre checkpoint su Google Drive o Cloud Storage.'
+  },
+  {
     term: 'Grounding con Google Search e Maps',
     meaning: 'Collegamento nativo che consente a Gemini di interrogare il motore di ricerca Google o i dati geografici di Google Maps restituendo fonti web verificabili e metadati di citazione.',
     practice: 'Indispensabile per domande su fatti recenti, prezzi aggiornati, normative appena pubblicate o verifica di indirizzi e orari reali.'
@@ -196,6 +221,11 @@ const DICTIONARY = [
     term: 'Imagen, Veo e Chirp',
     meaning: 'Modelli generativi specialistici di Google Cloud disponibili in Vertex AI rispettivamente per immagini fotorealistiche (Imagen), video ad alta definizione (Veo) e voce multilingue (Chirp).',
     practice: 'Si affiancano a Gemini tramite Model Garden quando il flusso richiede asset visivi editoriali, clip video di prodotto o trascrizione e sintesi vocale telefonica.'
+  },
+  {
+    term: 'LoRA e QLoRA Fine-Tuning',
+    meaning: 'Tecnica di adattamento efficiente che congela i miliardi di parametri di un modello come Gemma 3 (anche quantizzato a 4 bit in QLoRA) e allena solo piccole matrici aggiuntive su GPU.',
+    practice: 'Usala in Colab per insegnare formato, stile o classificazione ultra-rapida dopo aver misurato la linea di base, mai per memorizzare fatti aziendali che cambiano ogni settimana.'
   },
   {
     term: 'MCP (Model Context Protocol)',

@@ -1,11 +1,11 @@
 'use strict';
 
-// Mappa operativa dell'ecosistema Google AI (14 stazioni su 4 livelli + 2 flussi end-to-end).
+// Mappa operativa dell'ecosistema Google AI (15 stazioni su 4 livelli + 2 flussi end-to-end).
 const MAP = {
-  intro: "L'ecosistema Google per l'Intelligenza Artificiale non è un elenco disordinato di prodotti ma una linea a quattro reparti: sintesi fondata sulle fonti, laboratorio dei modelli, fabbrica agentica del software e piattaforma cloud di produzione. Tocca una stazione per vedere cosa presidia, perché è insostituibile e dove si inceppa se usata fuori ruolo.",
+  intro: "L'ecosistema Google per l'Intelligenza Artificiale non è un elenco disordinato di prodotti ma una linea a quattro reparti: sintesi fondata sulle fonti, laboratorio dei modelli, fabbrica agentica e notebook GPU, e piattaforma cloud di produzione. Tocca una stazione per vedere cosa presidia, perché è insostituibile e dove si inceppa se usata fuori ruolo.",
   tiers: [
     { label: '1 · Studio delle fonti e laboratorio modelli', nodes: ['notebooklm', 'ai_studio', 'gemini_models', 'live_api'] },
-    { label: '2 · Sviluppo agentico e automazione ufficio', nodes: ['antigravity_app', 'agy_customizations', 'workspace_gas'] },
+    { label: '2 · Sviluppo agentico, notebook GPU e automazione', nodes: ['antigravity_app', 'agy_customizations', 'google_colab', 'workspace_gas'] },
     { label: '3 · Fondamenta Google Cloud, identità e costi', nodes: ['cloud_console_iam', 'secret_billing', 'model_armor_gov'] },
     { label: '4 · Piattaforma enterprise, RAG, agenti e runtime', nodes: ['vertex_ai', 'rag_vector', 'adk_agent_engine', 'cloud_run_data'] }
   ],
@@ -25,7 +25,7 @@ const MAP = {
       label: 'Google AI Studio',
       role: 'Banco di prova per prompt e Gemini API',
       module: 'm3',
-      linkedTo: ['gemini_models', 'live_api', 'antigravity_app', 'vertex_ai'],
+      linkedTo: ['gemini_models', 'live_api', 'google_colab', 'antigravity_app', 'vertex_ai'],
       whatItDoes: 'Offre un ambiente immediato per collaudare System Instructions, Thinking Budget, Structured Outputs con JSON Schema, Function Calling, Grounding su Google Search e Batch API, esportando codice pronto.',
       whyMatters: 'Consente di validare in pochi minuti se un compito cognitivo è fattibile, con quale modello costa meno e quale contratto JSON restituisce, senza dover prima allestire infrastruttura cloud.',
       ifItJams: 'Usare una chiave gratuita di AI Studio direttamente dentro un\'applicazione pubblica espone il segreto nel browser, mescola i dati al piano sperimentale e si blocca appena scattano i limiti al minuto.'
@@ -55,7 +55,7 @@ const MAP = {
       label: 'Google Antigravity (App, IDE, CLI, SDK)',
       role: 'Fabbrica software multi-agente con Orchestrator',
       module: 'm4',
-      linkedTo: ['agy_customizations', 'ai_studio', 'cloud_run_data', 'workspace_gas'],
+      linkedTo: ['agy_customizations', 'google_colab', 'ai_studio', 'cloud_run_data', 'workspace_gas'],
       whatItDoes: 'Coordina agenti autonomi su desktop, editor VS Code, terminale agy e SDK Python: legge e modifica interi repository, lancia test nel terminale, verifica le pagine col Browser Subagent e produce Artifacts.',
       whyMatters: 'Trasforma lo sviluppo da scrittura manuale riga per riga a direzione ingegneristica: Orchestrator abbina un modello pianificatore di punta a un esecutore rapido come Helium con verifiche oggettive.',
       ifItJams: 'Delegare modifiche ampie senza chiedere prima un piano verificabile e senza una suite di test automatici produce codice che compila in apparenza ma introduce regressioni silenziose.'
@@ -69,6 +69,16 @@ const MAP = {
       whatItDoes: 'Confeziona nella cartella .agents le regole di progetto GEMINI.md, le procedure progressive SKILL.md, i controlli di ciclo hooks.json, i plugin OAuth e i connettori Model Context Protocol verso basi dati esterne.',
       whyMatters: 'Insegna una sola volta agli agenti gli standard del team e carica nel contesto solo le istruzioni pertinenti al compito attivo, evitando prompt gonfi e dimenticanze ricorrenti.',
       ifItJams: 'Inserire migliaia di righe di regole sempre attive satura la finestra di attenzione dell\'agente, mentre collegare server MCP non presidiati apre varchi di lettura o scrittura fuori controllo.'
+    },
+    {
+      id: 'google_colab',
+      label: 'Google Colab e Colab Enterprise',
+      role: 'Notebook Python, GPU/TPU e Data Science Agent',
+      module: 'm9',
+      linkedTo: ['ai_studio', 'antigravity_app', 'vertex_ai', 'cloud_run_data'],
+      whatItDoes: 'Fornisce macchine Linux effimere con Python, acceleratori GPU e TPU, Colab Secrets, Data Science Agent autonomo, accesso remoto via CLI o MCP e versione Colab Enterprise governata in Vertex AI e BigQuery Studio.',
+      whyMatters: 'Colma il vuoto tra i test manuali in AI Studio e i microservizi di produzione: permette di eseguire valutazioni su centinaia di casi, calcolare embedding massivi, esplorare dati sporchi e rifinire Gemma 3 con LoRA.',
+      ifItJams: 'Salvare risultati solo sul disco temporaneo /content fa perdere ore di calcolo alla chiusura della sessione, mentre usare Colab consumer su dati personali reali o senza spegnere le GPU brucia Compute Units e viola la governance.'
     },
     {
       id: 'workspace_gas',

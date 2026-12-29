@@ -49,7 +49,7 @@ for (const dir of [srcDir, curDir, distDir]) {
 }
 console.log('✓ Nessuna chiave o URL /exec reale in src/, curriculum/ e dist/');
 
-console.log('\n=== 3. CONTENUTI (8 MODULI · 40 CAPITOLI · ECOSISTEMA GOOGLE AI) ===');
+console.log('\n=== 3. CONTENUTI (9 MODULI · 45 CAPITOLI · ECOSISTEMA GOOGLE AI) ===');
 const { CONFIG, COURSE, MODULE_FILES } = require(path.join(curDir, 'config.js'));
 const { MAP } = require(path.join(curDir, 'map.js'));
 const { DICTIONARY } = require(path.join(curDir, 'dictionary.js'));
@@ -61,7 +61,7 @@ assert.equal(CONFIG.stateVersion, 3);
 assert.ok(CONFIG.oldStorageKeys.includes('google_ai_academy_state_v2'));
 assert.equal(CONFIG.coachFn, 'apiAskGoogleAiTutor');
 
-assert.equal(MODULES.length, 8, '8 moduli completi sull\'ecosistema Google AI');
+assert.equal(MODULES.length, 9, '9 moduli completi sull\'ecosistema Google AI');
 const chapterIds = new Set();
 let totalChapters = 0;
 MODULES.forEach((m, mi) => {
@@ -95,9 +95,9 @@ MODULES.forEach((m, mi) => {
   assert.ok(w >= 2600 && w <= 5500, `${m.id}: ${w} parole fuori dalla profondità richiesta`);
   console.log(`  ✓ ${m.code} · ${m.title}: ${w} parole, ${m.chapters.length} capitoli`);
 });
-assert.equal(totalChapters, 40, 'Attesi 40 capitoli totali');
+assert.equal(totalChapters, 45, 'Attesi 45 capitoli totali');
 
-assert.equal(MAP.nodes.length, 14, 'Mappa con 14 nodi');
+assert.equal(MAP.nodes.length, 15, 'Mappa con 15 nodi');
 const nodeIds = MAP.nodes.map((n) => n.id);
 assert.equal(new Set(nodeIds).size, nodeIds.length, 'Id dei nodi duplicati');
 for (const n of MAP.nodes) {
@@ -109,7 +109,7 @@ const tierNodes = MAP.tiers.flatMap((t) => t.nodes);
 assert.deepEqual(tierNodes.slice().sort(), nodeIds.slice().sort(), 'Ogni nodo sta in un solo livello della mappa');
 assert.equal(MAP.flows.length, 2);
 assert.ok(COURSE.howTo.length === 4 && COURSE.audience, 'Presentazione del corso');
-assert.ok(DICTIONARY.length >= 60, 'Dizionario con almeno 60 voci');
+assert.ok(DICTIONARY.length >= 68, 'Dizionario con almeno 68 voci');
 for (const d of DICTIONARY) assert.ok(d.term && d.meaning && d.practice, `Voce incompleta: ${d.term}`);
 assert.equal(new Set(DICTIONARY.map((d) => d.term)).size, DICTIONARY.length, 'Termini duplicati');
 
@@ -118,6 +118,7 @@ const corpus = JSON.stringify({ MAP, MODULES, DICTIONARY });
 for (const pillar of [
   'NotebookLM', 'Audio Overview', 'Mind Map',
   'Google AI Studio', 'Structured Outputs', 'Function Calling', 'Grounding', 'Live API', 'Context Caching', 'Batch API',
+  'Google Colab', 'Colab Enterprise', 'Data Science Agent', 'Compute Units', 'Colab Secrets', 'google-colab-cli', 'colab-mcp',
   'Antigravity', 'Gemini Neon', 'Gemini Helium', 'Orchestrator', 'SKILL.md', 'GEMINI.md', 'Model Context Protocol',
   'Google Cloud Console', 'IAM', 'Service Account', 'Workload Identity Federation', 'Secret Manager', 'Cloud Billing',
   'Vertex AI', 'Model Garden', 'ADK', 'Agent Engine', 'RAG Engine', 'Vector Search', 'Model Armor',
@@ -271,8 +272,8 @@ for (const m of MODULES) {
   }
 }
 fe.click({ 'data-toggle-done': 'm2' });
-assert.equal(fe.nodes['global-progress-text'].textContent, '13%', 'Avanzamento globale aggiornato (1 di 8 = 13%)');
-console.log('✓ 3 schede verificate su tutti gli 8 moduli e 40 capitoli');
+assert.equal(fe.nodes['global-progress-text'].textContent, '11%', 'Avanzamento globale aggiornato (1 di 9 = 11%)');
+console.log('✓ 3 schede verificate su tutti i 9 moduli e 45 capitoli');
 
 console.log('\n=== 5. BACKEND GAS E PONTE PWA ===');
 const props = new Map();
@@ -384,7 +385,7 @@ console.log('✓ Backend GAS e PWA_Bridge.gs verificati');
       _assert.ok(maxW < 40, `${ch.id}: frase massima ${maxW} parole >= 40 (leggibilità mobile)`);
     }
   }
-  console.log('✓ Leggibilità mobile verificata (media <= 30 parole, max < 40 parole su tutti i 40 capitoli)');
+  console.log('✓ Leggibilità mobile verificata (media <= 30 parole, max < 40 parole su tutti i 45 capitoli)');
 })();
 
 console.log('\nTUTTI I CONTROLLI DELLA GOOGLE AI ECOSYSTEM ACADEMY v3.1 SUPERATI!');
