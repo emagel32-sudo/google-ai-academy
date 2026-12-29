@@ -19,6 +19,42 @@ const m6 = {
         'Sul piano economico e prestazionale Vertex AI offre due regimi complementari di erogazione. La modalità predefinita a consumo, chiamata <em>Pay-as-you-go</em>, addebita solo i token effettivamente elaborati ed è ideale per carichi variabili o servizi in fase di crescita. Nei momenti di congestione globale della rete, però, il traffico a consumo condivide la capacità disponibile del data center, a meno di utilizzare l\'opzione flessibile <em>Dynamic Shared Quota</em> che bilancia dinamicamente il pool.',
         'Quando un processo aziendale critico esige tempi di risposta costanti e zero rifiuti per saturazione — pensiamo a un centralino vocale bancario alle nove del mattino — entra in gioco il <strong>Provisioned Throughput</strong>. Con questa formula l\'impresa prenota una capacità dedicata, misurata in unità <em>GSU</em> ossia Generative AI Scale Units, per un periodo definito in una specifica regione. Si accetta un canone fisso prevedibile in cambio della certezza matematica che la banda prenotata sia sempre pronta.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'DISEGNO ARCHITETTURALE',
+        title: 'Dal banco di prova alla fabbrica: passaggio da Google AI Studio a Vertex AI',
+        caption: 'Cosa cambia sotto il cofano quando promuovi un prototipo in produzione mantenendo lo stesso codice applicativo.',
+        bridge: {
+          label: 'Ponte: SDK unificato Google Gen AI',
+          detail: 'Chiamate, JSON Schema e tool restano identici: cambi solo l\'inizializzazione da api_key a vertexai=True con progetto e regione.'
+        },
+        zones: [
+          {
+            icon: 'lab',
+            tone: 'amber',
+            badge: 'FASE 1 · LABORATORIO',
+            title: 'Google AI Studio (Developer API)',
+            items: [
+              'Accesso istantaneo con semplice API key per validare fattibilità, prompt e stima token in mezz\'ora',
+              'Nessuno SLA contrattuale di continuità e nessun vincolo di residenza su singola regione europea',
+              'Ideale con dati sintetici o pubblici prima di stanziare infrastruttura cloud'
+            ],
+            rule: 'Ottimo per scoprire la ricetta cognitiva, vietato come impianto finale su dati clienti reali.'
+          },
+          {
+            icon: 'cloud',
+            tone: 'green',
+            badge: 'FASE 2 · PRODUZIONE ENTERPRISE',
+            title: 'Vertex AI nel tuo Progetto Google Cloud',
+            items: [
+              'Autenticazione IAM con Service Account senza chiavi esposte, Cloud Audit Logs e SLA enterprise',
+              'Ancoraggio geografico esplicito su europe-west8 Milano e garanzia zero training sui tuoi dati',
+              'Scelta economica tra Pay-as-you-go elastico a consumo e banda garantita Provisioned Throughput (GSU)'
+            ],
+            rule: 'Obbligatorio appena il servizio entra nei processi aziendali o tocca documenti riservati.'
+          }
+        ]
+      },
       formulas: [
         {
           title: 'Confronto di convenienza per il Provisioned Throughput',
@@ -67,6 +103,22 @@ const m6 = {
         'Quando il processo richiede di generare o trasformare media specifici entrano in campo i <strong>modelli specialistici di prima parte</strong>. <strong>Imagen</strong> genera e modifica immagini fotorealistiche o illustrazioni di prodotto con filigrana invisibile SynthID integrata. <strong>Veo</strong> produce sequenze video coerenti a partire da testo o fotogrammi di riferimento per storyboard e comunicazione. <strong>Chirp</strong> rappresenta invece il motore dedicato alla voce multilingue, capace di trascrivere parlato rumoroso di call center e riconoscere accenti regionali con precisione superiore.',
         'Model Garden non è infine una gabbia monomarca: ospita anche i principali <strong>modelli partner e open source</strong> come Anthropic Claude, Llama o Mistral, erogati come API gestite direttamente dentro l\'infrastruttura Google Cloud. Un\'impresa può così usare Gemini Flash per l\'estrazione documentale massiva e affiancare Claude per una revisione incrociata del codice applicativo. Tutto avviene con un\'unica fattura mensile, senza mai aprire contratti esterni con nuovi fornitori né far uscire i dati dal perimetro VPC aziendale.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'ALBERO DECISIONALE',
+        title: 'Quale motore scegliere nel catalogo Vertex AI Model Garden?',
+        caption: 'Percorso in quattro bivi per abbinare il modello giusto evitando sia GPU accese a vuoto sia costi inutili.',
+        gates: [
+          { question: 'Devi generare nuove immagini di prodotto o sequenze video coerenti?', yesTarget: 'Imagen o Veo (con filigrana SynthID)', yesDetail: 'Specialisti visivi serverless tariffati a singola immagine o secondo di filmato.', noLabel: 'No, lavoro su voce, testo o documenti' },
+          { question: 'Devi trascrivere telefonate rumorose o parlato multilingue con accenti?', yesTarget: 'Chirp (Speech-to-Text evoluto)', yesDetail: 'Motore vocale dedicato ai call center e all\'audio reale tariffato al minuto.', noLabel: 'No, compito cognitivo o multimodale' },
+          { question: 'Hai obbligo normativo di possedere i pesi su tue GPU o rete scollegata?', yesTarget: 'Gemma 3 a pesi aperti', yesDetail: 'Eseguito su Cloud Run con GPU o GKE: paghi la macchina accesa, zero tariffa a token.', noLabel: 'No, va bene API serverless gestita' },
+          { question: 'Il compito richiede ragionamento profondo multi-passo o confronto partner?', yesTarget: 'Gemini Pro oppure Claude su Vertex', yesDetail: 'Massima profondità logica o seconda opinione sotto un\'unica fattura e rete Google Cloud.', noLabel: 'No, flusso operativo ordinario o alto volume' }
+        ],
+        fallback: {
+          title: 'Scelta predefinita: Gemini Flash o Flash-Lite serverless',
+          detail: 'Risolve l\'80% delle estrazioni JSON, sintesi e agenti aziendali in frazioni di secondo pagando zero a traffico fermo.'
+        }
+      },
       example: {
         title: 'Catena multimodale coordinata per un catalogo arredamento',
         text: 'Un produttore di mobili carica le schede tecniche grezze su Cloud Storage. <strong>Gemini Flash</strong> estrae attributi strutturati e traduce le descrizioni in cinque lingue; <strong>Imagen</strong> ambienta la foto del divano neutro in tre soggiorni diversi per l\'anteprima commerciale; <strong>Chirp</strong> trascrive le note vocali inviate dagli agenti in fiera. Ogni passaggio usa lo specialista giusto dentro lo stesso progetto Vertex AI.'
@@ -98,6 +150,18 @@ const m6 = {
         'Quando il team tecnico vuole invece controllare direttamente la strategia di spezzettamento dei testi, i modelli di embedding, i filtri sui metadati o il riordino dei risultati, il secondo gradino è il <strong>Vertex AI RAG Engine</strong>. È un orchestratore gestito via codice per collegare propri archivi documentali aziendali e personalizzare la dimensione dei frammenti, chiamati <em>chunk</em>, con relativa sovrapposizione. Consente poi di agganciare il recupero direttamente alla chiamata Gemini come strumento nativo di <em>grounding</em> verificato con citazioni.',
         'Alla base delle applicazioni su scala estrema — decine di milioni di articoli di e-commerce, brevetti o transazioni aggiornate al secondo — siede infine il motore puro <strong>Vector Search 2.0</strong>. Nasce dall\'algoritmo proprietario <strong>ScaNN</strong>, sviluppato da Google Research per la ricerca su miliardi di elementi in pochi millisecondi. Combina ricerca semantica vettoriale e ricerca lessicale esatta sui codici articolo, riducendo drasticamente l\'impronta in memoria mediante quantizzazione senza sacrificare la precisione dei primi risultati.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Come funziona un impianto RAG aziendale senza allucinazioni',
+        caption: 'Invece di inviare ventimila pagine nel prompt, il motore pesca in millisecondi solo i tre paragrafi giusti.',
+        nodes: [
+          { icon: 'doc', tone: 'slate', step: '1 · PREPARAZIONE', title: 'Spezzettamento in chunk e vettori', input: 'PDF, manuali Drive o portali interni', action: 'Divide i testi mantenendo titoli e tabelle e calcola l\'impronta semantica di ogni brano', output: 'Indice pronto su Vertex AI Search' },
+          { icon: 'bolt', tone: 'blue', step: '2 · RICERCA IBRIDA', title: 'Semantica + codice esatto (ScaNN)', input: 'Domanda dell\'utente + suoi permessi ACL', action: 'Combina significato concettuale e sigla articolo filtrando solo i file che l\'utente può vedere', output: 'Top 3–5 passaggi davvero pertinenti' },
+          { icon: 'brain', tone: 'amber', step: '3 · GROUNDING', title: 'Sintesi vincolata alle prove', input: 'Domanda + soli passaggi recuperati', action: 'Gemini risponde basandosi sui frammenti ricevuti senza inventare regole assenti', output: 'Risposta precisa a costo token minimo' },
+          { icon: 'check', tone: 'green', step: '4 · VERIFICA', title: 'Citazione pagina e documento', input: 'Metadati dei chunk utilizzati', action: 'Allega fonte, numero di pagina e link diretto per il controllo umano immediato', output: 'Fiducia auditabile in un clic' }
+        ]
+      },
       formulas: [
         {
           title: 'Stima dei frammenti indicizzati in un corpus documentale RAG',
@@ -135,6 +199,42 @@ const m6 = {
         'Portare un agente dal computer locale alla produzione solleva subito tre problemi spinosi: dove conservare la memoria della sessione tra un turno e l\'altro, come gestire esecuzioni sicure e come scalare sotto carico. <strong>Vertex AI Agent Engine</strong> è il runtime completamente gestito nato per questo mestiere. Ospita gli agenti costruiti con ADK o altri framework diffusi, gestisce in automatico persistenza delle sessioni e memoria a lungo termine, isola l\'esecuzione degli strumenti e fornisce metriche native di tracciamento.',
         'Nelle grandi organizzazioni non tutti gli agenti vivono però nello stesso progetto o parlano con lo stesso framework. Per evitare silos incomunicanti Google ha introdotto il protocollo aperto <strong>A2A</strong>, ossia <em>Agent2Agent</em>, complementare allo standard MCP che collega invece un agente ai suoi strumenti. Con A2A ogni agente espone una scheda digitale standardizzata, detta <em>Agent Card</em>, che dichiara competenze e modalità di sicurezza: un agente acquisti può così negoziare un\'attività con un agente magazzino esterno scambiandosi compiti strutturati.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'DISEGNO ARCHITETTURALE',
+        title: 'Squadra disciplinata ADK su Agent Engine contro anti-pattern caotico',
+        caption: 'Come organizzare più agenti specializzati evitando rimpalli infiniti, lentezza e strumenti confusi.',
+        bridge: {
+          label: 'Confine tra standard: MCP per gli attrezzi · A2A tra agenti di reparti diversi',
+          detail: 'MCP collega un agente a un database o API; A2A fa dialogare due agenti autonomi tramite Agent Card.'
+        },
+        zones: [
+          {
+            icon: 'alert',
+            tone: 'red',
+            badge: 'ANTI-PATTERN DA EVITARE',
+            title: 'Agente tuttofare o rete libera senza regia',
+            items: [
+              'Un solo mega-agente con 40 strumenti ambigui sbaglia spesso funzione e argomenti',
+              'Cinque agenti che dialogano liberamente senza condizioni di stop rischiano loop costosissimi',
+              'Stato sessione ricostruito a mano su database improvvisati privi di tracciamento'
+            ],
+            rule: 'Moltiplica latenza e bolletta rendendo impossibile capire dove nasce un errore.'
+          },
+          {
+            icon: 'bot',
+            tone: 'green',
+            badge: 'ARCHITETTURA CONSIGLIATA',
+            title: 'Coordinatore ADK + specialisti su Agent Engine',
+            items: [
+              'Agente router snello che smista a 2–3 specialisti focalizzati con massimo 5–7 tool tipizzati ciascuno',
+              'Esecuzione su Vertex AI Agent Engine con memoria di sessione, sandbox e telemetria già pronte',
+              'Delega esterna controllata via protocollo A2A verso agenti di altri uffici o fornitori'
+            ],
+            rule: 'Tempi prevedibili, responsabilità chiare e collaudo unitario per ogni singolo specialista.'
+          }
+        ]
+      },
       code: {
         title: 'Definizione essenziale di un agente specialistico con Google ADK',
         lines: [
@@ -183,6 +283,18 @@ const m6 = {
         'Se il collaudo pre-rilascio assicura la qualità in laboratorio, in esercizio il servizio affronta utenti reali e potenziali malintenzionati. Qui interviene <strong>Model Armor</strong>, lo scudo di sicurezza gestito da Google Cloud che ispeziona sia i prompt in ingresso sia le risposte in uscita indipendentemente dal modello scelto. A differenza di una semplice istruzione scritta nel system prompt — facilmente aggirabile da un utente astuto — Model Armor applica filtri specializzati esterni al ragionamento del modello principale.',
         'In ingresso Model Armor intercetta tentativi di <strong>prompt injection e jailbreak</strong>, scansiona i documenti PDF o gli URL allegati alla ricerca di istruzioni ostili nascoste e blocca contenuti illeciti. In parallelo si integra con <strong>Cloud Sensitive Data Protection</strong> per individuare ed oscurare dati personali o codici di carte di credito prima che raggiungano il modello o finiscano stampati nella risposta. Ogni blocco viene registrato con il codice della regola scattata, permettendo al team di sicurezza di affinare le soglie senza riscrivere l\'applicazione.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Doppio cancello: collaudo pre-rilascio e scudo vivo Model Armor',
+        caption: 'Prima misuri coi numeri che il modello non inventi, poi proteggi ogni richiesta reale dagli attacchi.',
+        nodes: [
+          { icon: 'lab', tone: 'blue', step: '1 · PRIMA DEL DEPLOY', title: 'Golden Dataset + Evaluation Service', input: '50–200 casi reali certificati', action: 'Misura fedeltà alle fonti e validità dei tool bloccando in CI/CD ogni modifica sotto il 95%', output: 'Promozione oggettiva in produzione' },
+          { icon: 'shield', tone: 'red', step: '2 · FILTRO INGRESSO', title: 'Model Armor su prompt e PDF', input: 'Messaggio o allegato di utente esterno', action: 'Intercetta prompt injection, jailbreak e link ostili prima ancora che tocchino Gemini', output: 'Attacco respinto e registrato' },
+          { icon: 'lock', tone: 'amber', step: '3 · OSCURAMENTO PII', title: 'Sensitive Data Protection', input: 'Testo con IBAN, codici fiscali o carte', action: 'Maschera automaticamente i dati personali sia in entrata verso il modello sia in uscita', output: 'Zero fughe di dati sensibili' },
+          { icon: 'check', tone: 'green', step: '4 · RISPOSTA PULITA', title: 'Consegna sicura al cliente', input: 'Output conforme e verificato', action: 'Restituisce la risposta citata all\'utente tracciando metriche e regole nei log aziendali', output: 'Servizio difendibile in audit' }
+        ]
+      },
       formulas: [
         {
           title: 'Indice di fedeltà alle fonti (Groundedness Rate) nel collaudo RAG',

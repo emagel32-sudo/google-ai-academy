@@ -19,6 +19,18 @@ const m8 = {
         'La seconda barriera strutturale riguarda la progettazione difensiva degli strumenti contro il cosiddetto <em>problema del vice confuso</em>, in inglese <em>confused deputy</em>. Non si consegna mai a un agente uno strumento generico capace di eseguire qualunque query SQL o inviare email a indirizzi arbitrari. Ogni strumento va blindato con validazioni deterministiche nel codice backend: domini destinatari consentiti in lista chiusa, tetto massimo di righe estraibili e verifica dell\'identità dell\'utente umano per conto del quale l\'agente sta agendo.',
         'Vale infine una legge architetturale inderogabile per tutte le <strong>azioni irreversibili o ad alto impatto economico</strong>. Emettere un rimborso, cancellare un archivio, spedire una comunicazione legale a un cliente o modificare prezzi a listino non deve mai avvenire in totale silenzio automatico. L\'agente prepara l\'intera istruttoria, compila la bozza dell\'operazione e si mette in pausa nello stato <strong>Human-in-the-Loop</strong>: l\'esecuzione parte solo dopo il clic di conferma di un operatore autorizzato.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Difesa a quattro barriere contro la Prompt Injection Indiretta',
+        caption: 'Come un comando ostile nascosto in un allegato esterno viene neutralizzato prima di toccare sistemi critici.',
+        nodes: [
+          { icon: 'doc', tone: 'red', step: '1 · DATO ESTERNO', title: 'Allegato non fidato', input: 'PDF, email o pagina web', action: 'Isola il testo esterno dalle istruzioni di sistema dell\'agente', output: 'Contenuto marcato da ispezionare' },
+          { icon: 'shield', tone: 'amber', step: '2 · SCUDO INGRESSO', title: 'Filtro Model Armor', input: 'Contenuto e prompt', action: 'Scansiona injection, link ostili e oscura eventuali PII', output: 'Testo bonificato o blocco nei log' },
+          { icon: 'lock', tone: 'blue', step: '3 · TOOL BLINDATO', title: 'Codice deterministico', input: 'Proposta JSON del modello', action: 'Controlla in Python domini ammessi, tetti in euro e ID utente', output: 'Bozza confinata al privilegio minimo' },
+          { icon: 'user', tone: 'green', step: '4 · CONFERMA UMANA', title: 'Cancello Human-in-the-Loop', input: 'Azione irreversibile o sopra soglia', action: 'Mette in pausa l\'agente e richiede approvazione dell\'operatore', output: 'Esecuzione sicura e firmata' }
+        ]
+      },
       code: {
         title: 'Strumento agentico difensivo con soglia obbligatoria di conferma umana',
         lines: [
@@ -63,6 +75,19 @@ const m8 = {
         'La seconda leva agisce sugli sprechi di contesto ripetuto. Quando cento domande consecutive interrogano lo stesso capitolato tecnico di centocinquanta pagine o condividono un corposo blocco di istruzioni ed esempi, pagare ogni volta la rilettura integrale da zero è puro spreco. Attivando il <strong>Context Caching</strong> di Gemini si memorizza il prefisso pesante in memoria veloce e le chiamate successive pagano una tariffa fortemente scontata sui token già in cache, riducendo contemporaneamente anche il tempo al primo token.',
         'La terza leva sfrutta il fattore tempo distinguendo con lucidità ciò che è urgente da ciò che è differibile al back-office. Tutte le lavorazioni che non hanno un umano in attesa davanti allo schermo — analisi notturna delle telefonate, traduzione cataloghi, riclassificazione archivi storici — vanno inviate tramite la modalità <strong>Batch Prediction</strong> di Vertex AI. Accettando una consegna asincrona garantita entro ventiquattro ore, il prezzo dei token scende tipicamente della metà rispetto alle chiamate sincrone in tempo reale.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'ALBERO DECISIONALE',
+        title: 'Imbuto FinOps per abbattere il costo unitario per pratica',
+        caption: 'Percorri i quattro filtri dall\'alto in basso prima di spendere token sul modello più pesante.',
+        gates: [
+          { question: 'Il calcolo richiede solo somme esatte o regole fisse senza ambiguità?', yesTarget: 'Codice deterministico o SQL (0\u00a0€ token)', yesDetail: 'Esegui l\'operazione in Python, BigQuery SQL o Apps Script con precisione al centesimo.', noLabel: 'Serve comprensione generativa → passa al filtro 2' },
+          { question: 'Il lavoro è differibile in back-office senza un utente in attesa a schermo?', yesTarget: 'Vertex AI Batch Prediction (-50%)', yesDetail: 'Invia il lotto in elaborazione asincrona entro 24 ore dimezzando il listino token.', noLabel: 'Serve risposta interattiva → passa al filtro 3' },
+          { question: 'Molte richieste interrogano lo stesso manuale o blocco di istruzioni fisso?', yesTarget: 'Attiva Context Caching (fino a -75%)', yesDetail: 'Tieni il prefisso pesante in memoria veloce evitando di ripagarlo a ogni domanda.', noLabel: 'Contesto sempre diverso → passa al filtro 4' },
+          { question: 'Rientra nell\'80% di pratiche standard (classificazione, estrazione JSON, FAQ)?', yesTarget: 'Model Routing su Gemini Flash / Flash-Lite', yesDetail: 'Rispondi con latenza minima e costo di pochi millesimi di euro per pratica.', noLabel: 'Caso complesso o ambiguo (20%)' }
+        ],
+        fallback: { title: 'Escalation selettiva su Gemini Pro', detail: 'Riserva il modello superiore solo al 20% di pratiche con ragionamento profondo o clausole anomale.' }
+      },
       formulas: [
         {
           title: 'Costo medio ponderato per pratica con Model Routing 80/20',
@@ -100,6 +125,18 @@ const m8 = {
         'Anche per la maggioranza delle applicazioni aziendali a rischio limitato restano fermi due doveri operativi quotidiani. Il primo è l\'<strong>obbligo di trasparenza</strong>: chiunque dialoghi con un agente digitale deve sapere chiaramente di interagire con un\'intelligenza artificiale e non con un operatore umano. Inoltre i contenuti audio, immagine o video generati devono restare riconoscibili, anche tramite filigrane come SynthID. Il secondo dovere è l\'<strong>alfabetizzazione AI</strong> del personale chiamato a usare e presidiare questi strumenti nei reparti.',
         'Sul fronte GDPR la regola d\'oro tecnica resta la <strong>minimizzazione preventiva</strong>. Prima di inviare un testo a qualsiasi modello occorre chiedersi se nome, cognome, codice fiscale, telefono o indirizzo sanitario siano davvero indispensabili per ottenere la risposta. Sostituire o mascherare gli identificativi diretti tramite Cloud Sensitive Data Protection prima della chiamata AI dimezza gli adempimenti legali. Preserva inoltre la riservatezza e mantiene intatta l\'utilità analitica, affiancata da scadenze certe di cancellazione automatica dei log.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'SCHEMA A STRATI',
+        title: 'Piramide di conformità EU AI Act poggiata sulla base GDPR',
+        caption: 'Gli obblighi crescono col rischio sul cittadino, mentre la protezione dei dati personali resta sempre obbligatoria alla base.',
+        layers: [
+          { icon: 'alert', tone: 'red', tag: 'LIVELLO VIETATO', title: 'Rischio inaccettabile · Divieto assoluto', detail: 'Manipolazione cognitiva, social scoring o sfruttamento di fragilità: pratiche escluse in partenza.', meta: 'EU AI Act Titolo II' },
+          { icon: 'shield', tone: 'amber', tag: 'ALTO RISCHIO', title: 'HR, merito creditizio, sanità e infrastrutture critiche', detail: 'Richiede dossier tecnico, dataset verificati contro i bias, audit log immutabili e sorveglianza umana effettiva.', meta: 'Override umano obbligatorio' },
+          { icon: 'bot', tone: 'blue', tag: 'RISCHIO LIMITATO', title: 'Assistenti clienti, chatbot e media generativi', detail: 'Dichiarazione esplicita di interazione con AI, filigrana SynthID sui contenuti sintetici e formazione del personale.', meta: 'Trasparenza Art. 50' },
+          { icon: 'lock', tone: 'green', tag: 'FONDAZIONE GDPR', title: 'Minimizzazione PII e residenza dati UE', detail: 'Oscuramento identificativi con Sensitive Data Protection prima del prompt, regione europe-west8 Milano e TTL sui log.', meta: 'GDPR Art. 5 e 25' }
+        ]
+      },
       example: {
         title: 'Pre-qualifica curricula conforme per la direzione risorse umane',
         text: 'Un\'azienda vuole usare Gemini per sintetizzare le competenze tecniche dei candidati. Essendo la selezione del personale un ambito ad <strong>alto rischio secondo l\'EU AI Act</strong>, l\'architetto esclude qualsiasi scarto automatico, anonimizza nome, genere, età e foto prima dell\'analisi, conserva il registro immutabile dei criteri applicati su Milano e consegna al selezionatore umano solo una scheda comparativa motivata.'
@@ -130,6 +167,19 @@ const m8 = {
         'La <strong>Stazione 2 è la forgiatura del contratto modello in Google AI Studio</strong>. Qui si sceglie la taglia corretta tra Gemini Flash-Lite, Flash e Pro, si scrivono le system instruction e si blindano gli schemi JSON di uscita. Appena il comportamento sui casi difficili è stabile, si passa alla <strong>Stazione 3: la costruzione software in Google Antigravity</strong>. Gli agenti nello spazio di sviluppo trasformano il prototipo in codice modulare basato sull\'SDK Google Gen AI con test automatici e verifica nel browser.',
         'La <strong>Stazione 4 è la fondazione in Google Cloud Console</strong>. Comprende progetti separati di sviluppo e produzione vincolati a Milano europe-west8, Service Account a privilegio minimo, Workload Identity Federation, segreti in Secret Manager e tetti sulle quote TPM. Infine la <strong>Stazione 5 è l\'esercizio governato su Vertex AI e sui motori di rilascio</strong> come Cloud Run, Agent Engine, BigQuery o Google Workspace. L\'intero impianto resta protetto da Gen AI Evaluation Service, Model Armor, osservabilità JSON e FinOps continuo.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'CATENA END-TO-END',
+        title: 'Le cinque stazioni dal documento grezzo al servizio in produzione',
+        caption: 'Ogni stazione produce l\'artefatto verificato che alimenta quella successiva senza ripartire mai da zero.',
+        nodes: [
+          { icon: 'doc', tone: 'amber', step: 'STAZIONE 1 · STUDIO', title: 'NotebookLM', input: 'PDF, norme e storici aziendali', action: 'Estrae glossario, regole citate e casi limite senza allucinazioni', output: 'Dossier regole + base Golden Dataset' },
+          { icon: 'lab', tone: 'blue', step: 'STAZIONE 2 · CONTRATTO', title: 'Google AI Studio', input: 'Dossier regole ed esempi', action: 'Scolpisce System Prompt, JSON Schema e taglia modello Flash o Pro', output: 'Contratto cognitivo validato' },
+          { icon: 'code', tone: 'slate', step: 'STAZIONE 3 · SOFTWARE', title: 'Antigravity e ADK', input: 'Schema JSON e specifiche tool', action: 'Costruisce e testa il codice modulare con Google Gen AI SDK', output: 'Applicazione pronta al deploy' },
+          { icon: 'lock', tone: 'red', step: 'STAZIONE 4 · CANTIERE', title: 'Google Cloud Console', input: 'Progetti isolati dev e prod', action: 'Blinda regione Milano, IAM minimo, WIF GitHub, Secret Manager e quote', output: 'Fondazione cloud sicura' },
+          { icon: 'cloud', tone: 'green', step: 'STAZIONE 5 · ESERCIZIO', title: 'Vertex AI e Cloud Run', input: 'Traffico vivo o job batch', action: 'Governa con Evaluation Service, Model Armor, Cloud Trace e FinOps', output: 'Servizio scalabile e misurato' }
+        ]
+      },
       formulas: [
         {
           title: 'Equazione del valore netto sostenibile di un servizio AI in produzione',
@@ -175,6 +225,19 @@ const m8 = {
         'I secondi cinque errori colpiscono sicurezza ed esercizio. Sesto: <em>chiavi API nel frontend o file JSON dei Service Account scaricati</em> sui portatili invece di IAM, Workload Identity Federation e App Check. Settimo: <em>nessun fusibile economico</em> sulle quote TPM e sui Budget Alert. Ottavo: <em>fiducia cieca negli allegati esterni</em> senza Model Armor né conferma umana sulle azioni irreversibili. Nono: <em>dati personali inviati senza motivo</em> fuori dall\'Unione Europea. Decimo: <em>andare online al buio</em> senza log JSON strutturati né fallback sui codici HTTP 429.',
         'Per trasformare questa consapevolezza in abitudine operativa quotidiana, nessun servizio dovrebbe ricevere il semaforo verde verso gli utenti reali senza superare una <strong>checklist di collaudo pre-produzione</strong>. Il documento va verificato e firmato insieme da chi sviluppa il codice e da chi governa il processo aziendale. Non è affatto burocrazia cartacea: è la lista di controllo pre-decollo degli aviatori, breve e ispezionabile in trenta minuti, che consente di innovare con coraggio dormendo sonni tranquilli.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'CANCELLO GO-LIVE',
+        title: 'I cinque sbarramenti pre-produzione che disinnescano i dieci anti-pattern',
+        caption: 'Basta un solo sbarramento scoperto per trattenere il servizio in ambiente di collaudo.',
+        layers: [
+          { icon: 'lock', tone: 'red', tag: 'GATE 1 · IDENTITÀ', title: 'Zero chiavi JSON statiche e segreti versionati', detail: 'IAM a privilegio minimo, Workload Identity Federation su CI/CD, App Check sui client e Secret Manager.', meta: 'Neutralizza anti-pattern 6' },
+          { icon: 'shield', tone: 'blue', tag: 'GATE 2 · SOVRANITÀ', title: 'Regione europe-west8 Milano e filtro PII', detail: 'Policy geografica UE attiva, oscuramento dati personali non indispensabili e scadenza automatica dei log.', meta: 'Neutralizza anti-pattern 9' },
+          { icon: 'bolt', tone: 'amber', tag: 'GATE 3 · FINOPS', title: 'Quote TPM, Budget Alert e Routing 80/20', detail: 'Fusibili al minuto configurati, calcoli esatti fuori dall\'LLM e traffico ordinario instradato su Gemini Flash.', meta: 'Neutralizza anti-pattern 1, 4, 7' },
+          { icon: 'check', tone: 'green', tag: 'GATE 4 · QUALITÀ', title: 'Golden Dataset superato in Evaluation Service', detail: 'Almeno 50 casi reali sopra soglia oggettiva e indicizzazione gestita su Vertex AI Search.', meta: 'Neutralizza anti-pattern 3, 5' },
+          { icon: 'user', tone: 'slate', tag: 'GATE 5 · ESERCIZIO', title: 'Model Armor, HITL e resilienza HTTP 429', detail: 'Agenti specializzati snelli, approvazione umana sulle mosse irreversibili, log JSON e catena di fallback.', meta: 'Neutralizza anti-pattern 2, 8, 10' }
+        ]
+      },
       code: {
         title: 'Checklist essenziale di sblocco pre-produzione (Go-Live Gate)',
         lines: [

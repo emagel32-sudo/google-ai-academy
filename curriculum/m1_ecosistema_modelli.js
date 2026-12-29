@@ -6,19 +6,63 @@ const m1 = {
   number: 1,
   code: 'Modulo 1',
   title: 'Geografia dell\'ecosistema Google AI, modelli Gemini e scelta dello strumento',
-  question: 'Come si incastrano NotebookLM, Google AI Studio, Google Antigravity e Google Cloud in una catena ordinata, quale modello scegliere e quali garanzie proteggono costi e dati?',
-  summary: 'L\'ecosistema Google per l\'intelligenza artificiale funziona come uno stabilimento organizzato in quattro reparti specializzati. NotebookLM presidia lo studio documentale fondato sulle fonti. Google AI Studio funge da banco di prova rapido per tarare prompt, schemi JSON e chiamate Gemini API. Google Antigravity coordina squadre di agenti autonomi che scrivono, verificano e correggono software reale. Google Cloud, con Vertex AI e Cloud Run, porta i servizi in produzione sotto controllo IAM, audit e budget. Governare questa filiera richiede tre competenze decisive: abbinare il modello giusto al compito tra ragionamento profondo e velocità, padroneggiare l\'economia dei token multimodali con caching e lotti asincroni, e distinguere con precisione piani personali, licenze Google Workspace e contratti enterprise.',
+  question: 'Come si incastrano NotebookLM, Google AI Studio, Google Antigravity e Google Cloud in una catena ordinata, quale modello e profondità di ragionamento scegliere e quali confini proteggono costi e dati?',
+  summary: 'L\'ecosistema Google per l\'intelligenza artificiale funziona come uno stabilimento organizzato in quattro reparti specializzati. NotebookLM presidia lo studio documentale fondato sulle fonti. Google AI Studio funge da banco di prova rapido per tarare prompt, schemi JSON e chiamate Gemini API. Google Antigravity coordina squadre di agenti autonomi che scrivono, verificano e correggono software reale. Google Cloud, con Vertex AI, Cloud Run e il collegamento ad Apps Script, porta i servizi in produzione sotto controllo IAM, audit e budget. Governare questa filiera richiede tre competenze decisive: abbinare modello e profondità di thinking al compito tra progettazione software ed esecuzione rapida, padroneggiare l\'economia dei token con caching e lotti asincroni, e separare nettamente account personali consumer — incluso Gemini Ultra — dai contratti protetti Google Workspace e Google Cloud.',
   minutes: 48,
   chapters: [
     {
       id: 'm1c1',
       title: 'La linea in quattro reparti: NotebookLM, Google AI Studio, Antigravity e Google Cloud',
       paragraphs: [
-        'Chi si avvicina all\'offerta Google per l\'intelligenza artificiale vede spesso una galassia di nomi che sembrano fare tutti lo stesso mestiere. In quasi ogni schermo compare una finestra di chat e risponde un modello Gemini. Se però si usa lo strumento sbagliato nella fase sbagliata, i progetti si incagliano subito. Si finisce per scrivere codice prima di aver chiarito le regole del processo. Oppure si paga un\'infrastruttura cloud complessa quando bastava un quaderno documentale condiviso col team.',
-        'L\'intero ecosistema diventa limpido appena lo si legge come una <strong>linea produttiva in quattro reparti</strong> consecutivi. Il primo reparto è <strong>NotebookLM</strong>, chiamato anche Gemini Notebook: una camera di ricerca ancorata alle fonti. Qui si caricano PDF, capitolati, norme, fogli o video e si estraggono sintesi, glossari e casi limite con citazioni puntuali. Non si programma alcuna interfaccia grafica. Si costruisce invece la verità documentale verificabile prima di progettare qualsiasi automazione o regola di controllo.',
-        'Il secondo reparto è <strong>Google AI Studio</strong>, il laboratorio sperimentale dei modelli e della Gemini API. Quando il dominio è chiaro, in AI Studio si collauda in mezz\'ora il contratto cognitivo. Si fissano le istruzioni di sistema, si regola il budget di ragionamento e si impone uno schema JSON rigoroso. Nello stesso schermo si misura quanti token consuma una pratica reale. Dal laboratorio esce così una ricetta verificata, economica ed esportabile direttamente in codice pulito.',
-        'Il terzo reparto è <strong>Google Antigravity</strong>, la fabbrica multi-agente del software su App desktop, IDE, terminale e SDK Python. Qui gli agenti leggono il repository, pianificano l\'architettura, modificano i file, lanciano i test e controllano le pagine col browser integrato. Il quarto reparto è infine <strong>Google Cloud</strong>, con Cloud Console, <strong>Vertex AI</strong>, Cloud Run e l\'integrazione verso <strong>Google Workspace</strong> e Apps Script. Questo ultimo livello governa identità IAM, segreti, residenza europea dei dati e budget di esercizio.'
+        'Chi si avvicina all\'offerta Google per l\'intelligenza artificiale vede spesso una galassia di nomi e sigle che sembrano fare tutti lo stesso mestiere. In quasi ogni schermo compare una finestra di chat e risponde un modello Gemini. Se però si usa lo strumento sbagliato nella fase sbagliata, i progetti si incagliano subito. Si finisce per scrivere codice prima di aver chiarito le regole del processo, oppure si paga un\'infrastruttura complessa quando bastava un quaderno documentale.',
+        'L\'intero ecosistema diventa limpido appena lo si legge come una <strong>linea produttiva in quattro reparti</strong> e si traducono le sigle informatiche in oggetti di stabilimento. Il primo reparto è <strong>NotebookLM</strong>, la camera di ricerca ancorata alle fonti. Qui carichi leggi, contratti, listini PDF o registrazioni audio ed estrai regole, glossari e casi limite con citazioni verificabili, ad esempio per monitorare un decreto parlamentare o studiare un capitolato GS1.',
+        'Il secondo reparto è <strong>Google AI Studio</strong>, il banco prova dei modelli. Qui costruisci il prototipo della chiamata <strong>API</strong>, cioè il documento di trasporto standard con cui due software si scambiano richieste. Nello stesso schermo fissi il <strong>JSON Schema</strong>: una scheda tecnica a caselle bloccate che obbliga l\'AI a restituire sempre gli stessi campi ordinati, come data, importo e categoria di una busta paga PDF.',
+        'Il terzo reparto è <strong>Google Antigravity</strong>, la fabbrica software multi-agente su App, editor, terminale e <strong>SDK</strong> (la cassetta degli attrezzi per collegare codice Python o JavaScript). Qui gli agenti costruiscono intere Web App, PWA o Academy, lanciano i test e verificano le schermate nel browser. Il quarto reparto è <strong>Google Cloud</strong> con <strong>Vertex AI</strong>, Cloud Run e il ponte verso <strong>Google Workspace</strong>. Questo stabilimento mette in esercizio le app con badge d\'accesso <strong>IAM</strong>, registri di controllo e tetti di spesa.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO · I 4 REPARTI',
+        title: 'Dalla fonte grezza all\'applicazione viva: cosa entra e cosa esce da ogni reparto',
+        caption: 'Traduzione rapida sigle: API = bolla di trasporto tra software · JSON Schema = modulo a campi fissi · SDK = kit di collegamento · IAM = badge di portineria.',
+        nodes: [
+          {
+            icon: 'doc',
+            tone: 'blue',
+            step: '1 · STUDIO FONTI',
+            title: 'NotebookLM',
+            input: 'PDF, leggi, contratti, audio',
+            action: 'Estrae regole e sintesi citate senza inventare',
+            output: 'Dossier requisiti e glossario (es. studio DL 193)'
+          },
+          {
+            icon: 'lab',
+            tone: 'amber',
+            step: '2 · BANCO PROVA',
+            title: 'Google AI Studio',
+            input: 'Regole + file campione',
+            action: 'Tara prompt, modello e scheda JSON Schema',
+            output: 'Ricetta API testata (es. lettura busta paga)'
+          },
+          {
+            icon: 'bot',
+            tone: 'green',
+            step: '3 · FABBRICA CODICE',
+            title: 'Google Antigravity',
+            input: 'Specifica + JSON validato',
+            action: 'Agenti scrivono backend, UI PWA e test CI',
+            output: 'Repository collaudato su GitHub'
+          },
+          {
+            icon: 'cloud',
+            tone: 'slate',
+            step: '4 · ESERCIZIO VIVO',
+            title: 'Workspace e Google Cloud',
+            input: 'App pronta + utenti reali',
+            action: 'Esegue su Apps Script o Cloud Run con badge IAM',
+            output: 'Servizio attivo H24 con costi e log sotto controllo'
+          }
+        ]
+      },
       code: {
         title: 'Flusso operativo standard tra i quattro reparti dell\'ecosistema Google AI',
         lines: [
@@ -52,13 +96,69 @@ const m1 = {
     },
     {
       id: 'm1c2',
-      title: 'La famiglia di modelli Gemini e Gemma 3: ragionamento profondo, velocità e pesi aperti',
+      title: 'La famiglia di modelli Gemini e Gemma 3: Neon vs Carbon e profondità di ragionamento',
       paragraphs: [
-        'Scegliere genericamente «Gemini» non basta, proprio come in logistica non basta spedire un mezzo senza distinguere tra un furgone agile e un autoarticolato. Google articola i suoi motori cognitivi in linee complementari per capacità di ragionamento, latenza di risposta, consumo di quota e libertà di installazione. Abbinare il calibro del modello alla difficoltà effettiva della singola operazione è la prima leva tecnica ed economica di chi progetta sistemi AI sostenibili nel tempo.',
-        'Nella fascia di punta per il ragionamento complesso operano <strong>Gemini Neon</strong> e <strong>Gemini Carbon</strong>, affiancati in ambito enterprise da <strong>Gemini Argon</strong>. Gemini Neon è il modello ammiraglio di Google Antigravity per problemi multi-passo, diagnosi di bug sottili su molti file e progettazione architetturale. Gemini Carbon presidia le analisi di frontiera ad altissima capacità sui piani professionali. Gemini Argon serve invece le organizzazioni su <strong>Gemini Enterprise</strong> tramite Google Cloud Console o Gemini Platform API dedicata.',
-        'Sul versante della velocità operativa lavorano <strong>Gemini Helium</strong>, <strong>Gemini Hydrogen</strong> e <strong>Gemini 3.8 Flash</strong>. Gemini Helium è costruito per l\'esecuzione focalizzata, i flussi di codifica ad alta frequenza e i subagenti paralleli. È disponibile su tutti i piani Antigravity ed è l\'esecutore predefinito di Orchestrator. Gemini Hydrogen garantisce continuità universale come motore versatile e riserva automatica, mentre Gemini 3.8 Flash domina nelle chiamate API ad alto volume con risposte in frazioni di secondo.',
-        'Completano il catalogo due famiglie specialistiche e il controllo fine del pensiero interno. <strong>Gemini Live</strong> gestisce sessioni audio e video bidirezionali in tempo reale con interruzione vocale naturale. <strong>Gemma 3</strong> offre invece modelli multimodali leggeri a <em>pesi aperti</em> eseguibili su GPU proprie, Cloud Run o dispositivi isolati dalla rete. Sui modelli di ragionamento la profondità si governa inoltre su quattro livelli di thinking — <strong>Low</strong>, <strong>Medium</strong>, <strong>High</strong> ed <strong>Extra</strong> — da tenere bassi sulle estrazioni rapide e alti su architettura e matematica.'
+        'Scegliere genericamente «Gemini» non basta, proprio come in logistica non basta spedire un mezzo senza distinguere tra un furgone agile e un autoarticolato. Google articola i suoi motori cognitivi in linee complementari per capacità di ragionamento, latenza di risposta, consumo di quota e libertà di installazione. Abbinare il calibro del modello alla difficoltà effettiva della singola operazione è la prima leva tecnica ed economica.',
+        'Nella fascia di punta operano <strong>Gemini Neon</strong> e <strong>Gemini Carbon</strong>, affiancati in ambito cloud da <strong>Gemini Argon</strong>. La differenza pratica riguarda il tipo di cantiere: <strong>Neon</strong> è il capo-ingegnere progettato per l\'architettura software, i calcoli multi-passo, la caccia a bug sottili tra decine di file e il ruolo di mente pianificatrice in Orchestrator. <strong>Carbon</strong> è invece l\'analista e autore strutturato ad altissima capacità: eccelle quando devi sintetizzare domini vasti, progettare un\'intera Academy didattica coerente o condurre un audit strategico complesso.',
+        'Sul versante della velocità operativa lavorano <strong>Gemini Helium</strong>, <strong>Gemini Hydrogen</strong> e <strong>Gemini 3.8 Flash</strong>. Gemini Helium è costruito per l\'esecuzione rapida del codice e i subagenti paralleli in Antigravity, mentre Gemini Hydrogen funge da motore versatile di riserva. Gemini 3.8 Flash è invece il motore ideale da inserire <em>dentro</em> le tue applicazioni quotidiane per classificare spese, leggere scontrini o far rispondere il Tutor AI in meno di due secondi.',
+        'Completano il catalogo <strong>Gemini Live</strong> per la voce bidirezionale, <strong>Gemma 3</strong> a pesi aperti e il cursore della profondità di pensiero: <strong>Low</strong>, <strong>Medium</strong>, <strong>High</strong> ed <strong>Extra</strong>. Nelle operazioni ripetitive dentro un\'app già costruita, alzare il thinking non migliora la precisione e allunga solo l\'attesa: lì vince <em>Flash o Helium a livello Low</em>. Quando invece chiedi di <strong>costruire un nuovo software o scrivere un\'Academy completa</strong>, scegli <strong>Neon o Carbon con thinking High o Extra</strong>. Il modello pianifica così vincoli e casi limite prima di scrivere, azzerando gli scarti.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'MAPPA VISIVA · MODELLI E THINKING',
+        title: 'Quale modello e quale profondità di ragionamento scegliere in base al lavoro',
+        caption: 'Regola d\'oro: investi Thinking High/Extra con Neon o Carbon mentre COSTRUISCI l\'app o l\'Academy; usa Flash o Helium con Thinking Low dentro l\'app quando GIRA ogni giorno.',
+        zones: [
+          {
+            icon: 'brain',
+            tone: 'blue',
+            badge: 'COSTRUIRE SOFTWARE · THINKING HIGH / EXTRA',
+            title: 'Gemini Neon (Capo-Ingegnere)',
+            items: [
+              'Architettura di nuove Web App e PWA multi-file',
+              'Calcoli complessi (es. piano ammortamento mutuo variabile)',
+              'Mente pianificatrice in coppia con Helium dentro Orchestrator'
+            ],
+            rule: 'Attesa più lunga a monte = zero bug strutturali a valle'
+          },
+          {
+            icon: 'doc',
+            tone: 'green',
+            badge: 'AUTORE & STRATEGIA · THINKING HIGH',
+            title: 'Gemini Carbon (Analista & Autore)',
+            items: [
+              'Progettazione e stesura completa di Academy formative',
+              'Dossier direzionali, confronto normativo e audit sicurezza',
+              'Massima ampiezza concettuale e tenuta stilistica'
+            ],
+            rule: 'Sceglilo per sintesi profonde e opere editoriali strutturate'
+          },
+          {
+            icon: 'bolt',
+            tone: 'amber',
+            badge: 'DENTRO LE TUE APP · THINKING LOW',
+            title: 'Gemini 3.8 Flash & Helium (Esecutori)',
+            items: [
+              '85% delle chiamate vive dentro le app già pubblicate',
+              'Estrazione JSON da scontrini, buste paga e risposte Tutor AI',
+              'Esecuzione veloce di modifiche codice già pianificate'
+            ],
+            rule: 'Thinking alto qui spreca solo secondi e quota senza guadagno'
+          },
+          {
+            icon: 'phone',
+            tone: 'slate',
+            badge: 'SPECIALISTI · VOCE & PESI APERTI',
+            title: 'Gemini Live & Gemma 3',
+            items: [
+              'Gemini Live: conversazione vocale istantanea (es. LinguaPulse)',
+              'Gemma 3: modello aperto scaricabile su GPU propria o Colab',
+              'Indipendenza da rete esterna o micro-classificazioni massive'
+            ],
+            rule: 'Si scelgono per canale vocale o sovranità fisica dell\'hardware'
+          }
+        ]
+      },
       formulas: [
         {
           title: 'Costo medio ponderato con strategia di Model Routing a due livelli',
@@ -70,21 +170,21 @@ const m1 = {
         title: 'Catalogo operativo dei modelli Gemini, linea Antigravity e Gemma 3',
         headers: ['Modello', 'Profilo operativo', 'Livelli di thinking', 'Impiego ideale in architettura'],
         rows: [
-          ['Gemini Neon', 'Ammiraglio di ragionamento profondo multi-passo', 'Low, Medium, High, Extra', 'Pianificazione architetturale, refactoring multi-file e mente di Orchestrator'],
-          ['Gemini Carbon', 'Modello di frontiera ad altissima capacità analitica', 'Low, Medium, High', 'Decisioni progettuali critiche, audit di sicurezza e sintesi complesse'],
+          ['Gemini Neon', 'Ammiraglio di ragionamento profondo multi-passo', 'Low, Medium, High, Extra', 'Pianificazione architetturale software, bug multi-file e mente di Orchestrator'],
+          ['Gemini Carbon', 'Modello di frontiera ad altissima capacità analitica', 'Low, Medium, High', 'Stesura Academy, audit di sicurezza, sintesi strategiche e testi complessi'],
           ['Gemini Argon', 'Modello enterprise governato su piattaforma cloud', 'Low, Medium, High', 'Flussi aziendali sotto Gemini Enterprise e controllo centralizzato GCP'],
           ['Gemini Helium', 'Esecutore rapido ad alta efficienza e parallelismo', 'Low, Medium, High, Extra', 'Scrittura codice ad alta frequenza, subagenti paralleli ed esecutore Orchestrator'],
           ['Gemini Hydrogen', 'Motore versatile universale e riserva operativa', 'Low, Medium, High, Extra', 'Continuità su tutti i piani e fallback automatico nei picchi di carico'],
-          ['Gemini 3.8 Flash', 'Campione API per bassa latenza e grandi volumi', 'Budget regolabile via API', 'Estrazioni JSON massive, classificazione ticket, routing e assistenti veloci'],
+          ['Gemini 3.8 Flash', 'Campione API per bassa latenza e grandi volumi', 'Budget regolabile via API', 'Motore interno delle app (JSON scontrini, Tutor AI, classificazioni rapide)'],
           ['Gemini Live', 'Streaming nativo full-duplex voce, video e schermo', 'Ottimizzato per bassa latenza', 'Tutor vocali interattivi, supporto tecnico sul campo e copiloti a mani libere'],
-          ['Gemma 3', 'Famiglia open-weight eseguibile su infrastruttura propria', 'Dipende dalla variante scelta', 'Ambienti disconnessi, sovranità fisica estrema o micro-compiti ad altissimo volume']
+          ['Gemma 3', 'Famiglia open-weight eseguibile su infrastruttura propria', 'Dipende dalla variante scelta', 'Ambienti disconnessi, sovranità fisica estrema o micro-compiti su GPU Colab']
         ]
       },
       choice: {
-        choice: 'Instradare l\'ottanta per cento delle richieste ordinarie su Gemini Helium o Gemini 3.8 Flash con thinking Low, riservando Gemini Neon o Carbon con thinking High ai soli snodi complessi.',
-        alternative: 'Inviare indistintamente ogni richiesta al modello più grande con ragionamento Extra per non dover classificare i compiti.',
-        why: 'Sulle operazioni ben definite di estrazione o modifica locale i modelli rapidi raggiungono la stessa precisione con una frazione della latenza e della quota.',
-        tradeoff: 'Richiede di progettare una regola chiara di smistamento o di usare Orchestrator per separare pianificazione ed esecuzione.'
+        choice: 'Chiedere Neon o Carbon con thinking High/Extra per progettare nuove app o Academy, e incapsulare invece Gemini 3.8 Flash con thinking Low dentro le funzioni quotidiane delle app.',
+        alternative: 'Usare un modello lento con ragionamento Extra per ogni micro-click dell\'utente, oppure chiedere un\'architettura software complessa a un modello leggero senza thinking.',
+        why: 'Investe i secondi di ragionamento solo dove prevengono errori di progetto e mantiene istantanee ed economiche le app usate ogni giorno.',
+        tradeoff: 'Richiede di distinguere consapevolmente la fase di cantiere costruttivo dalla fase di esercizio ripetitivo.'
       }
     },
     {
@@ -96,6 +196,50 @@ const m1 = {
         'Quando decine di richieste interrogano lo stesso manuale o lo stesso codice base, ripagare ogni volta l\'intero prefisso sarebbe uno spreco. Il <strong>Context Caching</strong> evita questa tassa con due modalità complementari. Il caching <em>implicito</em> scatta automaticamente quando più chiamate ravvicinate condividono l\'inizio esatto del prompt. Il caching <em>esplicito</em> registra invece il blocco in memoria per un tempo scelto, tagliando fino al settantacinque-novanta per cento il costo dei token letti a fronte di un piccolo canone orario.',
         'La seconda leva finanziaria decisiva è la <strong>Batch API</strong>, disponibile sia su Gemini API sia su Vertex AI. Tutte le elaborazioni prive di un utente fermo davanti allo schermo in attesa immediata vanno spostate su code asincrone. Accettando il completamento del lotto entro una finestra programmata fino a ventiquattro ore, Google applica uno <strong>sconto netto del cinquanta per cento</strong> sui token. Inoltre il carico batch viaggia su corsie separate senza consumare le quote al minuto del servizio vivo.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'FLUSSO FINOPS · ECONOMIA DEI TOKEN',
+        title: 'Come una richiesta multimodale attraversa i tre riduttori di costo',
+        caption: 'Combinare prefisso fisso in cache, coda Batch notturna e risposta JSON corta riduce anche di cinque volte la spesa a parità di risultato.',
+        nodes: [
+          {
+            icon: 'doc',
+            tone: 'blue',
+            step: '1 · PESO INGRESSO',
+            title: 'Conversione in Token',
+            input: 'Testo, PDF, foto, audio, video',
+            action: '1 pag PDF o foto ≈ 258 tok · 1 min audio ≈ 1.920 tok',
+            output: 'Conteggio esatto prima dell\'invio'
+          },
+          {
+            icon: 'db',
+            tone: 'green',
+            step: '2 · CONTEXT CACHING',
+            title: 'Memoria del Prefisso Fisso',
+            input: 'Manuali e istruzioni ripetute',
+            action: 'Rilegge dalla cache veloce senza ricalcolare tutto',
+            output: 'Sconto fino al 75–90% sui token fissi'
+          },
+          {
+            icon: 'bolt',
+            tone: 'amber',
+            step: '3 · CORSIA DI INVIO',
+            title: 'Sincrono vs Batch API',
+            input: 'Urgenza della risposta',
+            action: 'Utente a schermo = immediato · Lavoro notturno = Batch 24h',
+            output: 'Sconto netto del 50% su tutti i job Batch'
+          },
+          {
+            icon: 'code',
+            tone: 'slate',
+            step: '4 · USCITA ASCIUTTA',
+            title: 'JSON Compatto',
+            input: 'Token output (i più costosi)',
+            action: 'Elimina preamboli inutili con JSON Schema rigido',
+            output: 'Risposta istantanea e bolletta minima'
+          }
+        ]
+      },
       formulas: [
         {
           title: 'Equazione completa del costo di una lavorazione multimodale con caching e batch',
@@ -132,40 +276,120 @@ const m1 = {
     },
     {
       id: 'm1c4',
-      title: 'Piani, quote e confini di riservatezza dei dati',
+      title: 'Piani, quote e confini di riservatezza dei dati: consumer vs enterprise',
       paragraphs: [
-        'Uno degli errori più pericolosi in azienda consiste nel confondere le regole degli account personali con quelle dei domini organizzativi. Quote, crediti aggiuntivi e riservatezza dei documenti seguono infatti due binari rigorosamente separati. Da un lato operano gli account individuali legati ai piani consumer <strong>Google One</strong> per uso privato. Dall\'altro operano i profili aziendali governati tramite <strong>Google Workspace</strong> e <strong>Google Cloud</strong>, dove i pacchetti e i collegamenti d\'acquisto consumer non si applicano mai.',
-        'Sugli account Google personali esistono quattro livelli: <strong>Free</strong>, <strong>Google AI Plus</strong>, <strong>Google AI Pro</strong> e <strong>Google AI Ultra</strong>. I profili Free e Plus offrono una quota settimanale di base con modelli efficienti come Gemini Helium e Hydrogen. I piani pagati Pro e Ultra aggiungono finestre sia a cinque ore sia settimanali e sbloccano modelli di punta come Gemini Neon e Carbon. Solo su questi account personali è possibile acquistare crediti Google One supplementari tramite il comando di gestione crediti.',
-        'Nei domini Google Workspace un utente privo di licenza specifica dispone al massimo di una ridotta <strong>Antigravity Starter Quota</strong>. Per i team da uno a duecento persone esistono i piani <strong>Team Standard</strong> e <strong>Team Premium</strong> di Gemini for business. Ciascun utente ottiene finestre individuali non condivise a cinque ore e sette giorni, con capacità pari a una volta o cinque volte un piano Pro. L\'amministratore governa accessi, modelli terzi ed eventuali crediti prepagati a consumo nella <strong>Gemini Admin Console</strong>.',
-        'Per chi preferisce il consumo puro a contatore o scala sull\'intera impresa esistono <strong>Workspace Pay-As-You-Go</strong>, <strong>Google Cloud Project Pay As You Go</strong> e <strong>Gemini Enterprise</strong> con quote condivise in pool. Altrettanto netto è il confine sulla privacy. Nel piano gratuito sperimentale di Google AI Studio i prompt possono essere rivisti per migliorare i prodotti: lì non vanno mai inseriti dati reali. Nei piani API a pagamento, in Vertex AI, in Gemini Enterprise e su Google Workspace gestito, i dati del cliente <strong>non addestrano mai i modelli</strong>.'
+        'Uno degli errori più pericolosi consiste nel credere che pagare un abbonamento costoso su un account personale basti a ottenere la riservatezza contrattuale di un\'azienda. Quote, crediti e trattamento dei dati seguono infatti due binari giuridici opposti. Da un lato operano gli account personali @gmail.com legati ai piani consumer <strong>Google One</strong>. Dall\'altro operano i contratti professionali governati tramite <strong>Google Workspace aziendale</strong> e <strong>Google Cloud</strong>.',
+        'Sugli account Google personali esistono quattro livelli: <strong>Free</strong>, <strong>Google AI Plus</strong>, <strong>Google AI Pro</strong> e <strong>Google AI Ultra</strong>. I piani pagati Pro e Ultra comprano più potenza e quote più ampie, sbloccando modelli ammiragli come Gemini Neon e Carbon e unità di calcolo per Colab. Tuttavia restano a tutti gli effetti <strong>contratti consumer individuali</strong>, progettati per l\'uso privato del singolo cittadino.',
+        'Nei domini Google Workspace aziendali operano invece i piani <strong>Team Standard</strong>, <strong>Team Premium</strong> e <strong>Workspace Pay-As-You-Go</strong>. L\'amministratore li governa in modo centralizzato nella <strong>Gemini Admin Console</strong>. Sullo sviluppo applicativo e sulle integrazioni operano infine i progetti <strong>Google Cloud con fatturazione Pay-As-You-Go</strong> e l\'offerta <strong>Gemini Enterprise</strong>, con quote di calcolo condivise e audit completo.',
+        'Il confine sulla privacy va quindi memorizzato senza zone grigie. Sull\'app Gemini consumer di un account personale — <strong>incluso un abbonamento pagato Gemini Ultra</strong> — e sul piano gratuito di AI Studio valgono le regole consumer. Se l\'attività delle app è attiva, i prompt possono migliorare i modelli: lì non vanno mai caricati dati aziendali o di clienti. La <strong>barriera contrattuale automatica zero-training</strong> scatta invece con una chiave <strong>Gemini API su progetto Cloud pagato</strong>, con <strong>Vertex AI</strong> o su <strong>Google Workspace Business ed Enterprise</strong>.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'FIREWALL PRIVACY · DOVE FINISCONO I DATI',
+        title: 'Pagare Gemini Ultra personale compra potenza, NON il contratto privacy aziendale',
+        caption: 'Per proteggere i dati dentro le tue Web App su account personale basta collegare la chiave Gemini API a un Progetto Google Cloud con fatturazione Pay-As-You-Go attiva (Paid Tier).',
+        zones: [
+          {
+            icon: 'alert',
+            tone: 'red',
+            badge: 'ZONA ROSSA · REGOLE CONSUMER',
+            title: 'Chat Gemini Personale (Free, Pro e Ultra) + AI Studio Free',
+            items: [
+              'Account @gmail.com privato, anche con piano Google AI Ultra pagato',
+              'Di default le conversazioni possono migliorare i prodotti e addestrare modelli',
+              'Piano gratuito di AI Studio: i prompt possono essere revisionati da revisori'
+            ],
+            rule: 'VIETATO per dati aziendali, clienti, contratti o anagrafiche di terzi'
+          },
+          {
+            icon: 'lock',
+            tone: 'amber',
+            badge: 'ZONA PONTE · SVILUPPATORE INDIPENDENTE',
+            title: 'Chiave Gemini API su Progetto Cloud Pagato (Paid Tier)',
+            items: [
+              'Stesso account sviluppatore, ma progetto collegato a Cloud Billing attivo',
+              'Scattano i Paid Services Terms: Google NON usa prompt né risposte per training',
+              'Ideale per il backend delle tue PWA personali (es. Conto Economico, Tutor AI)'
+            ],
+            rule: 'Verifica nel pannello AI Studio che la chiave mostri la dicitura Paid Tier'
+          },
+          {
+            icon: 'shield',
+            tone: 'green',
+            badge: 'ZONA VERDE · PERIMETRO AZIENDALE & GDPR',
+            title: 'Google Workspace Business/Team, Vertex AI e Gemini Enterprise',
+            items: [
+              'Zero addestramento sui dati del cliente garantito per contratto enterprise',
+              'Scelta regione europea (es. europe-west8 Milano), IAM e Cloud Audit Logs',
+              'Data Processing Addendum GDPR per dati di dipendenti, fornitori e clienti'
+            ],
+            rule: 'OBBLIGATORIO per qualsiasi flusso di lavoro aziendale o multi-utente'
+          }
+        ]
+      },
       table: {
-        title: 'Confronto tra piani personali, Google Workspace e Google Cloud per quote e governance',
-        headers: ['Famiglia di piano', 'Modello di quota e fatturazione', 'Dove si governa', 'Regola su privacy e addestramento modelli'],
+        title: 'Confronto tra piani personali, API pagate, Google Workspace e Google Cloud',
+        headers: ['Canale utilizzato', 'Cosa stai pagando davvero', 'I dati addestrano i modelli Google?', 'Cosa puoi caricarci in sicurezza'],
         rows: [
-          ['Account personale Free / AI Plus', 'Quota base settimanale; nessun accesso a Neon su Free/Plus', 'Impostazioni account personale Google', 'Piani consumer: mai usarli per dati aziendali soggetti a GDPR o segreto'],
-          ['Account personale AI Pro / AI Ultra pagati', 'Finestre a 5 ore e 7 giorni più eventuali crediti Google One', 'Pannello personale e comando /credits su CLI', 'Adatto a professionisti individuali; per dati aziendali preferire Workspace o GCP'],
-          ['Workspace Team Standard e Team Premium', 'Quota per singolo utente a 5 ore e 7 giorni (1x o 5x) più overage PAYG org', 'Google Admin Console e Gemini Admin Console', 'Telemetria disattivata su Workspace gestito; dati aziendali fuori dal training'],
-          ['Workspace Pay-As-You-Go', 'Nessuna quota inclusa; consumo puro a token su crediti prepagati org', 'Gemini Admin Console organizzativa', 'Abilita anche modelli terzi su edizioni non Starter sotto governance admin'],
-          ['GCP Pay As You Go e Gemini Enterprise', 'Fatturazione Cloud Billing a token oppure pool di quote enterprise', 'Google Cloud Console, IAM e Cloud Billing', 'Termini Google Cloud: zero addestramento sui dati cliente, regioni UE e audit log']
+          ['App Gemini Free / Plus / Pro / Ultra personale', 'Capacità modelli e quote su account privato', 'Sì di default, salvo disattivazione attività consumer', 'Studio personale, codice open-source, testi non riservati'],
+          ['Google AI Studio con chiave Free Tier', 'Laboratorio gratuito di prototipazione', 'Sì, i dati possono essere usati per migliorare il servizio', 'Solo esempi finti, dati sintetici o documenti pubblici'],
+          ['Gemini API con Cloud Billing attivo (Paid Tier)', 'Consumo a token sotto termini API a pagamento', 'No: escluso contrattualmente dall\'addestramento', 'Backend delle tue app personali con segreti custoditi lato server'],
+          ['Google Workspace Business / Team gestito', 'Licenza aziendale per utente con Admin Console', 'No: i contenuti restano nel dominio organizzativo', 'Documenti di lavoro, fogli, email e assistenti Gems di reparto'],
+          ['Vertex AI / Gemini Enterprise su GCP', 'Infrastruttura enterprise regionale con SLA', 'No: isolamento completo, regione UE, IAM e CMEK', 'Produzione aziendale, dati clienti, sanità, finanza e supply chain']
         ]
       },
       choice: {
-        choice: 'Sperimentare sul piano gratuito solo con dati sintetici o pubblici, passando immediatamente a Google Workspace gestito, fatturazione API pagata o Vertex AI appena si toccano documenti reali.',
-        alternative: 'Incollare contratti clienti o anagrafiche dipendenti dentro account gratuiti personali per risparmiare pochi euro durante il prototipo.',
-        why: 'Una sola esposizione di dati reali su un canale consumer privo di contratto cloud viola le norme interne e il GDPR in modo non rimediabile a posteriori.',
-        tradeoff: 'Richiede di collegare un profilo di fatturazione o far abilitare il piano dall\'amministratore nella Gemini Admin Console prima dei test su dati veri.'
+        choice: 'Non affidare mai segreti aziendali alla chat consumer anche se pagata Ultra, e agganciare sempre le chiavi Gemini API delle proprie app a un progetto Google Cloud con fatturazione attiva.',
+        alternative: 'Presumere che il canone mensile di Google AI Ultra trasformi automaticamente la chat Gmail personale in un ambiente certificato GDPR per documenti dell\'azienda.',
+        why: 'Nel mondo Google il regime di privacy dipende dal tipo di contratto (Consumer vs Cloud/Workspace Paid), non dal prezzo del pacchetto individuale.',
+        tradeoff: 'Richiede due minuti per verificare in Google AI Studio che il progetto della chiave API sia effettivamente sul livello Paid e non sul livello Free.'
       }
     },
     {
       id: 'm1c5',
       title: 'Matrice decisionale dell\'architetto: scegliere la combinazione minima per ogni problema',
       paragraphs: [
-        'La tentazione più costosa nell\'ingegneria software moderna è costruire una cattedrale cloud per risolvere un semplice problema da blocco note. Ogni strato infrastrutturale aggiunto introduce chiavi segrete da proteggere, permessi da verificare, librerie da aggiornare e nuovi guasti possibili. Un progettista esperto dell\'ecosistema Google AI applica sempre la regola della <strong>combinazione minima sufficiente</strong>. Si sale al gradino superiore solo quando un limite fisico misurato rende davvero insufficiente il gradino inferiore.',
-        'Il primo bivio dell\'albero Make-or-Buy distingue tra comprensione umana ed esecuzione software automatica. Se lo scopo è studiare documenti complessi, confrontare clausole o preparare briefing fedeli, la scelta giusta è fermarsi a <strong>NotebookLM</strong>. Se invece un team deve ripetere ogni giorno la stessa revisione redazionale su Docs o Gmail, basta configurare un assistente <strong>Gem</strong> condiviso su Google Workspace. Entrambe le strade richiedono zero codice applicativo e zero server da mantenere.',
-        'Quando serve una vera applicazione operativa per un professionista o un piccolo reparto fino a dieci persone, entra in gioco la coppia <strong>Google Apps Script più Gemini API</strong> costruita con Antigravity. Finché i dati risiedono comodamente su Google Sheets e ogni singola operazione termina entro sei minuti, il beneficio economico è imbattibile. L\'ufficio applicativo gira gratis nell\'account Google, dialoga nativamente con Drive e posta elettronica e mantiene il canone fisso mensile a zero euro.',
-        'Il passaggio a <strong>Cloud Run e Vertex AI</strong> diventa invece doveroso davanti a quattro soglie industriali precise. La prima è l\'apertura a decine di utenti contemporanei o clienti esterni. La seconda è la presenza di streaming continuo come un ponte per la Live API o lavorazioni lunghe in Python. La terza è un patrimonio di centinaia di migliaia di documenti da indicizzare con Vertex AI Search o RAG Engine. La quarta è l\'obbligo normativo di residenza europea, chiavi CMEK e Cloud Audit Logs.'
+        'La tentazione più costosa nell\'ingegneria moderna è costruire una cattedrale cloud per risolvere un problema da blocco note, oppure sbagliare calibro del modello. Ogni strato superfluo introduce chiavi da proteggere e nuovi guasti possibili. Al tempo stesso, un modello troppo pesante crea colli di bottiglia sui compiti veloci di smistamento, mentre un modello troppo leggero produce scarti logici nei calcoli strutturati. Vale sempre la regola della <strong>combinazione minima sufficiente</strong>.',
+        'Il primo bivio dell\'albero decisionale esclude sempre gli account consumer non protetti per i dati reali e separa lo studio umano dal software automatico. Se devi capire norme, confrontare versioni di una legge o preparare un esame, ti fermi a <strong>NotebookLM</strong>. Se invece ripeti ogni giorno la stessa revisione testo su Docs o Gmail, basta un assistente <strong>Gem</strong> in Google Workspace: zero codice e zero server.',
+        'Se guardi alle Web App personali e di piccolo team della tua suite — gestionale spese, diario palestra, dieta PWA o Academy Hub — la coppia <strong>Apps Script più Gemini 3.8 Flash più PWA statica</strong> è già l\'ottimo ingegneristico. Finché il database sta comodamente in Google Sheets e ogni chiamata dura meno di sei minuti, hai canone fisso a zero euro e manutenzione minima.',
+        'Quando invece un\'architettura mostra la corda, il segnale è sempre fisico e misurabile. Se devi elaborare in blocco migliaia di PDF o calcolare vettori su GPU una volta a settimana, apri <strong>Google Colab</strong>. Se l\'app usa voce continua in tempo reale come la <strong>Live API</strong> o supera i sei minuti di calcolo, serve un salto di motore. Sali allora a <strong>Cloud Run e Vertex AI</strong>, indispensabili anche per decine di utenti esterni con SLA e audit bancari.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'ALBERO DECISIONALE · AUDIT DELLE TUE APP',
+        title: 'Quale architettura minima scegliere (con esempi reali dalla tua Suite)',
+        caption: 'Scendi al gradino inferiore solo quando rispondi NO: ogni salto anticipato aggiunge complessità senza aumentare il valore.',
+        gates: [
+          {
+            question: '1. Devi solo studiare documenti, leggi o manuali e fare domande citate senza creare un\'app?',
+            yesTarget: 'NotebookLM (o NotebookLM Enterprise)',
+            yesDetail: 'Zero codice e zero server. Ideale per dossier normativi, capitolati GS1 e preparazione esami.',
+            noLabel: 'No, mi serve un flusso ripetitivo o un\'applicazione'
+          },
+          {
+            question: '2. Ti basta generare o revisionare bozze ricorrenti dentro Docs, Gmail o Sheets?',
+            yesTarget: 'Gem di Google Workspace',
+            yesDetail: 'Istruzioni salvate una volta sola e condivise col team in 15 minuti senza scrivere software.',
+            noLabel: 'No, mi serve una Web App / PWA con interfaccia e archivio dati'
+          },
+          {
+            question: '3. App personale o piccolo team (<= 10 utenti), dati su Sheets e singola operazione sotto i 6 minuti?',
+            yesTarget: 'PWA + Apps Script + Gemini 3.8 Flash (Paid API)',
+            yesDetail: 'Scelta perfetta per Conto Economico, MultiGym, Dieta Peppa e Academy Hub: 0\u00a0€ fissi di server!',
+            noLabel: 'No, ho lotti pesanti su GPU oppure streaming/utenti elevati'
+          },
+          {
+            question: '4. È un calcolo pesante a lotti su Python o GPU (es. 5.000 PDF, analisi dati, embedding) non H24?',
+            yesTarget: 'Google Colab (GPU L4) o Colab Enterprise',
+            yesDetail: 'Accendi la GPU per 10 minuti, salvi il risultato su Drive o BigQuery e spegni subito.',
+            noLabel: 'No, è un servizio vivo H24 ad alta concorrenza o bassa latenza'
+          }
+        ],
+        fallback: {
+          title: 'Cloud Run + Vertex AI + Secret Manager + Model Armor',
+          detail: 'Obbligatorio per streaming vocale continuo Live API (es. evoluzione real-time di LinguaPulse), portali clienti esterni e compliance enterprise.'
+        }
+      },
       code: {
         title: 'Albero rapido Make-or-Buy per scegliere lo stack minimo nell\'ecosistema Google',
         lines: [
@@ -185,26 +409,26 @@ const m1 = {
         headers: ['Combinazione tecnologica', 'Tempo di messa in opera', 'Costo fisso infrastrutturale', 'Limite fisico che impone il salto'],
         rows: [
           ['NotebookLM o Workspace Gems', 'Da 15 minuti a 2 ore', 'Incluso nel piano utente o Workspace', 'Non espone API programmabili né logiche transazionali su database'],
-          ['AI Studio + script locale o batch', 'Da 30 minuti a mezza giornata', '0\u00a0€ fissi; solo consumo token API', 'Gira sul PC del singolo operatore: non è un servizio condiviso sempre acceso'],
-          ['Antigravity + Apps Script + Sheets', 'Da mezza giornata a 3 giorni', '0\u00a0€ fissi; pochi euro di token AI', 'Tetto di 6 minuti per esecuzione e bassa concorrenza di scrittura sul foglio'],
+          ['Google Colab / script batch GPU', 'Da 30 minuti a mezza giornata', '0\u00a0€ fissi o Compute Units a consumo', 'Sessione temporanea per lotti: non è un backend web sempre acceso'],
+          ['Antigravity + Apps Script + Sheets', 'Da mezza giornata a 3 giorni', '0\u00a0€ fissi; pochi centesimi di token API', 'Tetto di 6 minuti per esecuzione e bassa concorrenza di scrittura sul foglio'],
           ['Antigravity + Cloud Run + Vertex AI', 'Da 3 giorni a qualche settimana', 'Scala a zero; si paga solo uso reale cloud', 'Richiede disciplina su IAM, Secret Manager, Budget Alert e pipeline CI/CD']
         ]
       },
       choice: {
-        choice: 'Partire sempre dalla soluzione a minor peso infrastrutturale e migrare a Cloud Run e Vertex AI solo davanti a vincoli misurati di concorrenza, durata, volume o conformità.',
-        alternative: 'Impostare per principio microservizi containerizzati, database vettoriali e pipeline enterprise anche per un bisogno interno da dieci operazioni al giorno.',
-        why: 'Consente di validare subito l\'utilità reale sul processo lavorativo evitando costi di manutenzione sproporzionati rispetto al beneficio.',
-        tradeoff: 'Se uno strumento interno nato piccolo ha grande successo e decuplica gli utenti, andrà pianificata una migrazione ordinata verso Cloud Run.'
+        choice: 'Mantenere su PWA più Apps Script e Gemini Flash le app personali leggere, usando Neon/Carbon solo per progettarle e riservando Cloud Run ai soli flussi oltre i sei minuti o in streaming.',
+        alternative: 'Riscrivere su server dedicati e database costosi applicazioni personali che girano già in due secondi a costo zero su fogli Google.',
+        why: 'Un\'architettura semplice che rispetta già tutti i vincoli di latenza, sicurezza API e volume non è «fatta male»: è ingegneria snella ad altissimo rendimento.',
+        tradeoff: 'Richiede di monitorare la crescita delle righe nei fogli e la durata degli script per sapere in anticipo quando un singolo servizio merita il salto a Cloud Run.'
       }
     }
   ],
   caseStudy: {
     title: 'Dal caos di abbonamenti sparsi a una filiera unificata per uno studio di ingegneria di quaranta persone',
-    context: 'Uno studio tecnico italiano usa chat AI personali scoordinate: i progettisti incollano estratti di capitolati su account gratuiti, uno sviluppatore esterno ha proposto un sistema RAG custom da trentamila euro e nessuno controlla quanto costeranno le chiamate API né dove finiscano i documenti riservati dei committenti.',
+    context: 'Uno studio tecnico italiano usa chat AI personali scoordinate: i progettisti incollano estratti di capitolati su account consumer personali, uno sviluppatore esterno ha proposto un sistema RAG custom da trentamila euro e nessuno controlla quanto costeranno le chiamate API né dove finiscano i documenti riservati dei committenti.',
     steps: [
       {
         label: '1. Messa in sicurezza dei piani e del perimetro dati',
-        detail: 'La direzione vieta l\'uso di account gratuiti consumer sui fascicoli clienti, attiva licenze Google Workspace con piani Team per i progettisti nella Gemini Admin Console e apre un progetto Google Cloud separato nella regione italiana per i servizi applicativi.'
+        detail: 'La direzione vieta l\'uso di chat consumer personali sui fascicoli clienti, attiva licenze Google Workspace con piani Team per i progettisti nella Gemini Admin Console e apre un progetto Google Cloud separato nella regione italiana per le chiavi API pagate.'
       },
       {
         label: '2. Adozione di NotebookLM per lo studio delle gare',
@@ -216,16 +440,16 @@ const m1 = {
       },
       {
         label: '4. Costruzione con Antigravity e smistamento dei carichi',
-        detail: 'Con Google Antigravity in modalità Orchestrator viene costruito un servizio leggero su Cloud Run che usa Context Caching per le domande ripetute sullo stesso fascicolo e invia alla Batch API notturna l\'indicizzazione dell\'archivio storico al cinquanta per cento di sconto.'
+        detail: 'Con Google Antigravity in modalità Orchestrator (Neon pianificatore + Helium esecutore) viene costruito un servizio leggero su Cloud Run che usa Context Caching per le domande ripetute e invia alla Batch API notturna l\'archivio storico al cinquanta per cento di sconto.'
       }
     ],
     outcome: 'Lo studio risparmia i trentamila euro di sviluppo prematuro, azzera il rischio di addestramento sui documenti dei clienti, riduce da due giorni a due ore l\'analisi preliminare dei bandi e mantiene la spesa mensile di token sotto i quaranta euro.'
   },
   firstMoves: [
     'Classifica ogni nuova iniziativa AI collocandola in uno dei quattro reparti della linea e vieta di aprire un editor di codice prima di aver chiuso la verifica delle fonti e del prompt.',
-    'Verifica oggi stesso con quale tipo di account il tuo team accede agli strumenti AI e separa nettamente gli account personali Google One dai profili aziendali Google Workspace e Google Cloud.',
-    'Non inserire mai documenti reali di clienti o dipendenti nel piano gratuito sperimentale di Google AI Studio: usa dati sintetici per i test oppure collega subito la fatturazione protetta.',
-    'Imposta come regola predefinita un modello rapido come Gemini Helium o Gemini 3.8 Flash con thinking contenuto, scalando a Gemini Neon o Carbon solo sui passaggi che falliscono un test oggettivo.',
+    'Ricorda che anche un abbonamento pagato Gemini Ultra personale segue le regole consumer: per proteggere i dati usa sempre Google Workspace aziendale o chiavi Gemini API su Progetto Cloud con fatturazione attiva.',
+    'Quando chiedi ad Antigravity di creare una nuova app o un\'Academy seleziona Gemini Neon o Carbon con thinking High o Extra; dentro il codice delle app usa invece Gemini 3.8 Flash con thinking Low.',
+    'Non ricostruire su Cloud Run un\'app personale che gira entro sei minuti e vive bene su Google Sheets: la coppia PWA più Apps Script a zero euro fissi è già la taglia corretta.',
     'Prima di approvare una funzione multimodale, stima su carta il peso in token moltiplicando pagine PDF per 258, minuti audio per 1.920 e minuti video per sedicimila.',
     'Metti sempre istruzioni di sistema, esempi fissi e documenti di riferimento in testa al prompt senza alterarli tra una chiamata e l\'altra, così da sfruttare il Context Caching.',
     'Sposta sulla Batch API scontata del cinquanta per cento qualunque classificazione, traduzione o estrazione documentale il cui risultato non debba apparire a schermo entro pochi secondi.'

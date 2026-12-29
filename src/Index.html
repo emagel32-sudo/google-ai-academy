@@ -893,6 +893,172 @@
     .ac-code { background: var(--secondary); border: 1px solid var(--card-border); border-radius: 0.75rem; padding: 0.8rem 0.9rem; margin: 0.9rem 0; }
     .ac-code-pre { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.55rem 0; background: var(--card); border: 1px solid var(--card-border); border-radius: 0.5rem; padding: 0.6rem 0.7rem; }
     .ac-input-code { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
+
+    /* DIAGRAMMI VISIVI, ALBERI DECISIONALI E DISEGNI ARCHITETTURALI SVG */
+    .ac-diag {
+      border: 1.5px solid var(--card-border);
+      border-radius: 0.85rem;
+      background: linear-gradient(180deg, var(--card) 0%, var(--secondary) 100%);
+      padding: 1.05rem 1.1rem;
+      margin: 0.95rem 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .ac-diag-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .ac-diag-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.22rem 0.6rem; border-radius: 999px;
+      background: var(--accent); color: var(--primary); border: 1px solid var(--primary);
+    }
+    .ac-diag-title { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.32; color: var(--foreground); }
+    .ac-diag-cap {
+      font-size: 0.83rem; line-height: 1.55; color: var(--muted-foreground);
+      border-top: 1px dashed var(--border); padding-top: 0.6rem;
+    }
+    .ac-tone-blue { --d-fg: #0b57d0; --d-bg: #eff6ff; --d-bd: #93c5fd; }
+    .ac-tone-green { --d-fg: #15803d; --d-bg: #f0fdf4; --d-bd: #86efac; }
+    .ac-tone-amber { --d-fg: #b45309; --d-bg: #fffbeb; --d-bd: #fcd34d; }
+    .ac-tone-red { --d-fg: #b91c1c; --d-bg: #fef2f2; --d-bd: #fca5a5; }
+    .ac-tone-slate { --d-fg: #334155; --d-bg: #f8fafc; --d-bd: #cbd5e1; }
+    html.dark .ac-tone-blue { --d-fg: #93c5fd; --d-bg: rgba(30, 64, 175, 0.22); --d-bd: #3b82f6; }
+    html.dark .ac-tone-green { --d-fg: #86efac; --d-bg: rgba(21, 128, 61, 0.22); --d-bd: #22c55e; }
+    html.dark .ac-tone-amber { --d-fg: #fcd34d; --d-bg: rgba(180, 83, 9, 0.22); --d-bd: #f59e0b; }
+    html.dark .ac-tone-red { --d-fg: #fca5a5; --d-bg: rgba(185, 28, 28, 0.24); --d-bd: #ef4444; }
+    html.dark .ac-tone-slate { --d-fg: #cbd5e1; --d-bg: rgba(51, 65, 85, 0.35); --d-bd: #64748b; }
+
+    .ac-diag-ico {
+      width: 2.1rem; height: 2.1rem; border-radius: 0.55rem; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--d-bg, var(--accent)); color: var(--d-fg, var(--primary));
+      border: 1px solid var(--d-bd, var(--border));
+    }
+    .ac-diag-ico svg { width: 1.15rem; height: 1.15rem; }
+
+    /* 1. FLOW PIPELINE */
+    .ac-flow-track { display: flex; flex-direction: column; gap: 0.5rem; align-items: stretch; }
+    .ac-flow-node {
+      flex: 1 1 0; min-width: 0; background: var(--card);
+      border: 1.5px solid var(--d-bd, var(--card-border));
+      border-top: 4px solid var(--d-fg, var(--primary));
+      border-radius: 0.75rem; padding: 0.8rem 0.85rem;
+      display: grid; gap: 0.45rem; align-content: start;
+    }
+    .ac-flow-top { display: flex; align-items: center; gap: 0.55rem; }
+    .ac-flow-step { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--d-fg, var(--primary)); }
+    .ac-flow-title { font-size: 0.92rem; font-weight: 800; line-height: 1.25; color: var(--foreground); }
+    .ac-flow-io {
+      font-size: 0.76rem; line-height: 1.4; padding: 0.28rem 0.5rem; border-radius: 0.4rem;
+      background: var(--secondary); border: 1px solid var(--card-border); color: var(--muted-foreground);
+    }
+    .ac-flow-io strong { color: var(--foreground); font-weight: 700; }
+    .ac-flow-act { font-size: 0.84rem; line-height: 1.48; color: var(--foreground); font-weight: 500; }
+    .ac-flow-conn {
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary); flex-shrink: 0; padding: 0.1rem;
+    }
+    .ac-flow-conn svg { width: 1.35rem; height: 1.35rem; }
+    .ac-arr-h { display: none; }
+    .ac-arr-v { display: block; }
+    @media (min-width: 860px) {
+      .ac-flow-track { flex-direction: row; align-items: stretch; gap: 0.35rem; }
+      .ac-arr-h { display: block; }
+      .ac-arr-v { display: none; }
+    }
+
+    /* 2. DECISION TREE (BIVI SÌ / NO) */
+    .ac-dec-tree { display: grid; gap: 0.55rem; }
+    .ac-dec-step { display: grid; gap: 0.45rem; }
+    .ac-dec-row { display: grid; grid-template-columns: 1fr; gap: 0.5rem; align-items: stretch; }
+    .ac-dec-q {
+      background: var(--card); border: 1.5px solid #93c5fd; border-left: 4px solid var(--primary);
+      border-radius: 0.75rem; padding: 0.75rem 0.85rem;
+      display: flex; align-items: flex-start; gap: 0.6rem;
+    }
+    html.dark .ac-dec-q { border-color: #3b82f6; }
+    .ac-dec-diamond {
+      width: 1.7rem; height: 1.7rem; border-radius: 0.4rem; transform: rotate(45deg);
+      background: var(--primary); color: var(--primary-foreground); flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 0.15rem;
+    }
+    .ac-dec-diamond span { transform: rotate(-45deg); font-weight: 800; font-size: 0.82rem; }
+    .ac-dec-qtext { font-size: 0.88rem; font-weight: 700; line-height: 1.4; color: var(--foreground); }
+    .ac-dec-branch-yes {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.73rem; font-weight: 800; color: #15803d; padding-left: 0.4rem;
+    }
+    html.dark .ac-dec-branch-yes { color: #86efac; }
+    .ac-dec-branch-yes svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+    .ac-dec-yes {
+      background: var(--d-bg); border: 1.5px solid var(--d-bd); border-radius: 0.75rem;
+      padding: 0.7rem 0.85rem; display: grid; gap: 0.2rem;
+    }
+    .ac-dec-yes-title { font-size: 0.88rem; font-weight: 800; color: var(--d-fg); }
+    .ac-dec-yes-sub { font-size: 0.8rem; line-height: 1.45; color: var(--foreground); }
+    .ac-dec-no {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.74rem; font-weight: 700; color: #b45309; padding-left: 0.75rem;
+    }
+    html.dark .ac-dec-no { color: #fcd34d; }
+    .ac-dec-no svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+    .ac-dec-fallback {
+      background: var(--d-bg); border: 2px solid var(--d-bd); border-radius: 0.75rem;
+      padding: 0.8rem 0.95rem; display: flex; align-items: flex-start; gap: 0.65rem;
+    }
+    @media (min-width: 760px) {
+      .ac-dec-row { grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr); align-items: center; }
+      .ac-dec-branch-yes { padding-left: 0; }
+    }
+
+    /* 3. COMPARE ZONES & BRIDGE */
+    .ac-comp-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    @media (min-width: 720px) {
+      .ac-comp-grid.is-2, .ac-comp-grid.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ac-comp-grid.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .ac-comp-grid.has-bridge { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+    }
+    .ac-comp-zone {
+      background: var(--card); border: 1.5px solid var(--d-bd, var(--card-border));
+      border-radius: 0.8rem; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .ac-comp-head {
+      background: var(--d-bg, var(--secondary)); border-bottom: 1px solid var(--d-bd, var(--card-border));
+      padding: 0.7rem 0.85rem; display: flex; align-items: center; gap: 0.6rem;
+    }
+    .ac-comp-badge { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--d-fg); }
+    .ac-comp-title { font-size: 0.92rem; font-weight: 800; line-height: 1.25; color: var(--foreground); }
+    .ac-comp-list { margin: 0; padding: 0.75rem 0.85rem 0.75rem 1.85rem; display: grid; gap: 0.38rem; font-size: 0.83rem; line-height: 1.48; flex: 1 1 auto; }
+    .ac-comp-rule {
+      margin-top: auto; padding: 0.55rem 0.85rem; font-size: 0.77rem; font-weight: 700;
+      background: var(--secondary); border-top: 1px dashed var(--d-bd, var(--card-border)); color: var(--d-fg);
+    }
+    .ac-comp-bridge {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      gap: 0.3rem; padding: 0.6rem 0.65rem; border-radius: 0.75rem;
+      background: var(--accent); border: 1.5px dashed var(--primary); color: var(--primary);
+      max-width: 11rem; margin: 0 auto;
+    }
+    .ac-comp-bridge svg { width: 1.4rem; height: 1.4rem; }
+    .ac-comp-bridge-lbl { font-size: 0.76rem; font-weight: 800; line-height: 1.2; }
+    .ac-comp-bridge-sub { font-size: 0.71rem; line-height: 1.35; color: var(--foreground); }
+
+    /* 4. ARCHITECTURAL LAYERS */
+    .ac-layers { display: grid; gap: 0.5rem; }
+    .ac-layer {
+      background: var(--card); border: 1.5px solid var(--d-bd, var(--card-border));
+      border-left: 5px solid var(--d-fg, var(--primary));
+      border-radius: 0.7rem; padding: 0.68rem 0.85rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;
+    }
+    .ac-layer-main { display: flex; align-items: flex-start; gap: 0.65rem; flex: 1 1 14rem; min-width: 0; }
+    .ac-layer-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--d-fg); }
+    .ac-layer-title { font-size: 0.9rem; font-weight: 800; line-height: 1.25; color: var(--foreground); }
+    .ac-layer-det { font-size: 0.82rem; line-height: 1.45; color: var(--muted-foreground); margin-top: 0.12rem; }
+    .ac-layer-meta {
+      font-size: 0.73rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px;
+      background: var(--d-bg); color: var(--d-fg); border: 1px solid var(--d-bd); white-space: nowrap;
+    }
+
     @media (max-width: 640px) {
       .ta-stats { grid-template-columns: 1fr !important; gap: 0.4rem !important; }
       .ta-stats .ta-stat { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.8rem !important; }
@@ -900,6 +1066,8 @@
       .ta-stats .ta-stat-value { font-size: 1.02rem; margin-top: 0; text-align: right; }
       .ac-formula { padding: 0.8rem 0.85rem; }
       .ac-formula-expr { font-size: 0.82rem; }
+      .ac-diag { padding: 0.85rem 0.9rem; }
+      .ac-comp-bridge { max-width: none; width: 100%; flex-direction: row; justify-content: center; text-align: left; }
     }
   </style>
 </head>
@@ -941,7 +1109,7 @@
 
     <nav aria-label="Sezioni dell'Academy" class="ta-shell ta-nav">
       <button type="button" data-nav="mappa" id="nav-mappa" class="nav-tab is-active">Mappa<span class="ta-tab-extra"> del sistema</span></button>
-      <button type="button" data-nav="percorso" id="nav-percorso" class="nav-tab">Percorso<span class="ta-tab-extra"> in 6 moduli</span></button>
+      <button type="button" data-nav="percorso" id="nav-percorso" class="nav-tab">Percorso<span class="ta-tab-extra"> in 11 moduli</span></button>
       <button type="button" data-nav="dizionario" id="nav-dizionario" class="nav-tab">Dizionario</button>
     </nav>
   </header>

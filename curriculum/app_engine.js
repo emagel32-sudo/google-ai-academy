@@ -270,10 +270,27 @@
   // =========================================================================
   // 4. CONTESTO DELLA PAGINA PER L'ASSISTENTE
   // =========================================================================
+  function diagramPlainText(d) {
+    if (!d || !d.title) return '';
+    let out = '\n\nSchema visivo «' + d.title + '» (' + (d.badge || d.kind) + '): ';
+    if (d.kind === 'flow' && Array.isArray(d.nodes)) {
+      out += d.nodes.map(function (n) { return n.step + ' ' + n.title + ' (' + n.action + ')'; }).join(' -> ');
+    } else if (d.kind === 'decision' && Array.isArray(d.gates)) {
+      out += d.gates.map(function (g) { return g.question + ' SÌ: ' + g.yesTarget; }).join(' | ') + (d.fallback ? ' | Altrimenti: ' + d.fallback.title : '');
+    } else if (d.kind === 'compare' && Array.isArray(d.zones)) {
+      out += d.zones.map(function (z) { return z.title + ': ' + (z.items || []).join(', '); }).join(' || ');
+    } else if (d.kind === 'layers' && Array.isArray(d.layers)) {
+      out += d.layers.map(function (l) { return l.tag + ' ' + l.title + ' (' + l.detail + ')'; }).join(' / ');
+    }
+    if (d.caption) out += '. ' + d.caption;
+    return out;
+  }
+
   function chapterPlainText(mod, ch) {
     const base = 'sec:' + ch.id;
     let txt = mod.code + ' · ' + mod.title + '\nCapitolo: ' + ch.title + '\n\n' +
       ch.paragraphs.map(function (p, i) { return currentParagraphText(base, i, p); }).join('\n\n');
+    txt += diagramPlainText(ch.diagram);
     (ch.formulas || []).forEach(function (f) { txt += '\n\nFormula «' + f.title + '»: ' + f.expr + '. ' + f.example; });
     if (ch.code && Array.isArray(ch.code.lines)) txt += '\n\nEsempio «' + ch.code.title + '»:\n' + ch.code.lines.join('\n') + (ch.code.note ? '\n' + ch.code.note : '');
     if (ch.example) txt += '\n\nEsempio «' + ch.example.title + '»: ' + stripHtml(ch.example.text);
@@ -785,6 +802,128 @@
     );
   }
 
+  function diagramIconSvg(name) {
+    const paths = {
+      doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+      lab: '<path d="M9 3h6M10 3v6.2L5.2 18A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-3L14 9.2V3"/><path d="M8 15h8"/>',
+      bot: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 3v5M9 3h6M9 14h.01M15 14h.01M9 17h6"/>',
+      cloud: '<path d="M17.5 19H7a5 5 0 0 1-.5-9.97A7 7 0 0 1 20 11.5a3.8 3.8 0 0 1-2.5 7.5z"/>',
+      office: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5"/>',
+      gpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+      db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>',
+      shield: '<path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z"/><path d="M9 12l2 2 4-4"/>',
+      alert: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+      brain: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
+      bolt: '<path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>',
+      phone: '<path d="M4 12a8 8 0 0 1 16 0"/><rect x="2" y="12" width="4" height="7" rx="1.5"/><rect x="18" y="12" width="4" height="7" rx="1.5"/>',
+      code: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      check: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'
+    };
+    const p = paths[name] || paths.check;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+
+  function renderDiagram(d) {
+    if (!d || !d.kind || !d.title) return '';
+    const toneCls = function (t) { return 'ac-tone-' + (t || 'blue'); };
+    const arrSvg =
+      '<div class="ac-flow-conn" aria-hidden="true">' +
+        '<svg class="ac-arr-h" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>' +
+        '<svg class="ac-arr-v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>' +
+      '</div>';
+
+    let body = '';
+    if (d.kind === 'flow' && Array.isArray(d.nodes)) {
+      const parts = [];
+      d.nodes.forEach(function (n, ni) {
+        if (ni > 0) parts.push(arrSvg);
+        parts.push(
+          '<div class="ac-flow-node ' + toneCls(n.tone) + '">' +
+            '<div class="ac-flow-top">' +
+              '<span class="ac-diag-ico">' + diagramIconSvg(n.icon || 'check') + '</span>' +
+              '<div style="min-width:0"><div class="ac-flow-step">' + esc(n.step) + '</div><div class="ac-flow-title">' + esc(n.title) + '</div></div>' +
+            '</div>' +
+            (n.input ? '<div class="ac-flow-io"><strong>IN:</strong> ' + esc(n.input) + '</div>' : '') +
+            '<div class="ac-flow-act">' + esc(n.action) + '</div>' +
+            (n.output ? '<div class="ac-flow-io"><strong>OUT:</strong> ' + esc(n.output) + '</div>' : '') +
+          '</div>'
+        );
+      });
+      body = '<div class="ac-flow-track">' + parts.join('') + '</div>';
+    } else if (d.kind === 'decision' && Array.isArray(d.gates)) {
+      const yesSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+      const noSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
+      body =
+        '<div class="ac-dec-tree">' +
+          d.gates.map(function (g) {
+            return (
+              '<div class="ac-dec-step">' +
+                '<div class="ac-dec-row">' +
+                  '<div class="ac-dec-q"><span class="ac-dec-diamond" aria-hidden="true"><span>?</span></span><div class="ac-dec-qtext">' + esc(g.question) + '</div></div>' +
+                  '<div class="ac-dec-branch-yes"><span>SÌ</span>' + yesSvg + '</div>' +
+                  '<div class="ac-dec-yes ac-tone-green"><div class="ac-dec-yes-title">✓ ' + esc(g.yesTarget) + '</div><div class="ac-dec-yes-sub">' + esc(g.yesDetail) + '</div></div>' +
+                '</div>' +
+                '<div class="ac-dec-no">' + noSvg + '<span>' + esc(g.noLabel || 'NO, prosegui al controllo successivo') + '</span></div>' +
+              '</div>'
+            );
+          }).join('') +
+          (d.fallback
+            ? '<div class="ac-dec-fallback ac-tone-blue"><span class="ac-diag-ico">' + diagramIconSvg('cloud') + '</span><div style="min-width:0"><div class="ac-dec-yes-title">' + esc(d.fallback.title) + '</div><div class="ac-dec-yes-sub">' + esc(d.fallback.detail) + '</div></div></div>'
+            : '') +
+        '</div>';
+    } else if (d.kind === 'compare' && Array.isArray(d.zones)) {
+      const renderZone = function (z) {
+        return (
+          '<div class="ac-comp-zone ' + toneCls(z.tone) + '">' +
+            '<div class="ac-comp-head">' +
+              '<span class="ac-diag-ico">' + diagramIconSvg(z.icon || 'shield') + '</span>' +
+              '<div style="min-width:0"><div class="ac-comp-badge">' + esc(z.badge) + '</div><div class="ac-comp-title">' + esc(z.title) + '</div></div>' +
+            '</div>' +
+            '<ul class="ac-comp-list">' + (z.items || []).map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' +
+            (z.rule ? '<div class="ac-comp-rule">▸ ' + esc(z.rule) + '</div>' : '') +
+          '</div>'
+        );
+      };
+      if (d.bridge && d.zones.length === 2) {
+        const bridgeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M16 5l4 4-4 4M20 15H4M8 11l-4 4 4 4"/></svg>';
+        body =
+          '<div class="ac-comp-grid has-bridge">' +
+            renderZone(d.zones[0]) +
+            '<div class="ac-comp-bridge">' + bridgeSvg + '<div><div class="ac-comp-bridge-lbl">' + esc(d.bridge.label) + '</div><div class="ac-comp-bridge-sub">' + esc(d.bridge.detail) + '</div></div></div>' +
+            renderZone(d.zones[1]) +
+          '</div>';
+      } else {
+        body = '<div class="ac-comp-grid is-' + Math.min(4, Math.max(2, d.zones.length)) + '">' + d.zones.map(renderZone).join('') + '</div>';
+      }
+    } else if (d.kind === 'layers' && Array.isArray(d.layers)) {
+      body =
+        '<div class="ac-layers">' +
+          d.layers.map(function (l) {
+            return (
+              '<div class="ac-layer ' + toneCls(l.tone) + '">' +
+                '<div class="ac-layer-main">' +
+                  '<span class="ac-diag-ico">' + diagramIconSvg(l.icon || 'check') + '</span>' +
+                  '<div style="min-width:0"><div class="ac-layer-tag">' + esc(l.tag) + '</div><div class="ac-layer-title">' + esc(l.title) + '</div><div class="ac-layer-det">' + esc(l.detail) + '</div></div>' +
+                '</div>' +
+                (l.meta ? '<span class="ac-layer-meta">' + esc(l.meta) + '</span>' : '') +
+              '</div>'
+            );
+          }).join('') +
+        '</div>';
+    }
+
+    return (
+      '<section class="ac-diag" aria-label="' + esc(d.title) + '">' +
+        '<div class="ac-diag-head"><span class="ac-diag-badge">📐 ' + esc(d.badge || 'Schema visivo') + '</span></div>' +
+        '<h4 class="ac-diag-title">' + esc(d.title) + '</h4>' +
+        body +
+        (d.caption ? '<div class="ac-diag-cap">💡 ' + esc(d.caption) + '</div>' : '') +
+      '</section>'
+    );
+  }
+
   function renderChapter(mod, ch, idx) {
     const base = 'sec:' + ch.id;
     const nRev = revisionsCountFor(base);
@@ -796,6 +935,7 @@
         '</div>' +
         '<h3 class="ta-h3">' + esc(ch.title) + '</h3>' +
         '<div class="prose-study">' + ch.paragraphs.map(function (p, i) { return renderRevisable(base, i, p); }).join('') + '</div>' +
+        renderDiagram(ch.diagram) +
         renderFormulas(ch.formulas) +
         renderCode(ch.code) +
         renderExample(ch.example) +

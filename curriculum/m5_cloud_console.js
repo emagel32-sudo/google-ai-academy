@@ -19,6 +19,18 @@ const m5 = {
         'Un progetto appena creato è una scatola vuota e inerte in cui nessun motore è ancora acceso. Per evitare consumi accidentali e ridurre la superficie d\'attacco, Google richiede l\'attivazione esplicita delle singole <strong>API di servizio</strong> necessarie al lavoro. Nei sistemi basati su intelligenza artificiale quattro interfacce costituiscono l\'ossatura ricorrente. L\'interfaccia aiplatform.googleapis.com accende Vertex AI; generativelanguage.googleapis.com serve le chiamate dirette della Gemini Developer API; run.googleapis.com abilita i contenitori serverless di Cloud Run; secretmanager.googleapis.com custodisce le credenziali cifrate.',
         'Governare questi interruttori cliccando a mano nei menu grafici della console funziona per il primo esperimento ma scala malissimo. Non lascia traccia storica del perché un servizio sia stato acceso e rende faticoso replicare un ambiente identico per il collaudo. Per questo il lavoro professionale affianca subito al pannello web lo strumento a riga di comando <strong>gcloud CLI</strong>. Attraverso comandi testuali ripetibili o script versionati su Git, l\'attivazione delle API, l\'etichettatura dei costi e la configurazione regionale diventano operazioni documentate e riproducibili in pochi secondi.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'SCHEMA A STRATI',
+        title: 'Gerarchia Google Cloud Console: dal dominio aziendale alle singole API',
+        caption: 'Le regole di sicurezza scendono dall\'alto per ereditarietà, mentre costi, quote e risorse restano chiusi nel singolo Progetto.',
+        layers: [
+          { icon: 'office', tone: 'blue', tag: 'LIVELLO 1 · RADICE', title: 'Nodo Organizzazione (dominio Workspace / Cloud Identity)', detail: 'Fissa i divieti inderogabili per tutta l\'azienda: solo regioni UE e blocco chiavi JSON statiche.', meta: 'Ereditato da tutto' },
+          { icon: 'doc', tone: 'slate', tag: 'LIVELLO 2 · REPARTI', title: 'Cartelle (es. Sviluppo vs Produzione)', detail: 'Raggruppano linee di business o cicli di vita applicando permessi e controlli di spesa omogenei.', meta: 'Ordine organizzativo' },
+          { icon: 'shield', tone: 'green', tag: 'LIVELLO 3 · ISOLAMENTO', title: 'Progetti separati (app-ai-dev e app-ai-prod)', detail: 'Confine stagno di fatturazione, quote RPM/TPM e permessi IAM: un guasto in dev non tocca mai prod.', meta: 'Unità contabile atomica' },
+          { icon: 'bolt', tone: 'amber', tag: 'LIVELLO 4 · MOTORI', title: 'API di servizio accese via gcloud CLI', detail: 'Si abilitano solo i mattoni usati — Vertex AI, Cloud Run, Secret Manager — lasciando spento tutto il resto.', meta: 'Superficie minima' }
+        ]
+      },
       code: {
         title: 'Inizializzazione ripetibile di un progetto AI con gcloud CLI',
         lines: [
@@ -65,6 +77,17 @@ const m5 = {
         'Per anni l\'errore più pericoloso nel mondo cloud è stato scaricare sul disco una <strong>chiave JSON statica</strong> associata al Service Account per infilarla nei server esterni o nei portatili degli sviluppatori. Un file JSON esportato dura anni, finisce dimenticato nelle cartelle di download o caricato per sbaglio in un archivio Git ed equivale a una chiave universale senza sorveglianza. Oggi l\'ingegneria cloud impone l\'abbandono definitivo delle chiavi JSON scaricate: dentro Google Cloud l\'identità viene fornita automaticamente dal metadato dell\'infrastruttura, mentre in locale si usa l\'autenticazione personale temporanea.',
         'Resta il caso dei sistemi esterni che devono operare sul progetto, come una catena di rilascio automatico su <strong>GitHub Actions</strong> incaricata di pubblicare una nuova versione su Cloud Run. Anche qui zero chiavi salvate nei segreti del repository: la soluzione standard è la <strong>Workload Identity Federation</strong>. Google Cloud viene configurato per fidarsi dei gettoni crittografici OIDC firmati da GitHub per uno specifico repository e ramo. All\'avvio del rilascio, GitHub scambia il proprio gettone con una credenziale Google temporanea che scade da sola dopo pochi minuti.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Autenticazione senza chiavi JSON: da GitHub Actions a Cloud Run',
+        caption: 'Come eliminare per sempre i file segreti statici sostituendoli con gettoni temporanei a scadenza rapida.',
+        nodes: [
+          { icon: 'code', tone: 'slate', step: '1 · PUSH SU GIT', title: 'Avvio pipeline GitHub Actions', input: 'Commit approvato sul ramo main', action: 'GitHub emette un gettone OIDC firmato che attesta identità esatta di repository e ramo', output: 'Prova crittografica d\'origine' },
+          { icon: 'shield', tone: 'blue', step: '2 · SCAMBIO FEDERATO', title: 'Workload Identity Federation', input: 'Gettone OIDC di GitHub', action: 'Google Cloud verifica il pool di fiducia e rilascia un token temporaneo valido pochi minuti', output: 'Zero file JSON salvati su disco' },
+          { icon: 'lock', tone: 'green', step: '3 · PRIVILEGIO MINIMO', title: 'Service Account dedicato', input: 'Ruolo granulare Vertex AI User', action: 'Il servizio su Cloud Run opera con la propria identità nativa potendo toccare solo ciò che gli compete', output: 'Raggio d\'impatto confinato' }
+        ]
+      },
       code: {
         title: 'Autenticazione senza chiavi JSON da GitHub Actions con Workload Identity Federation',
         lines: [
@@ -102,6 +125,42 @@ const m5 = {
         'La caratteristica più preziosa di Secret Manager per la continuità operativa è il <strong>versionamento nativo</strong> abbinato alla rotazione periodica. Un segreto non è una casella fissa ma una pila ordinata di versioni numerate, ciascuna con stato attivo, disabilitato o distrutto. Quando occorre sostituire una chiave esterna, si carica la nuova versione nel caveau e si aggiorna il servizio senza fermare il traffico. Si revoca poi la versione precedente solo dopo aver verificato che nessun processo la usi più.',
         'Il quadro si chiude con l\'<strong>isolamento netto tra ambienti</strong>. Il progetto di sviluppo possiede il proprio Secret Manager popolato esclusivamente con chiavi di sabbiera, account di test e limiti ridotti; il progetto di produzione custodisce le credenziali reali dei clienti. Il codice applicativo resta identico nei due ambienti perché interroga lo stesso nome logico del segreto. Il confine IAM di progetto garantisce però che un agente in collaudo non possa mai toccare gli archivi o i canali ufficiali.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'DISEGNO ARCHITETTURALE',
+        title: 'Caveau Secret Manager: stesso codice, ambienti stagni e rotazione numerata',
+        caption: 'Perché un test sbagliato in sviluppo non potrà mai inviare ordini o messaggi ai clienti veri.',
+        bridge: {
+          label: 'Stesso nome logico nel codice (es. crm-api-token)',
+          detail: 'Zero chiavi nei file .env o su Git: il contenitore legge il valore cifrato dal Secret Manager del proprio Progetto.'
+        },
+        zones: [
+          {
+            icon: 'lab',
+            tone: 'amber',
+            badge: 'PROGETTO SVILUPPO (app-ai-dev)',
+            title: 'Caveau di collaudo con chiavi sandbox',
+            items: [
+              'Contiene solo token di prova con fidi finti e destinazioni email interne',
+              'Alias latest comodo per sperimentare cambi rapidi durante i test',
+              'Nessun permesso IAM di attraversamento verso il progetto di produzione'
+            ],
+            rule: 'Anche se un agente impazzisce in test, tocca solo dati finti.'
+          },
+          {
+            icon: 'lock',
+            tone: 'green',
+            badge: 'PROGETTO PRODUZIONE (app-ai-prod)',
+            title: 'Caveau reale con versione numerata fissa',
+            items: [
+              'Cloud Run punta a una versione esplicita verificata come crm-api-token:4',
+              'Permesso secretAccessor concesso al solo Service Account di quel microservizio',
+              'Rotazione in 3 minuti: carichi versione 5, sposti il puntatore, disabiliti la 4'
+            ],
+            rule: 'Ogni lettura è registrata nei log e il rollback alla versione precedente è istantaneo.'
+          }
+        ]
+      },
       code: {
         title: 'Creazione di un segreto e montaggio sicuro su Cloud Run',
         lines: [
@@ -148,6 +207,18 @@ const m5 = {
         'Per costruire un vero salvavita fisico contro i consumi anomali occorre affiancare agli avvisi finanziari il dimensionamento deliberato delle <strong>quote API</strong>. Google Cloud misura la portata dei modelli generativi su due grandezze principali: <strong>RPM</strong>, ossia richieste al minuto, e <strong>TPM</strong>, ossia token totali al minuto. Conviene abbassare manualmente la quota del progetto di sviluppo e tarare quella di produzione sul picco reale più un margine prudenziale. La quota diventa così un fusibile elettrico: oltre quella soglia le richieste eccedenti vengono respinte con codice 429 senza addebiti infiniti.',
         'La trasparenza economica si completa applicando <strong>etichette di costo</strong> coerenti, chiamate <em>labels</em>, ai servizi Cloud Run e alle chiamate Vertex AI, ed attivando l\'esportazione giornaliera dei dati di fatturazione verso BigQuery. In questo modo il responsabile può distinguere quanto spende l\'assistente del servizio clienti rispetto al classificatore dei documenti logistici. Negli ambienti di puro laboratorio è infine possibile collegare la notifica Pub/Sub del budget a una piccola funzione automatica che disabilita la fatturazione o riduce a zero la concorrenza se viene superato il tetto massimo.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'SCHEMA A STRATI',
+        title: 'I quattro fusibili FinOps contro le spese AI fuori controllo',
+        caption: 'Perché il solo Budget Alert via email non basta e va sempre accoppiato alle quote al minuto.',
+        layers: [
+          { icon: 'code', tone: 'slate', tag: 'FUSIBILE 1 · SINGOLA CHIAMATA', title: 'Tetto max_output_tokens nel codice', detail: 'Impedisce a una singola risposta impazzita o prolissa di generare decine di migliaia di token.', meta: 'Agisce in millisecondi' },
+          { icon: 'bolt', tone: 'red', tag: 'FUSIBILE 2 · SINGOLO MINUTO', title: 'Quote di progetto RPM e TPM calibrate', detail: 'Vero salvavita meccanico: frena subito loop infiniti o attacchi respingendo l\'eccesso con HTTP 429.', meta: 'Blocco fisico istantaneo' },
+          { icon: 'alert', tone: 'amber', tag: 'FUSIBILE 3 · MESE IN CORSO', title: 'Cloud Billing Budget Alert (50% · 80% · 100%)', detail: 'Invia allarmi su spesa reale e prevista via email o Pub/Sub, ma da solo non spegne la produzione.', meta: 'Preavviso gestionale' },
+          { icon: 'db', tone: 'green', tag: 'FUSIBILE 4 · CONTABILITÀ', title: 'Labels per reparto ed export su BigQuery', detail: 'Imputa ogni euro al singolo servizio AI e nei progetti sandbox può azzerare il laboratorio via Pub/Sub.', meta: 'Controllo di gestione' }
+        ]
+      },
       formulas: [
         {
           title: 'Tetto massimo di spesa oraria imposto dalle quote TPM',
@@ -185,6 +256,42 @@ const m5 = {
         'Nei settori regolamentati — banche, assicurazioni, sanità, pubblica amministrazione — due ulteriori presidi blindano i dati più sensibili. Le chiavi <strong>CMEK</strong> gestite in Cloud KMS permettono all\'azienda di possedere e revocare in autonomia la chiave crittografica di archivi e indici. Se la chiave viene disabilitata dall\'azienda, i dati diventano immediatamente illeggibili per chiunque. I <strong>VPC Service Controls</strong> costruiscono invece un fossato di rete attorno al progetto che impedisce l\'esfiltrazione di dati anche in presenza di credenziali rubate.',
         'L\'ultimo pilastro della governance tecnica è la verificabilità forense garantita dai <strong>Cloud Audit Logs</strong>. La piattaforma distingue due flussi complementari. I registri <em>Admin Activity</em>, sempre attivi e gratuiti, annotano ogni modifica a permessi, segreti e configurazioni. I registri <em>Data Access</em>, attivabili su misura, tracciano invece chi ha letto un documento riservato o invocato un endpoint AI e da quale indirizzo. Conservare questi tracciati in un archivio immutabile consente di superare ispezioni di conformità ricostruendo con certezza ogni evento.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'DISEGNO ARCHITETTURALE',
+        title: 'Sovranità europea a Milano (europe-west8) e scudi per settori regolamentati',
+        caption: 'Quali presidi attivare sempre su ogni azienda europea e quali aggiungere per banche, sanità e segreti industriali.',
+        bridge: {
+          label: 'Garanzia contrattuale Vertex AI Enterprise',
+          detail: 'I prompt, i PDF e le risposte del tuo progetto Google Cloud non vengono mai usati per addestrare i modelli Google.'
+        },
+        zones: [
+          {
+            icon: 'cloud',
+            tone: 'blue',
+            badge: 'BASE OBBLIGATORIA PER OGNI IMPRESA UE',
+            title: 'Confine regionale Milano + Cloud Audit Logs',
+            items: [
+              'Policy Organizzazione Resource Location Restriction bloccata sull\'Unione Europea',
+              'Parametro location=europe-west8 fissato nel codice SDK per elaborazione e dati a riposo in Italia',
+              'Cloud Audit Logs Admin Activity sempre attivi più Data Access sugli endpoint di produzione'
+            ],
+            rule: 'Conformità GDPR immediata e ricostruzione forense di chi ha fatto cosa e quando.'
+          },
+          {
+            icon: 'shield',
+            tone: 'green',
+            badge: 'BLINDATURA EXTRA SETTORI CRITICI',
+            title: 'Chiavi proprietarie CMEK + VPC Service Controls',
+            items: [
+              'CMEK in Cloud KMS: l\'azienda possiede e può revocare in un istante la chiave di cifratura',
+              'VPC Service Controls: fossato di rete che blocca copie dati verso progetti esterni anche con credenziali rubate',
+              'Archiviazione immutabile dei tracciati di sicurezza per ispezioni bancarie o sanitarie'
+            ],
+            rule: 'Da attivare sui carichi ad alto rischio dove lo impongono norme o contratti.'
+          }
+        ]
+      },
       formulas: [
         {
           title: 'Dimensionamento dell\'archivio mensile dei Cloud Audit Logs',

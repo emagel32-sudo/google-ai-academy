@@ -53,6 +53,47 @@ function verifyProse(obj, at) {
   }
 }
 
+const DIAGRAM_ICONS = new Set([
+  'doc', 'lab', 'bot', 'cloud', 'office', 'gpu', 'db', 'shield',
+  'alert', 'brain', 'bolt', 'user', 'phone', 'code', 'lock', 'check'
+]);
+const DIAGRAM_TONES = new Set(['blue', 'green', 'amber', 'red', 'slate']);
+
+function validateDiagram(d, chId) {
+  assert.ok(d && typeof d === 'object', `${chId}: manca ch.diagram`);
+  assert.ok(['flow', 'decision', 'compare', 'layers'].includes(d.kind), `${chId}: diagram.kind non valido (${d.kind})`);
+  assert.ok(d.badge && d.title, `${chId}: diagram.badge e diagram.title obbligatori`);
+  if (d.kind === 'flow') {
+    assert.ok(Array.isArray(d.nodes) && d.nodes.length >= 3 && d.nodes.length <= 5, `${chId}: flow richiede 3-5 nodi`);
+    d.nodes.forEach((n, i) => {
+      assert.ok(n.step && n.title && n.action, `${chId}: flow.nodes[${i}] richiede step, title, action`);
+      if (n.icon) assert.ok(DIAGRAM_ICONS.has(n.icon), `${chId}: icona non valida ${n.icon}`);
+      if (n.tone) assert.ok(DIAGRAM_TONES.has(n.tone), `${chId}: tone non valido ${n.tone}`);
+    });
+  } else if (d.kind === 'decision') {
+    assert.ok(Array.isArray(d.gates) && d.gates.length >= 3 && d.gates.length <= 5, `${chId}: decision richiede 3-5 gates`);
+    d.gates.forEach((g, i) => {
+      assert.ok(g.question && g.yesTarget && g.yesDetail, `${chId}: decision.gates[${i}] incompleto`);
+    });
+    assert.ok(d.fallback && d.fallback.title && d.fallback.detail, `${chId}: decision.fallback obbligatorio`);
+  } else if (d.kind === 'compare') {
+    assert.ok(Array.isArray(d.zones) && d.zones.length >= 2 && d.zones.length <= 4, `${chId}: compare richiede 2-4 zones`);
+    d.zones.forEach((z, i) => {
+      assert.ok(z.badge && z.title && Array.isArray(z.items) && z.items.length >= 2, `${chId}: compare.zones[${i}] incompleto`);
+      if (z.icon) assert.ok(DIAGRAM_ICONS.has(z.icon), `${chId}: icona non valida ${z.icon}`);
+      if (z.tone) assert.ok(DIAGRAM_TONES.has(z.tone), `${chId}: tone non valido ${z.tone}`);
+    });
+    if (d.bridge) assert.ok(d.bridge.label && d.bridge.detail, `${chId}: compare.bridge incompleto`);
+  } else if (d.kind === 'layers') {
+    assert.ok(Array.isArray(d.layers) && d.layers.length >= 3 && d.layers.length <= 6, `${chId}: layers richiede 3-6 livelli`);
+    d.layers.forEach((l, i) => {
+      assert.ok(l.tag && l.title && l.detail, `${chId}: layers[${i}] incompleto`);
+      if (l.icon) assert.ok(DIAGRAM_ICONS.has(l.icon), `${chId}: icona non valida ${l.icon}`);
+      if (l.tone) assert.ok(DIAGRAM_TONES.has(l.tone), `${chId}: tone non valido ${l.tone}`);
+    });
+  }
+}
+
 function validateModule(fileRel, exportName, expectedNum) {
   const fullPath = path.resolve(__dirname, '..', 'curriculum', fileRel);
   delete require.cache[require.resolve(fullPath)];
@@ -89,6 +130,7 @@ function validateModule(fileRel, exportName, expectedNum) {
     assert.ok(ch.choice && ch.choice.choice && ch.choice.alternative && ch.choice.why && ch.choice.tradeoff, `${ch.id}: choice incompleto`);
     for (const f of ch.formulas || []) assert.ok(f.title && f.expr && f.example, `${ch.id}: formula incompleta`);
     if (ch.code) assert.ok(ch.code.title && Array.isArray(ch.code.lines) && ch.code.lines.length > 0, `${ch.id}: code incompleto`);
+    if (ch.diagram !== undefined) validateDiagram(ch.diagram, ch.id);
   });
 
   const cs = m.caseStudy;
@@ -100,8 +142,8 @@ function validateModule(fileRel, exportName, expectedNum) {
 
   verifyProse(m, m.id);
   const w = countNetWords(m);
-  assert.ok(w >= 2600 && w <= 5500, `${m.id}: ${w} parole fuori intervallo 2600-5500`);
-  console.log(`✓ ${m.code} (${fileRel}) OK: ${w} parole, ${m.chapters.length} capitoli, leggibilità mobile e tipografia perfette`);
+  assert.ok(w >= 2600 && w <= 6800, `${m.id}: ${w} parole fuori intervallo 2600-6800`);
+  console.log(`✓ ${m.code} (${fileRel}) OK: ${w} parole, ${m.chapters.length} capitoli, ${m.chapters.filter((c) => c.diagram).length} diagrammi, leggibilità mobile e tipografia perfette`);
 }
 
 if (require.main === module) {

@@ -2,7 +2,7 @@
 
 Percorso formativo operativo sull'intero **ecosistema Google per l'Intelligenza Artificiale**, integrato come **18ª Academy v3** in **Solo-CTO Academy Hub**.
 
-## Architettura didattica (11 moduli · 55 capitoli · Mappa 17 stazioni · Dizionario 82 termini)
+## Architettura didattica (11 moduli · 55 capitoli · 55 diagrammi SVG e flowchart · Mappa 17 stazioni · Dizionario 82 termini)
 
 1. **Modulo 1 — Geografia dell'Ecosistema, Modelli Gemini e Scelta dello Strumento**
    Confini tra NotebookLM, AI Studio, Google Colab, Antigravity, Cloud Console, Vertex AI e Workspace; famiglie Gemini (Neon, Carbon, Helium, Hydrogen, Argon, Flash, Live) e Gemma 3; tokenizzazione multimodale, Context Caching, Batch API e confini di privacy tra piani gratuiti ed enterprise.

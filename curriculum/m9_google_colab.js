@@ -19,6 +19,39 @@ const m9 = {
         'La disciplina operativa separa quindi nettamente il documento dal motore e i file temporanei dai risultati. Il file del quaderno con estensione <em>.ipynb</em> vive al sicuro su Google Drive o in un repository GitHub. Gli artefatti prodotti durante il calcolo vanno invece salvati progressivamente montando una cartella dedicata di Drive o scrivendo su un bucket Cloud Storage. Anche da <strong>Google AI Studio</strong> puoi passare a Colab con un solo clic tramite l\'esportazione diretta del codice, trovando il tuo prototipo già pronto per essere eseguito su lotti di dati reali.',
         'Un errore classico nei notebook condivisi tra colleghi è incollare le chiavi API in chiaro dentro la prima cella di codice. Quando quel file viene inviato o salvato su GitHub, la chiave viaggia insieme al testo e alle stampe salvate sotto le celle. Colab risolve il problema alla radice con il pannello laterale <strong>Colab Secrets</strong>. Salvi la chiave <em>GEMINI_API_KEY</em> nel tuo caveau personale, attivi l\'interruttore solo per i quaderni fidati e la leggi in Python senza mai scriverla nel file condiviso.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'DISEGNO ARCHITETTURALE',
+        title: 'Anatomia di una sessione Colab: zona effimera contro zona persistente',
+        caption: 'Tutto ciò che vive nella macchina virtuale scompare a fine sessione; sopravvive solo ciò che sincronizzi fuori.',
+        bridge: { label: 'PONTE CHECKPOINT OGNI 5–10 MIN', detail: 'Estrai gli archivi in /content per sfruttare il disco SSD locale, ma salva risultati e progressi su Drive o Cloud Storage.' },
+        zones: [
+          {
+            icon: 'alert',
+            tone: 'red',
+            badge: 'ZONA VOLATILE · SI CANCELLA',
+            title: 'Macchina virtuale temporanea',
+            items: [
+              'RAM Python: variabili, liste e DataFrame in memoria',
+              'Cartella locale /content: file estratti e calcoli intermedi',
+              'Sessione GPU/CPU: distrutta per inattività o cambio hardware'
+            ],
+            rule: 'Non affidare mai ore di elaborazione solo alla memoria locale.'
+          },
+          {
+            icon: 'lock',
+            tone: 'green',
+            badge: 'ZONA PERSISTENTE · AL SICURO',
+            title: 'Storage esterno e caveau segreti',
+            items: [
+              'Google Drive montato (/content/drive) e bucket Cloud Storage',
+              'Quaderno .ipynb custodito su Drive o versionato su GitHub',
+              'Colab Secrets (userdata): chiavi API isolate dall\'esportazione'
+            ],
+            rule: 'Scrivi qui checkpoint incrementali, CSV finali e token.'
+          }
+        ]
+      },
       formulas: [
         {
           title: 'Bilancio di sopravvivenza dei dati in una sessione effimera',
@@ -69,6 +102,18 @@ const m9 = {
         'Poiché il pool hardware di Colab consumer è condiviso a livello globale, la disponibilità della singola scheda risponde alla domanda del momento. Un flusso ben progettato non dà mai per scontato di ottenere sempre una H100 al primo colpo. All\'avvio interroga quale scheda è stata realmente assegnata col comando <em>nvidia-smi</em> e adatta di conseguenza la dimensione del lotto alla VRAM rilevata. Appena finito il lavoro pesante, disconnettere subito il runtime ferma all\'istante il consumo di unità.',
         'Colab non è più confinato a una scheda aperta nel browser. Google mette oggi a disposizione lo strumento ufficiale da riga di comando <strong>google-colab-cli</strong>, l\'estensione per VS Code, il server <strong>colab-mcp</strong> e l\'integrazione diretta come Skill per gli agenti di <strong>Google Antigravity</strong>. Dal tuo terminale o tramite un agente puoi accendere in remoto una macchina con GPU e spedirle uno script pesante di trascrizione audio o embedding. Ritiri poi il file dei risultati e spegni subito la macchina remota, lasciando silenziosa la ventola del portatile.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'CICLO COMPUTE UNITS',
+        title: 'Disciplina in quattro passi per usare GPU cloud senza sprechi',
+        caption: 'Le Compute Units scorrono per ogni minuto di allocazione: accendi l\'acceleratore solo sul calcolo matriciale vero.',
+        nodes: [
+          { icon: 'code', tone: 'slate', step: '1 · PREPARA SU CPU', title: 'Debug a costo zero', input: 'Dati campione e codice grezzo', action: 'Collauda lettura file, pulizia Pandas e logica senza GPU attiva', output: 'Script pulito pronto al lancio' },
+          { icon: 'gpu', tone: 'blue', step: '2 · AGGANCIA GPU', title: 'Switch L4 o lancio CLI', input: 'Job vettoriale o addestramento', action: 'Seleziona GPU L4 o lancia google-colab-cli e verifica VRAM con nvidia-smi', output: 'Batch calibrato sulla VRAM reale' },
+          { icon: 'bolt', tone: 'amber', step: '3 · CALCOLO PIENO', title: 'Saturazione acceleratore', input: 'Lotto completo di documenti o pesi', action: 'Esegue embedding, OCR o QLoRA salvando checkpoint su storage esterno', output: 'Artefatti finali depositati' },
+          { icon: 'check', tone: 'green', step: '4 · SPEGNI SUBITO', title: 'Rilascio immediato VM', input: 'Conferma scrittura risultati', action: 'Disconnette ed elimina il runtime fermando all\'istante l\'addebito CU', output: 'Budget preservato per nuovi lotti' }
+        ]
+      },
       formulas: [
         {
           title: 'Autonomia oraria delle Compute Units e costo effettivo per lotto',
@@ -114,6 +159,18 @@ const m9 = {
         'Una volta avviato, l\'agente genera le celle di codice, le esegue realmente nel kernel Python di Colab, legge le tabelle e i grafici risultanti e interpreta i numeri emersi. Se incontra date formattate male, valori nulli o un errore di libreria, legge il <em>traceback</em> Python e <strong>corregge autonomamente la cella</strong> finché l\'esecuzione fila liscia. A differenza di una chat testuale che tira a indovinare le somme, qui ogni numero stampato nel rapporto finale proviene da calcoli deterministici eseguiti da Pandas, Polars o Scikit-Learn.',
         'L\'enorme vantaggio rispetto a un foglio elettronico tradizionale è la <strong>riproducibilità trasparente</strong>. Ogni trasformazione resta scritta in chiaro nelle celle del notebook: un analista o un revisore può leggere esattamente quale filtro ha escluso le righe anomale e rilanciare lo stesso quaderno il mese successivo sul nuovo file vendite. In chiusura, Colab permette anche di montare in dieci righe una piccola interfaccia interattiva con librerie come Gradio per far provare il modello a un collega prima ancora di coinvolgere lo sviluppo web.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'FLUSSO AGENTE ANALITICO',
+        title: 'Come opera il Data Science Agent dentro il kernel Python di Colab',
+        caption: 'Nessuna somma indovinata a testo: ogni numero nasce da codice Python eseguito, verificato e auto-corretto.',
+        nodes: [
+          { icon: 'doc', tone: 'blue', step: '1 · PIANO VISIBILE', title: 'Lettura schema e obiettivo', input: 'CSV, Parquet o Sheets + quesito', action: 'Ispeziona le colonne reali e propone i passi analitici da approvare', output: 'Scaletta di indagine validata' },
+          { icon: 'shield', tone: 'amber', step: '2 · AUDIT DATI', title: 'Controllo igiene tabellare', input: 'Dataset grezzo importato', action: 'Misura nulli, duplicati, tipi errati e valori fuori scala prima dei grafici', output: 'Tabella pulita e documentata' },
+          { icon: 'code', tone: 'slate', step: '3 · AUTO-CORREZIONE', title: 'Esecuzione e cura traceback', input: 'Celle Pandas / Scikit-Learn', action: 'Esegue nel kernel; se emerge un errore legge lo stack trace e riscrive la cella', output: 'Statistiche e modelli verificati' },
+          { icon: 'check', tone: 'green', step: '4 · CONSEGNA CHIARA', title: 'Notebook ripetibile', input: 'Grafici e conclusioni', action: 'Lascia ogni filtro ispezionabile in chiaro per il mese successivo', output: 'Analisi certificata o demo Gradio' }
+        ]
+      },
       table: {
         title: 'Confronto tra strumenti Google per l\'analisi di un dataset tabellare o testuale',
         headers: ['Strumento', 'Forza principale', 'Limite strutturale', 'Scenario ideale'],
@@ -140,6 +197,19 @@ const m9 = {
         'Colab è inoltre la palestra naturale per i modelli open-weight <strong>Gemma 3</strong>. Quando ti serve un classificatore ultra-specializzato ed eseguibile in autonomia senza costi per token, carichi Gemma 3 nella VRAM della GPU Colab con quantizzazione a 4 bit. Applichi poi un adattamento leggero <strong>LoRA o QLoRA</strong>: invece di riaddestrare miliardi di parametri, congeli il modello base e alleni solo sottili matrici aggiuntive da poche decine di megabyte.',
         'Prima di lanciare qualsiasi fine-tuning vale però una regola d\'oro di ingegneria economica: <strong>il fine-tuning insegna forma, stile e formato compatto, non fatti aziendali che cambiano ogni settimana</strong>. Per i fatti mutevoli servono Grounding o RAG. Il fine-tuning in Colab entra in campo solo dopo aver spremuto System Instructions e Structured Outputs, quando vuoi distillare un compito preciso dentro un modello piccolo e velocissimo.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'ALBERO DECISIONALE',
+        title: 'Prompting, Context Caching, RAG o Fine-Tuning LoRA in Colab?',
+        caption: 'Parti sempre da una valutazione numerica su almeno 100 casi reali prima di salire di complessità.',
+        gates: [
+          { question: 'Con System Instructions, JSON Schema e 5 esempi Few-shot superi già il 95% sul set di test?', yesTarget: 'Fermati a Prompt + Structured Outputs', yesDetail: 'Soluzione più economica, immediata e semplice da aggiornare in esercizio.', noLabel: 'Precisione insufficiente o servono fonti → bivio 2' },
+          { question: 'Molte richieste consecutive interrogano sempre lo stesso blocco stabile di manuali?', yesTarget: 'Attiva Context Caching su Gemini', yesDetail: 'Riduci costi e latenza sul prefisso ripetuto senza gestire un indice vettoriale.', noLabel: 'Corpus ampio o mutevole → bivio 3' },
+          { question: 'I fatti aziendali cambiano ogni settimana o serve citare pagina e documento?', yesTarget: 'Costruisci RAG ed Embedding su GPU L4', yesDetail: 'Il fine-tuning non aggiorna i fatti: indicizza i testi e aggiorna solo i dati.', noLabel: 'Fatti stabili ma serve distillazione → bivio 4' },
+          { question: 'Devi servire milioni di chiamate identiche a costo token zero su tuo hardware?', yesTarget: 'Fine-Tuning QLoRA 4-bit su Gemma 3', yesDetail: 'Allena in Colab adattatori leggeri per ottenere uno specialista compatto e veloce.', noLabel: 'Erogazione gestita cloud senza GPU proprie' }
+        ],
+        fallback: { title: 'Supervised Fine-Tuning su Vertex AI', detail: 'Imponi stile o formato proprietario rigoroso restando su endpoint serverless gestito.' }
+      },
       formulas: [
         {
           title: 'Stima rapida della VRAM necessaria per caricare e adattare un modello aperto con QLoRA',
@@ -185,6 +255,39 @@ const m9 = {
         'Sul piano della sicurezza aziendale il salto è netto. Un Runtime Template di Colab Enterprise può nascere <strong>senza indirizzo IP pubblico</strong>, disabilitare l\'accesso a internet aperto e bloccare le credenziali personali dell\'utente, operando chiuso dentro il perimetro <strong>VPC Service Controls</strong> aziendale. Aprendo un notebook direttamente da <strong>BigQuery Studio</strong>, alterni celle SQL su miliardi di righe e celle Python DataFrames senza mai scaricare un solo file CSV sul computer locale dell\'analista.',
         'C\'è infine una differenza operativa decisiva per l\'automazione: poiché la versione consumer di Colab ha dismesso l\'esecuzione pianificata, <strong>Colab Enterprise è l\'unico ambiente Colab che consente di schedulare esecuzioni automatiche ricorrenti</strong>. Puoi programmare un notebook parametrico ogni lunedì mattina con un Service Account dedicato, fargli depositare previsioni o report in una tabella BigQuery e registrare eventuali modelli nel Vertex AI Model Registry. Ricorda solo un dettaglio FinOps importante: imposta sempre lo spegnimento automatico per inattività e cancella i runtime inutilizzati, perché i dischi persistenti continuano a maturare un piccolo costo orario anche a macchina spenta.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'CONFRONTO ARCHITETTURALE',
+        title: 'Quando restare in Google Colab consumer e quando salire a Colab Enterprise',
+        caption: 'La stessa ergonomia a celle Python, ma due regimi opposti di sicurezza, rete e automazione.',
+        bridge: { label: 'CONFINE DI MIGRAZIONE', detail: 'Prototipa con dati sintetici in Colab consumer; sposta il file .ipynb in Colab Enterprise appena tocchi PII reali o job schedulati.' },
+        zones: [
+          {
+            icon: 'lab',
+            tone: 'amber',
+            badge: 'ESPLORAZIONE INDIVIDUALE',
+            title: 'Google Colab (Free / Pro / Ultra)',
+            items: [
+              'Archiviazione su Google Drive e rete internet pubblica aperta',
+              'GPU assegnate dal pool globale a consumo di Compute Units',
+              'Solo esecuzione manuale o via CLI on-demand (zero scheduler cron)'
+            ],
+            rule: 'Perfetto per studio, prove su dati finti e benchmark rapidi.'
+          },
+          {
+            icon: 'shield',
+            tone: 'blue',
+            badge: 'PERIMETRO CLOUD AZIENDALE',
+            title: 'Colab Enterprise (Vertex AI e BigQuery)',
+            items: [
+              'Regione fissa europe-west8 Milano, IAM e Service Account dedicato',
+              'Runtime Template in VPC privata senza IP pubblico né credenziali utente',
+              'Esecuzioni notturne schedulate e celle SQL dirette su BigQuery'
+            ],
+            rule: 'Attiva idle shutdown ed elimina i dischi persistenti a fine ciclo.'
+          }
+        ]
+      },
       formulas: [
         {
           title: 'Costo reale di un runtime Colab Enterprise tra calcolo attivo e disco persistente',

@@ -19,6 +19,18 @@ const m7 = {
         'Sul piano dell\'esperienza utente aspettare quindici secondi davanti a uno schermo immobile è inaccettabile per chiunque lavori in mobilità. Cloud Run supporta nativamente connessioni aperte fino a sessanta minuti con <strong>Server-Sent Events</strong>, detti <em>SSE</em>, e con <strong>WebSocket</strong>. Il backend trasmette così sullo schermo del telefono le prime parole generate da Gemini dopo meno di un secondo dall\'invio. Può inoltre mantenere aperto un canale vocale e visivo bidirezionale continuo con la Gemini Live API.',
         'Sul fronte economico la caratteristica regina è la <strong>scala a zero</strong>: di notte, nei fine settimana o nei momenti senza utenti attivi le istanze scendono a zero e la spesa scende letteralmente a zero centesimi. Il rovescio della medaglia è l\'<em>avvio a freddo</em> di uno o due secondi alla prima chiamata dopo una pausa; per gli sportelli ad altissima reattività basta impostare una singola istanza minima sempre calda. Per elaborazioni pesanti in background esistono infine i <em>Cloud Run Jobs</em> e l\'opzione con GPU serverless per far girare Gemma 3.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Come respira un servizio AI serverless su Cloud Run',
+        caption: 'Dal risveglio automatico allo streaming immediato fino allo spegnimento a costo zero quando gli uffici chiudono.',
+        nodes: [
+          { icon: 'user', tone: 'blue', step: '1 · INGRESSO HTTPS', title: 'Arrivo richieste utenti', input: 'Domanda da browser o app mobile', action: 'Il bilanciatore Google sveglia un contenitore a Milano e verifica permessi e token', output: 'Connessione cifrata aperta' },
+          { icon: 'bolt', tone: 'green', step: '2 · MULTIPLEXING I/O', title: 'Concorrenza 40–80 per istanza', input: 'Decine di chat contemporanee', action: 'Una sola istanza asincrona tiene in volo molte attese verso Vertex AI senza sprecare CPU', output: 'Pochi contenitori, fattura minima' },
+          { icon: 'phone', tone: 'amber', step: '3 · FLUSSO CONTINUO', title: 'Streaming SSE o WebSocket', input: 'Primi token generati da Gemini', action: 'Invia subito a schermo parola per parola in meno di un secondo evitando attese mute', output: 'Esperienza fluida in mobilità' },
+          { icon: 'cloud', tone: 'slate', step: '4 · QUIETE NOTTURNA', title: 'Scala automatica a zero', input: 'Nessun utente attivo in coda', action: 'Cloud Run spegne i contenitori inattivi fino alla chiamata del mattino seguente', output: '0\u00a0€ spesi a traffico fermo' }
+        ]
+      },
       formulas: [
         {
           title: 'Dimensionamento delle istanze Cloud Run concorrenti per un backend AI',
@@ -66,6 +78,17 @@ const m7 = {
         'Lo stesso motore abilita la <strong>ricerca semantica vettoriale direttamente in SQL</strong>. Con la funzione <em>ML.GENERATE_EMBEDDING</em> si trasformano le descrizioni testuali in vettori numerici e si costruisce un indice scalabile con <em>CREATE VECTOR INDEX</em>. Si cercano poi i record più affini con <em>VECTOR_SEARCH</em>, combinandoli nella stessa query con filtri esatti su fatturato, area geografica o data contabile. Non serve quindi sincronizzare un database vettoriale esterno separato quando il dato vive già nel data warehouse.',
         'La capacità analitica si estende anche ai file non strutturati — fatture PDF, foto di scaffali, registrazioni vocali — depositati nei bucket di <strong>Cloud Storage</strong>. Attraverso le cosiddette <em>Object Tables</em>, BigQuery vede una cartella di centomila PDF su Cloud Storage come una tabella interrogabile in SQL. Con una sola istruzione un analista dati può chiedere a Gemini Flash di estrarre data, fornitore e clausola di penale da ogni documento, unendo subito il risultato ai movimenti contabili ufficiali.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Portare Gemini ai dati: elaborazione AI dentro BigQuery senza esportazioni',
+        caption: 'Milioni di righe e PDF su Cloud Storage vengono arricchiti direttamente in SQL senza tubature esterne.',
+        nodes: [
+          { icon: 'db', tone: 'blue', step: '1 · DATI FERMI', title: 'Tabelle BigQuery + Object Tables', input: 'Righe storiche e PDF su Cloud Storage', action: 'I dati restano chiusi nel perimetro sicuro del data warehouse senza script che scaricano file', output: 'Vista unificata in puro SQL' },
+          { icon: 'brain', tone: 'amber', step: '2 · INVOCAZIONE SQL', title: 'ML.GENERATE_TEXT ed Embedding', input: 'Query SQL scritta dall\'analista BI', action: 'BigQuery smista in parallelo i lotti a Gemini su Vertex AI gestendo quote e ritentativi', output: 'Nuove colonne estratte e vettori' },
+          { icon: 'check', tone: 'green', step: '3 · INCROCIO IBRIDO', title: 'VECTOR_SEARCH + filtri contabili', input: 'Ricerca per significato + KPI esatti', action: 'Unisce nella stessa query somiglianza semantica, fatturato cliente, regione e date', output: 'Tabella pronta per decisioni e report' }
+        ]
+      },
       code: {
         title: 'Classificazione massiva di ticket direttamente in SQL con BigQuery e Gemini',
         lines: [
@@ -112,6 +135,18 @@ const m7 = {
         'Nelle applicazioni mobile e web esiste anche l\'esigenza di invocare Gemini o Imagen direttamente dal dispositivo dell\'utente per funzionalità interattive veloci senza scrivere un intero backend intermedio. A questo risponde <strong>Firebase AI Logic</strong>, evoluzione degli SDK client Vertex AI in Firebase. Come sappiamo, però, inserire una chiave API dentro un\'app scaricata sullo smartphone è un suicidio economico: un malintenzionato potrebbe decompilare il pacchetto, estrarre l\'accesso e consumare la quota a spese nostre.',
         'Il lucchetto obbligatorio che rende sostenibile l\'accesso client è <strong>Firebase App Check</strong>. Prima di autorizzare la chiamata verso i modelli Google, App Check interroga i servizi nativi di integrità come Play Integrity su Android, App Attest su Apple e reCAPTCHA Enterprise sul web. Verifica così crittograficamente che la richiesta provenga davvero dalla nostra applicazione autentica su un dispositivo integro. Script pirata, emulatori abusivi e cloni contraffatti vengono respinti alla porta prima di consumare un solo token.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Catena protetta per app mobile e PWA: da smartphone a Gemini senza furto quote',
+        caption: 'Come impedire a bot e app clonate di consumare il tuo budget quando l\'utente chiama l\'AI in mobilità.',
+        nodes: [
+          { icon: 'phone', tone: 'blue', step: '1 · DISPOSITIVO', title: 'App iOS, Android o Web PWA', input: 'Foto cantiere o nota vocale utente', action: 'L\'utente autenticato con Firebase Auth avvia l\'azione senza alcuna API key statica nel pacchetto', output: 'Richiesta firmata dal telefono' },
+          { icon: 'shield', tone: 'green', step: '2 · GUARDIA PORTA', title: 'Attestazione Firebase App Check', input: 'Segnale Play Integrity / App Attest', action: 'Verifica che a chiamare sia il binario originale su un telefono vero, bloccando script e bot', output: 'Gettone d\'integrità validato' },
+          { icon: 'bolt', tone: 'amber', step: '3A · VIA RAPIDA', title: 'Firebase AI Logic (lato client)', input: 'Compiti visivi o vocali istantanei', action: 'Inoltra direttamente a Vertex AI le funzioni leggere dove non ci sono segreti industriali', output: 'Risposta in 2–3 secondi' },
+          { icon: 'code', tone: 'slate', step: '3B · VIA PROTETTA', title: 'Flusso server Firebase Genkit', input: 'Operazioni su DB o regole riservate', action: 'Esegue sul backend TypeScript/Go custodendo prompt proprietari e tracciando ogni passo', output: 'Esito sicuro scritto a sistema' }
+        ]
+      },
       example: {
         title: 'App mobile per rilievi fotografici nei cantieri edili',
         text: 'Una software house realizza con <strong>Firebase</strong> un\'app smartphone per i direttori lavori. Dal cantiere l\'utente scatta la foto di una lesione muraria e detta una nota vocale; tramite <strong>Firebase AI Logic</strong> protetta da <strong>App Check</strong> e autenticata con Firebase Auth, il telefono ottiene in tre secondi una bozza strutturata di verbale di sopralluogo, mentre i flussi complessi di consolidamento PDF girano sul backend scritto con <strong>Genkit</strong>.'
@@ -142,6 +177,22 @@ const m7 = {
         'Quando serve invece cucire regole di business su misura, validazioni esatte e integrazioni con API esterne mantenendo un <strong>modello infrastrutturale a costo zero</strong>, entra in campo <strong>Google Apps Script</strong>. Il codice JavaScript gira direttamente sui server di Google agganciato a <strong>Google Sheets</strong> come magazzino dati ispezionabile a vista e a <strong>Google Drive</strong> per gli archivi documentali. Attraverso il servizio nativo <em>UrlFetchApp</em> e le <em>PropertiesService</em> per custodire le chiavi lontano dai fogli, Apps Script interroga Gemini o Vertex AI costruendo veri gestionali leggeri, bot o impianti automatici a tempo.',
         'Governare con lucidità l\'architettura significa conoscere l\'esatto confine tra questo modello leggero a canone zero e il piano cloud industriale. Apps Script su Sheets è imbattibile per strumenti personali, piccoli team di reparto, prototipi validati sul campo e automazioni asincrone sotto il limite del tempo ciclo di sei minuti per esecuzione. Appena però l\'applicazione deve reggere decine di scritture simultanee al secondo, milioni di righe o SLA critici verso clienti esterni, è il segnale oggettivo per promuovere il servizio su Cloud Run e database dedicati.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'ALBERO DECISIONALE',
+        title: 'Restare in Google Workspace a canone 0\u00a0€ o salire su Cloud Run?',
+        caption: 'Scegli sempre il gradino più semplice che regge i numeri reali del tuo processo d\'ufficio.',
+        gates: [
+          { question: 'Ti basta riassumere, tradurre o scrivere bozze assistito dall\'umano sul file aperto?', yesTarget: 'Gemini in Docs, Gmail, Sheets e Meet', yesDetail: 'Zero configurazione: lavori direttamente nel documento restando nel perimetro privato Workspace.', noLabel: 'No, mi serve una regola ripetibile' },
+          { question: 'Vuoi un assistente tematico fisso ancorato alle linee guida del team su Drive?', yesTarget: 'Gem personalizzato condiviso', yesDetail: 'Standardizza revisioni e formati per tutti i colleghi in dieci minuti senza scrivere codice.', noLabel: 'No, servono passaggi automatici tra app' },
+          { question: 'È una catena lineare standard tra modulo ricevuto, posta, foglio e approvazione?', yesTarget: 'Google Workspace Flows (no-code)', yesDetail: 'Automatizza il flusso d\'ufficio senza server né manutenzione tecnica.', noLabel: 'No, serve logica custom o chiamata API' },
+          { question: 'Sono meno di 10 utenti interni, sotto 50.000 righe Sheets e cicli entro 6 minuti?', yesTarget: 'Google Apps Script + Sheets + Gemini', yesDetail: 'Gestionale leggero o trigger automatico a 0\u00a0€ di server fissi con dati ispezionabili a vista.', noLabel: 'No, supero utenti, righe o i 6 minuti' }
+        ],
+        fallback: {
+          title: 'Promozione su Progetto Google Cloud: Cloud Run + database dedicato',
+          detail: 'Necessario quando crescono scritture simultanee, clienti esterni, streaming continuo o milioni di record.'
+        }
+      },
       formulas: [
         {
           title: 'Regola pratica di passaggio dal modello Workspace a costo zero a Cloud Run',
@@ -179,6 +230,18 @@ const m7 = {
         'In esercizio reale l\'anomalia più frequente da progettare a tavolino è il codice <strong>HTTP 429 Too Many Requests</strong>, ovvero l\'esaurimento temporaneo della quota al minuto o una congestione momentanea del nodo regionale selezionato. Un\'applicazione ingenua mostra subito una schermata rossa d\'errore al cliente sul telefono. Peggio ancora, molti script difettosi bombardano l\'endpoint riprovando dieci volte nello stesso secondo, bruciando le risorse residue e aggravando il blocco per tutti gli altri utenti.',
         'L\'ingegneria resiliente adotta due difese automatiche combinate. La prima è l\'<strong>exponential backoff con jitter</strong>: al primo errore 429 o 503 il client attende un secondo più una frazione casuale, poi due, poi quattro secondi prima di riprovare. La seconda difesa per la continuità operativa è la <strong>catena di fallback</strong>. Se dopo due tentativi il modello primario non risponde entro il tempo massimo, l\'orchestratore dirotta la richiesta su un modello più leggero come Gemini Flash-Lite o su una seconda regione europea.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'SCHEMA A STRATI',
+        title: 'Cruscotto e rete di salvataggio per un servizio AI sempre acceso',
+        caption: 'Come vedere subito dove si perdono i secondi e assorbire i picchi HTTP 429 senza mai mostrare errori all\'utente.',
+        layers: [
+          { icon: 'doc', tone: 'blue', tag: 'STRATO 1 · REGISTRO', title: 'Cloud Logging strutturato in JSON', detail: 'Annota su ogni chiamata modello, versione prompt, token usati ed esito schema senza mai salvare dati personali.', meta: 'Controllo costi e anomalie' },
+          { icon: 'bolt', tone: 'slate', tag: 'STRATO 2 · CRONOMETRO', title: 'Cloud Trace sui passaggi multi-agente', detail: 'Scompone i secondi totali mostrando a colpo d\'occhio se il rallentamento è nel RAG, nell\'ERP o nel modello.', meta: 'Diagnosi colli di bottiglia' },
+          { icon: 'alert', tone: 'amber', tag: 'STRATO 3 · AMMORTIZZATORE', title: 'Exponential Backoff con Jitter su HTTP 429', detail: 'Attende 1s, 2s, 4s più un ritardo casuale evitando che cento richieste riprovino nello stesso millisecondo.', meta: 'Assorbe picchi di quota' },
+          { icon: 'shield', tone: 'green', tag: 'STRATO 4 · CONTINUITÀ', title: 'Catena di Fallback su modello o regione di riserva', detail: 'Dirotta automaticamente su Gemini Flash-Lite con lo stesso JSON Schema o chiude con messaggio cortese.', meta: 'Zero pagine rosse d\'errore' }
+        ]
+      },
       formulas: [
         {
           title: 'Formula di attesa progressiva (Exponential Backoff con Jitter)',

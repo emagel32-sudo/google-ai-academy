@@ -20,6 +20,19 @@ const m10 = {
         'Anche sulla sovranità fisica del modello l\'esame distingue due scelte opposte. <strong>Gemma</strong> offre <em>pesi aperti</em> scaricabili che l\'azienda può modificare ed eseguire ovunque in autonomia. Al contrario, eseguire <strong>Gemini su Google Distributed Cloud</strong> porta il modello proprietario gestito da Google direttamente nel data center isolato del cliente per obblighi normativi, senza mai cederne i pesi. Questa chiarezza permette di negoziare con precisione requisiti di sicurezza, manutenzione e proprietà intellettuale.',
         'Qualunque modello vive infine dentro un <strong>ciclo MLOps ricorsivo</strong> scandito in cinque stazioni consecutive. Si parte da <strong>Ingestion</strong> dei flussi grezzi con Pub/Sub e Cloud Storage e <strong>Preparation</strong> su Dataflow e BigQuery, proseguendo con <strong>Training</strong>, <strong>Deployment</strong> e <strong>Management</strong> continuo. Nell\'ultima fase si sorveglia il <strong>Model Drift</strong>, cioè il degrado dovuto al mutare delle abitudini reali rispetto ai dati storici. Per evitare l\'incoerenza tra addestramento ed esercizio, detta <em>training-serving skew</em>, si centralizzano le variabili calcolate dentro <strong>Agent Platform Feature Store</strong>.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'ARCHITETTURA UFFICIALE',
+        title: 'I cinque livelli del panorama Gen AI su Google Cloud',
+        caption: 'Dall\'applicazione pronta in cima fino ai chip dedicati alla base, governati dal ciclo MLOps continuo.',
+        layers: [
+          { icon: 'office', tone: 'green', tag: 'LIVELLO 5 · APPLICATIONS', title: 'Soluzioni pronte per utenti e contact center', detail: 'Gemini app, Gemini for Workspace, Gemini Enterprise e Customer Engagement Suite.', meta: 'Adozione immediata' },
+          { icon: 'bot', tone: 'blue', tag: 'LIVELLO 4 · AGENTS', title: 'Agenti autonomi multi-passo', detail: 'Sistemi con ragionamento, memoria e strumenti per orchestrare processi completi.', meta: 'Azione guidata' },
+          { icon: 'cloud', tone: 'amber', tag: 'LIVELLO 3 · PLATFORMS', title: 'Gemini Enterprise Agent Platform', detail: 'Model Garden, Agent Studio, Agent Search, Feature Store e monitoraggio Model Drift.', meta: 'Sviluppo e MLOps' },
+          { icon: 'brain', tone: 'slate', tag: 'LIVELLO 2 · MODELS', title: 'Modelli fondazionali e pesi aperti', detail: 'Gemini multimodale, Gemma open-weight scaricabile, Imagen e Veo a diffusione.', meta: 'Motori cognitivi' },
+          { icon: 'gpu', tone: 'red', tag: 'LIVELLO 1 · INFRASTRUCTURE', title: 'AI Hypercomputer, TPU e GPU a consumo', detail: 'Acceleratori elastici nel cloud Google o isolati in sede con Google Distributed Cloud.', meta: 'Potenza fisica' }
+        ]
+      },
       formulas: [
         {
           title: 'Condizione di coerenza MLOps contro il training-serving skew e il drift',
@@ -66,6 +79,51 @@ const m10 = {
         'Occorre inoltre sfatare un equivoco diffuso nei reparti operativi: un modello in produzione <strong>non impara dalle richieste che serve in inferenza</strong>. I suoi pesi matematici sono congelati al momento del rilascio. Se un utente corregge in chat una tariffa sbagliata, quella correzione vale solo dentro la finestra temporanea della conversazione corrente e scompare per tutti gli altri colleghi. Per rendere stabile una conoscenza nuova occorre aggiornare il Data Store di grounding, modificare il prompt di sistema o avviare un ciclo dedicato di fine-tuning.',
         'Per valutare un patrimonio informativo prima di qualunque progetto AI si applicano le <strong>sei dimensioni ufficiali della qualità dati</strong>. La <strong>Completezza</strong> verifica sia l\'assenza di buchi nei campi critici sia l\'equilibrio tra tutti i segmenti reali: sottogruppi di utenti o casi sottorappresentati generano direttamente <em>bias</em> sistematici nelle risposte. Seguono la <strong>Coerenza</strong> tra sistemi diversi, la <strong>Rilevanza</strong> rispetto all\'obiettivo, la <strong>Disponibilità</strong> tecnica e legale, il <strong>Formato</strong> leggibile dalle macchine e il <strong>Costo</strong> sostenibile di raccolta, pulizia ed etichettatura.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'MATRICE DATI E QUALITÀ',
+        title: 'Classificare correttamente i dati ed evitare i fallimenti silenziosi',
+        caption: 'Tre distinzioni fondamentali che decidono la scelta del modello e prevengono bias nascosti in produzione.',
+        bridge: { label: 'PRINCIPIO CARDINE IN PRODUZIONE', detail: 'I pesi in inferenza sono congelati: una correzione scritta in chat non aggiorna il modello per gli altri utenti.' },
+        zones: [
+          {
+            icon: 'db',
+            tone: 'blue',
+            badge: 'CONTENUTO ≠ CONTENITORE',
+            title: 'Strutturati vs Non strutturati',
+            items: [
+              'Strutturati: numeri, importi, codici e date tabellari',
+              'Non strutturati: testo libero, PDF, foto, audio e video',
+              'Note testuali salvate in una colonna SQL restano non strutturate'
+            ],
+            rule: 'Classifica sempre ciò che c\'è dentro la cella.'
+          },
+          {
+            icon: 'check',
+            tone: 'amber',
+            badge: 'VERA ETICHETTA ≠ METADATO',
+            title: 'Etichettati vs Non etichettati',
+            items: [
+              'Etichetta ML: risposta bersaglio da prevedere (es. «guasto»)',
+              'ID riga, timestamp o nome autore non sono mai etichette',
+              'Struttura ed etichettatura sono due assi indipendenti'
+            ],
+            rule: 'Verifica l\'esistenza della variabile target prima del training.'
+          },
+          {
+            icon: 'shield',
+            tone: 'green',
+            badge: 'LE 6 DIMENSIONI QUALITÀ',
+            title: 'Scudo contro bias e allucinazioni',
+            items: [
+              'Completezza su tutti i sottogruppi e Coerenza tra reparti',
+              'Rilevanza per lo scopo e Disponibilità legale/tecnica',
+              'Formato leggibile dalle macchine e Costo sostenibile'
+            ],
+            rule: 'Fonti vecchie producono errori fluidi senza crash.'
+          }
+        ]
+      },
       example: {
         title: 'La colonna SQL ingannevole e il bias nascosto nei reclami regionali',
         text: 'Una banca esporta da BigQuery una colonna contenente cinquantamila note libere di reclamo: pur uscendo da un database relazionale, il team la tratta correttamente come <strong>dato non strutturato non etichettato</strong>. Prima di addestrare un classificatore controlla la <strong>Completezza</strong> e scopre che mancano quasi tutti i ticket del canale mobile giovane: colmare quel vuoto evita un grave bias generazionale in produzione.'
@@ -99,6 +157,19 @@ const m10 = {
         '<strong>Gemini Enterprise</strong> collega con connettori nativi gli archivi Google e i sistemi terzi come <strong>SharePoint</strong>, <strong>Confluence</strong>, <strong>Jira</strong> e <strong>ServiceNow</strong>. Ogni ricerca rispetta rigorosamente i permessi ACL dell\'utente interrogante, così nessuno vede mai sintesi tratte da documenti non autorizzati. La piattaforma include inoltre un <strong>Workflow Builder no-code</strong> con cui i team operativi automatizzano attività trasversali senza scrivere codice. Se invece il motore di ricerca va incorporato nel sito pubblico o nell\'app per i <em>clienti esterni</em>, si adotta <strong>Agent Search</strong>.',
         'Accanto agli utenti di business operano infine due copiloti verticali per i team tecnici. <strong>Gemini Code Assist</strong> affianca gli sviluppatori dentro l\'IDE e nelle pull request per generare funzioni, scrivere test unitari, spiegare codice legacy e applicare standard interni sul codice privato aziendale. <strong>Gemini Cloud Assist</strong> vive invece nella Google Cloud Console per aiutare architetti e sistemisti a disegnare topologie cloud, diagnosticare incidenti dai log, ottimizzare costi e rafforzare regole IAM e sicurezza.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'BUSSOLA PRODOTTI 2026',
+        title: 'Quale soluzione Gemini scegliere in base a chi la usa e dove vivono i dati?',
+        caption: 'La distinzione più richiesta negli scenari: dipendenti interni su silos multipli contro clienti esterni sul tuo portale.',
+        gates: [
+          { question: 'La ricerca citata va esposta a clienti esterni sul tuo sito web o app mobile?', yesTarget: 'Agent Search (ex Vertex AI Search)', yesDetail: 'Incorpora API o widget di ricerca generativa collegati ai tuoi Data Store cloud.', noLabel: 'Utenti interni all\'organizzazione → bivio 2' },
+          { question: 'I dipendenti devono cercare tra SharePoint, Confluence, Jira, ServiceNow e Drive?', yesTarget: 'Gemini Enterprise (ex Agentspace)', yesDetail: 'Punto d\'ingresso unico aziendale con rispetto nativo dei permessi ACL e Workflow Builder no-code.', noLabel: 'Produttività nei file o ruoli tecnici → bivio 3' },
+          { question: 'Il collaboratore lavora dentro Gmail, Docs, Sheets, Slides o riunioni Meet?', yesTarget: 'Gemini for Google Workspace (e Gems)', yesDetail: 'Scrittura, sintesi e tabelle direttamente nelle app d\'ufficio con dati protetti nel dominio.', noLabel: 'Team di sviluppo o infrastruttura → bivio 4' },
+          { question: 'L\'utente scrive, collauda o rifattorizza codice applicativo dentro l\'IDE?', yesTarget: 'Gemini Code Assist', yesDetail: 'Generazione codice, test unitari e spiegazione legacy sui repository privati aziendali.', noLabel: 'Architetto cloud, SRE o sicurezza GCP' }
+        ],
+        fallback: { title: 'Gemini Cloud Assist in Cloud Console', detail: 'Supporta progettazione di architetture GCP, analisi incidenti dai log e ottimizzazione costi e IAM.' }
+      },
       code: {
         title: 'Tabella di conversione rapida della nomenclatura Google Cloud Next 2026',
         lines: [
@@ -139,6 +210,18 @@ const m10 = {
         'Il terzo pilastro è <strong>Agent Assist</strong>, e qui cade uno dei trabocchetti classici d\'esame. Agent Assist non parla col cliente da solo: è il <strong>copilota in tempo reale dell\'operatore umano</strong> mentre la telefonata o la chat è già in corso. Ascolta il dialogo dal vivo, propone istantaneamente allo schermo dell\'addetto la scheda normativa pertinente, suggerisce la risposta migliore, offre coaching sul tono e redige il riassunto di fine chiamata. Di conseguenza Agent Assist abbatte il <strong>tempo medio di gestione</strong> e accelera la formazione dei neoassunti, ma <em>non riduce il numero di contatti</em> entranti.',
         'Il quarto pilastro è <strong>Conversational Insights</strong>, che lavora invece <em>a posteriori</em> sull\'intero archivio delle conversazioni già concluse, sia umane sia virtuali. Analizzando trascrizioni e tracce audio su grandi numeri, fa emergere i motivi reali di contatto, le variazioni di sentimento, le pause anomale e le cause radice dei reclami ricorrenti. I responsabili operativi scoprono così se un picco di telefonate dipende da un bug dell\'app mobile o da una fattura poco chiara, intervenendo a monte sul processo.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'LINEA TEMPORALE CONTACT CENTER',
+        title: 'Chi agisce prima, durante e dopo la chiamata nella Customer Engagement Suite',
+        caption: 'Non confondere mai chi parla col cliente (Conversational Agents) con chi affianca l\'operatore umano (Agent Assist).',
+        nodes: [
+          { icon: 'bot', tone: 'blue', step: '1 · PRIMA · SELF-SERVICE', title: 'Conversational Agents', input: 'Contatto diretto del cliente h24', action: 'Unisce binari deterministici (OTP, regole) e risposte generative sui manuali', output: 'Riduce le chiamate agli umani e il costo per contatto' },
+          { icon: 'phone', tone: 'slate', step: '2 · CODA · TELEFONIA CLOUD', title: 'CCaaS', input: 'Picco di traffico o passaggio a umano', action: 'Instrada voce e chat sul canale giusto trasferendo l\'intero contesto raccolto', output: 'Operatore agganciato con pratica CRM aperta' },
+          { icon: 'user', tone: 'green', step: '3 · DURANTE · CON OPERATORE', title: 'Agent Assist', input: 'Conversazione viva umano-cliente', action: 'Mostra norme e suggerimenti a schermo in tempo reale e scrive il verbale finale', output: 'Taglia la durata chiamata AHT (non i volumi)' },
+          { icon: 'brain', tone: 'amber', step: '4 · DOPO · SU TUTTO LO STORICO', title: 'Conversational Insights', input: 'Migliaia di contatti già conclusi', action: 'Scandaglia trascrizioni, sentiment e motivi ricorrenti di reclamo', output: 'Scoperta cause radice per i manager CX' }
+        ]
+      },
       formulas: [
         {
           title: 'Impatto economico distinto tra Conversational Agents e Agent Assist nel contact center',
@@ -177,6 +260,19 @@ const m10 = {
         'La stessa precisione guida le API linguistiche e vocali pronte all\'uso. <strong>Speech-to-Text</strong> converte flussi parlati in testo scritto e <strong>Text-to-Speech</strong> sintetizza voci naturali per sistemi telefonici o chioschi. Per il multilinguismo, <strong>Cloud Translation API</strong> traduce stringhe dinamiche e messaggi, mentre <strong>Document Translation</strong> traduce interi file PDF, Word o presentazioni mantenendo intatti impaginazione grafica, tabelle e stili originali. <strong>Cloud Natural Language API</strong> estrae infine entità, sintassi, categorie e sentimento da testi standard a costi minimi.',
         'Esistono infine casi in cui il dominio aziendale è così specifico che un\'API generica pre-addestrata non basta. Si pensi al riconoscimento visivo di cinque difetti esclusivi sulle proprie ceramiche industriali oppure alla previsione di insolvenza su colonne storiche proprietarie. Quando l\'azienda possiede dati ben puliti ed etichettati ma non dispone di ingegneri ML, la scelta esatta è <strong>Agent Platform AutoML</strong>. Il servizio seleziona l\'architettura migliore, addestra, valuta ed espone un modello su misura senza scrivere una riga di codice matematico.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'ALBERO DI SCELTA TECNICA',
+        title: 'API pre-addestrate, AutoML, Data Stores, Functions o Extensions?',
+        caption: 'Scegli sempre lo strumento con meno addestramento custom e con il controllo applicativo adatto al rischio.',
+        gates: [
+          { question: 'Il compito è standard (fatture, foto, video, voce, PDF tradotti) e non hai dati di training?', yesTarget: 'Pre-built AI APIs pronte all\'uso', yesDetail: 'Document AI per campi strutturati di moduli/fatture, Vision per foto singole, Document Translation per layout intatti.', noLabel: 'Classi proprietarie o strumenti agentici → bivio 2' },
+          { question: 'Hai dataset proprietari già etichettati ma nessun ingegnere ML per scrivere modelli?', yesTarget: 'Agent Platform AutoML', yesDetail: 'Addestra e distribuisce un modello custom su misura senza scrivere codice di Machine Learning.', noLabel: 'Devi collegare un agente a dati o azioni → bivio 3' },
+          { question: 'L\'agente deve solo rispondere citando manuali, polizze o siti aggiornati di frequente?', yesTarget: 'Data Stores per Grounding', yesDetail: 'Aggiorna i file nell\'indice per dare subito conoscenze fresche senza riaddestrare i pesi.', noLabel: 'L\'agente deve invocare un\'API operativa → bivio 4' },
+          { question: 'L\'operazione modifica dati critici o muove denaro e va validata dal tuo codice backend?', yesTarget: 'Functions (Function Calling)', yesDetail: 'Il modello emette solo la proposta JSON; il tuo backend controlla i permessi ed esegue.', noLabel: 'Connettore standard eseguibile direttamente dal cloud' }
+        ],
+        fallback: { title: 'Extensions e Plugins gestiti', detail: 'Agent Platform invoca direttamente lo strumento esterno o il Code Interpreter riportando il risultato nel turno.' }
+      },
       code: {
         title: 'Regola decisionale rapida tra Extensions, Functions, Pre-built APIs e AutoML',
         lines: [

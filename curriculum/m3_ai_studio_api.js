@@ -19,6 +19,18 @@ const m3 = {
         'Sul pannello destro si regolano i parametri di generazione, a partire dalla <strong>temperatura</strong> e dal limite massimo di token in uscita. Nei compiti di estrazione dati, classificazione contabile o smistamento ticket conviene mantenere una configurazione sobria e stabile, evitando variazioni creative inutili da una chiamata all\'altra. Sui modelli di ragionamento Gemini moderni va però evitato di forzare a caso vecchie ricette: il parametro davvero decisivo per l\'accuratezza logica è infatti la quota di pensiero interno.',
         'Il <strong>Thinking Budget</strong>, affiancato sui modelli più recenti dal <strong>Thinking Level</strong> da Low fino a Extra, stabilisce quanto ragionamento intermedio il modello può svolgere prima di emettere la risposta finale. Impostare un budget minimo o nullo abbatte la latenza sotto il secondo per traduzioni, riformulazioni ed estrazioni lineari. Assegnare invece un budget generoso consente al modello di verificare vincoli incrociati, pianificare codice complesso e autocorreggersi prima di rispondere, pagando i token di pensiero come token di output.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'SCHEMA A STRATI',
+        title: 'Anatomia di una chiamata Gemini API in Google AI Studio',
+        caption: 'Come si impilano regole fisse, pratica variabile e quota di ragionamento interno prima dell\'uscita finale.',
+        layers: [
+          { icon: 'shield', tone: 'blue', tag: '1 · MANDATO FISSO', title: 'System Instructions ad alta priorità', detail: 'Ruolo, glossario, formato e divieti permanenti che governano il modello sopra qualsiasi input.', meta: 'Fisso in testa al prompt' },
+          { icon: 'doc', tone: 'slate', tag: '2 · DATO VARIABILE', title: 'Contenuto della pratica utente', detail: 'Testo, PDF o immagine del singolo caso operativo trattato sempre come dato esterno non fidato.', meta: 'Cambia a ogni chiamata' },
+          { icon: 'brain', tone: 'amber', tag: '3 · PENSIERO INTERNO', title: 'Thinking Budget / Level (Low → Extra)', detail: 'Passaggi nascosti di verifica logica: minimo su estrazioni rapide, alto su calcoli, codice e vincoli.', meta: 'Pesa sui token di output' },
+          { icon: 'check', tone: 'green', tag: '4 · RISPOSTA FINALE', title: 'Output visibile controllato', detail: 'Risposta sintetica o JSON tipizzato consegnato all\'applicazione entro il tetto max_output_tokens.', meta: 'Temperatura sobria' }
+        ]
+      },
       formulas: [
         {
           title: 'Impatto del Thinking Budget su latenza e token fatturati in uscita',
@@ -65,6 +77,42 @@ const m3 = {
         'Anche sulle risposte lunghe inviate a flusso continuo, lo <strong>streaming JSON parziale valido</strong> mantiene l\'interfaccia reattiva senza rinunciare al contratto dati. I frammenti che arrivano progressivamente convergono con certezza matematica verso lo schema dichiarato in partenza. Con un lettore incrementale sul client o attendendo la chiusura dei singoli oggetti dell\'elenco, una tabella può già popolare le prime righe estratte. Nel frattempo il modello completa in coda gli ultimi elementi senza bloccare lo schermo.',
         'Non bisogna infine confondere gli Structured Outputs con il <strong>Function Calling</strong>, perché presidiano due momenti opposti del flusso. Gli Structured Outputs formattano la <em>risposta finale</em> destinata al programma chiamante. Il Function Calling interviene invece a metà ragionamento quando al modello serve leggere un gestionale o comandare un\'azione esterna. Gemini non tocca mai il database da solo: propone nome funzione e argomenti validati. Il tuo backend controlla i permessi, esegue la chiamata reale e restituisce il dato al modello.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'DISEGNO ARCHITETTURALE',
+        title: 'Uscita tipizzata JSON Schema contro ciclo a quattro tempi del Function Calling',
+        caption: 'Due strumenti che non si sostituiscono ma presidiano momenti diversi della stessa elaborazione.',
+        bridge: {
+          label: 'Catena completa nella stessa pratica',
+          detail: 'Prima il Function Calling interroga il gestionale sul tuo server, poi lo Structured Output confeziona l\'oggetto JSON finale.'
+        },
+        zones: [
+          {
+            icon: 'code',
+            tone: 'green',
+            badge: 'USCITA DIRETTA TIPIZZATA',
+            title: 'Structured Outputs (JSON Schema)',
+            items: [
+              'Obbliga matematicamente Gemini a rispettare proprietà, tipi numerici ed elenchi chiusi enum',
+              'Abilita streaming JSON parziale valido per riempire tabelle a schermo senza errori di parsing',
+              'Si usa alla chiusura del ragionamento quando il destinatario è un database o un foglio'
+            ],
+            rule: 'Mai scrivere solo a parole «rispondi in JSON»: dichiara sempre il responseSchema formale.'
+          },
+          {
+            icon: 'bolt',
+            tone: 'blue',
+            badge: 'AZIONE ESTERNA IN 4 TEMPI',
+            title: 'Function Calling delegato al backend',
+            items: [
+              '1–2: l\'app invia pratica e catalogo funzioni; Gemini si ferma e propone funzione + argomenti',
+              '3: il tuo backend verifica il badge dell\'utente ed esegue davvero la lettura o scrittura sull\'ERP',
+              '4: il backend restituisce il dato reale a Gemini, che completa la risposta ragionata'
+            ],
+            rule: 'Gemini non tocca mai i tuoi archivi da solo: propone l\'azione, il tuo codice comanda.'
+          }
+        ]
+      },
       code: {
         title: 'Contratto JSON Schema tipizzato nella configurazione della Gemini API',
         lines: [
@@ -111,6 +159,22 @@ const m3 = {
         'Per le applicazioni legate al mondo fisico si affianca il <strong>Grounding con Google Maps</strong>, che collega le risposte a indirizzi certificati, distanze reali, orari di apertura e punti di interesse aggiornati. A volte però non serve esplorare l\'intero web: occorre invece analizzare pagine specifiche già note, come una delibera appena pubblicata o una pagina di documentazione ufficiale. In questi casi lo strumento <strong>URL Context</strong> scarica e porta direttamente nel contesto di lettura il testo aggiornato degli indirizzi indicati.',
         'Il quarto strumento nativo è <strong>Code Execution</strong>, una sandbox Python isolata che gira direttamente sui server Google senza infrastruttura a tuo carico. Appena la domanda richiede calcoli finanziari, statistiche, simulazioni o verifiche su tabelle numeriche, Gemini scrive in autonomia uno script Python e lo esegue nella sandbox. Se incontra un\'eccezione corregge il codice e riprova sul posto. Nella risposta finale entra così il valore esatto calcolato dal processore anziché una stima verbale a memoria.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'ALBERO DECISIONALE',
+        title: 'Quale strumento nativo Google accendere nella chiamata API?',
+        caption: 'Quattro interruttori gestiti da Google che eliminano dati obsoleti, luoghi inventati ed errori aritmetici.',
+        gates: [
+          { question: 'Servono notizie recenti, prezzi aggiornati o norme uscite dopo il training?', yesTarget: 'Grounding con Google Search', yesDetail: 'Cerca sul web vivo e restituisce fonti cliccabili dentro groundingMetadata.', noLabel: 'No, nessuna ricerca web aperta' },
+          { question: 'Contano indirizzi reali, distanze stradali, orari o sedi sul territorio?', yesTarget: 'Grounding con Google Maps', yesDetail: 'Verifica luoghi, coordinate e aperture reali sulla cartografia Google.', noLabel: 'No, nessun dato geografico' },
+          { question: 'Hai già 1–20 link pubblici precisi da far leggere senza scrivere uno scraper?', yesTarget: 'URL Context', yesDetail: 'Scarica e inietta nel contesto il testo aggiornato delle pagine indicate.', noLabel: 'No, nessun URL specifico' },
+          { question: 'La risposta richiede somme, percentuali, statistiche o simulazioni esatte?', yesTarget: 'Code Execution (sandbox Python)', yesDetail: 'Gemini scrive ed esegue Python sui server Google calcolando il numero al centesimo.', noLabel: 'No, nessun calcolo matematico' }
+        ],
+        fallback: {
+          title: 'Chiamata chiusa sui soli dati del prompt',
+          detail: 'Latenza minima e zero costi extra di ricerca quando tutti gli elementi sono già forniti nella pratica.'
+        }
+      },
       code: {
         title: 'Attivazione combinata degli strumenti nativi Google nella richiesta API',
         lines: [
@@ -155,6 +219,18 @@ const m3 = {
         'Quando sullo stesso file caricato — o sullo stesso blocco massiccio di istruzioni e codice — occorre porre molte domande ravvicinate, la Files API si sposa con il <strong>Context Caching esplicito</strong>. Creando un oggetto di cache con una durata programmata Time-To-Live, Gemini pre-calcola una volta sola la rappresentazione interna dei token multimodali. Le interrogazioni seguenti saltano la rilettura pesante, rispondono molto più in fretta e beneficiano di una tariffa fortemente scontata sui token memorizzati.',
         'Per chiudere il cerchio sui grandi volumi asincroni interviene infine la <strong>Batch API</strong>. L\'applicazione prepara un file in formato JSON Lines in cui ogni riga rappresenta una pratica completa — arricchita con URI multimodali e JSON Schema — e sottomette un unico lavoro di lotto. Google smaltisce migliaia di richieste in parallelo entro ventiquattro ore applicando il <strong>cinquanta per cento di sconto</strong>, per poi restituire un tracciato ordinato pronto da versare nel gestionale.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Catena multimodale ad alto volume: Files API, Context Caching e Batch API',
+        caption: 'Come elaborare centinaia di video, audio o PDF pesanti tagliando banda di rete e dimezzando la fattura.',
+        nodes: [
+          { icon: 'cloud', tone: 'blue', step: '1 · UPLOAD UNICO', title: 'Caricamento su Files API', input: 'Video, audio lungo o PDF voluminoso', action: 'Trasferisce i byte una volta sola evitando pesanti codifiche Base64 a ogni chiamata', output: 'Riferimento leggero URI valido 48 ore' },
+          { icon: 'bolt', tone: 'amber', step: '2 · PREFISSO CALDO', title: 'Context Caching esplicito', input: 'URI file + griglia regole fissa', action: 'Memorizza i token già letti con durata TTL scelta per decine di domande consecutive', output: 'Forte sconto e risposta accelerata' },
+          { icon: 'db', tone: 'green', step: '3 · LOTTO NOTTURNO', title: 'Esecuzione su Batch API', input: 'File JSONL con migliaia di pratiche', action: 'Smaltisce il carico entro 24 ore su quote separate senza rallentare gli utenti attivi', output: 'Risultati JSON al 50% di sconto' },
+          { icon: 'lock', tone: 'slate', step: '4 · PULIZIA', title: 'Scrittura su ERP e revoca URI', input: 'Tracciato finale validato', action: 'Importa le righe nel database e cancella subito file temporanei e cache non più usate', output: 'Zero costi orari residui' }
+        ]
+      },
       formulas: [
         {
           title: 'Punto di pareggio del Context Caching esplicito su un file multimodale',
@@ -192,6 +268,18 @@ const m3 = {
         'Anche dentro una sessione vocale in tempo reale restano pienamente operativi gli strumenti esterni come il <strong>Function Calling</strong> e il Grounding. Mentre dialoga con un manutentore davanti a un macchinario aperto, il modello può invocare in sottofondo una funzione per leggere lo storico guasti della matricola inquadrata. Può inoltre registrare a sistema i valori dettati a voce dall\'operatore. Tutto il flusso procede così a mani libere, senza mai interrompere l\'ispezione fisica per digitare su una tastiera.',
         'Sul piano dell\'architettura di rete e sicurezza la scelta del trasporto segue una regola ferrea. Nelle connessioni tra server, come un centralino vocale ospitato su Cloud Run, lo standard naturale è una sessione <strong>WebSocket</strong> autenticata sul backend. Quando invece a trasmettere audio e video è il browser o il telefono dell\'utente, la chiave API principale non deve mai scendere sul dispositivo. Si staccano dal proprio server <strong>token effimeri</strong> monouso a scadenza breve, oppure si interpone un canale <strong>WebRTC</strong> capace di assorbire eco acustico e reti mobili instabili.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Sessione vocale e visiva Gemini Live API senza esporre chiavi sul telefono',
+        caption: 'Come l\'utente parla, inquadra un guasto e interrompe l\'assistente in meno di un secondo in piena sicurezza.',
+        nodes: [
+          { icon: 'user', tone: 'slate', step: '1 · BADGE UTENTE', title: 'Richiesta avvio dal dispositivo', input: 'Tecnico loggato su smartphone', action: 'Chiede al tuo backend Cloud Run di aprire una sessione senza avere alcuna API key locale', output: 'Identità utente verificata' },
+          { icon: 'lock', tone: 'blue', step: '2 · BIGLIETTO BREVE', title: 'Token effimero o ponte WebRTC', input: 'Chiave master custodita su server', action: 'Cloud Run stacca un Ephemeral Token monouso a vita breve oppure media il flusso WebRTC', output: 'Canale Live aperto a rischio zero' },
+          { icon: 'phone', tone: 'green', step: '3 · FULL-DUPLEX', title: 'Flusso continuo voce + fotocamera', input: 'Audio PCM e frame video live', action: 'Gemini vede, ascolta e invoca Function Calling sul gestionale mentre l\'operatore ha le mani occupate', output: 'Risposta vocale in 0,5 secondi' },
+          { icon: 'alert', tone: 'amber', step: '4 · BARGE-IN', title: 'Interruzione naturale a metà frase', input: 'L\'utente parla sopra l\'assistente', action: 'Al segnale interrupted=true l\'app svuota subito l\'audio in coda e riascolta il nuovo dettaglio', output: 'Zero voci accavallate' }
+        ]
+      },
       formulas: [
         {
           title: 'Vantaggio di latenza percepita della Live API rispetto alla catena STT + LLM + TTS',

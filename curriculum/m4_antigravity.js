@@ -19,6 +19,42 @@ const m4 = {
         'La terza superficie è la riga di comando leggera <strong>Antigravity CLI</strong>, avviabile digitando <strong>agy</strong> direttamente nel terminale locale o in sessioni remote SSH. Oltre a eseguire compiti completi sul repository senza interfaccia grafica, offre comandi immediati di controllo operativo. Con <strong>/usage</strong> ogni utente visualizza l\'avanzamento in tempo reale delle finestre di quota a cinque ore e settimanali o il consumo Pay-As-You-Go. Il comando <strong>/credits</strong> permette invece ai soli titolari di account personali di gestire i crediti Google One supplementari.',
         'Chiude il quartetto l\'<strong>Antigravity Python SDK</strong>, pensato per affittare sessioni d\'agente via codice, esporre strumenti Python su misura e innescare verifiche o migrazioni direttamente dalle pipeline aziendali. Nella scelta della superficie va ricordata una regola importante sui profili di accesso. Mentre la Antigravity App, la CLI agy e le estensioni IDE supportano sia account personali sia domini <strong>Google Workspace</strong>, Team ed Enterprise con SSO, l\'IDE standalone è riservato ai soli account Google personali.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'DISEGNO ARCHITETTURALE',
+        title: 'Le quattro superfici Antigravity e il confine tra Account Personale e Aziendale',
+        caption: 'Quale strumento aprire e quali comandi di quota usare in base al tipo di account Google con cui accedi.',
+        bridge: {
+          label: 'Stesso motore multi-agente e stessa cartella .agents/',
+          detail: 'App, IDE, CLI agy e Python SDK condividono modelli, regole di repository e memoria procedurale.'
+        },
+        zones: [
+          {
+            icon: 'user',
+            tone: 'blue',
+            badge: 'ACCOUNT PERSONALE (@gmail.com)',
+            title: 'Piani Free, Plus, AI Pro e AI Ultra',
+            items: [
+              'Accesso completo a tutte e 4 le superfici incluso Antigravity IDE standalone basato su VS Code',
+              'Assistenza rapida in codice con Tab, Supercomplete, Tab-to-Jump e modifiche mirate Ctrl+I',
+              'Controllo finestre quota con /usage e acquisto crediti extra Google One con /credits'
+            ],
+            rule: 'Ideale per progetti individuali; non usare mai piani gratuiti consumer su dati aziendali riservati.'
+          },
+          {
+            icon: 'office',
+            tone: 'green',
+            badge: 'DOMINIO AZIENDALE WORKSPACE / GCP',
+            title: 'Team Standard/Premium, PAYG e Gemini Enterprise',
+            items: [
+              'Si lavora su Antigravity App con Auxiliary Pane, terminale CLI agy, Python SDK ed estensioni IDE ufficiali',
+              'Antigravity IDE standalone non è abilitato sui profili Workspace: si usa l\'estensione dentro VS Code o JetBrains',
+              'Monitoraggio quota individuale 5h/7g con /usage; budget e crediti governati dall\'admin in Gemini Admin Console'
+            ],
+            rule: 'Telemetria disattivata e protezione contrattuale dei dati aziendali fuori dall\'addestramento modelli.'
+          }
+        ]
+      },
       code: {
         title: 'Comandi rapidi di orientamento sulle superfici Antigravity',
         lines: [
@@ -55,6 +91,18 @@ const m4 = {
         'La modalità <strong>Orchestrator</strong> di Google Antigravity supera il dilemma separando in modo netto i ruoli tra <em>planner</em> ed <em>executor</em>. Nel ruolo di mente pianificatrice lavora un grande modello di ragionamento come <strong>Gemini Neon</strong> o <strong>Gemini Carbon</strong> sui piani Pro, Ultra, Team e Pay-As-You-Go, oppure <strong>Gemini Argon</strong> sulle installazioni aziendali <strong>Gemini Enterprise</strong>. Il pianificatore studia il contesto del repository, scompone il problema in tappe verificabili e fissa le decisioni architetturali.',
         'L\'attuazione operativa dei singoli passi passa invece a <strong>Gemini Helium</strong>, il modello rapido ad alta efficienza costruito per flussi di codifica ad alta frequenza e lavoro parallelo sui file. Qualora Helium non risultasse temporaneamente raggiungibile, Orchestrator ripiega in automatico su <strong>Gemini Hydrogen</strong> garantendo continuità operativa su tutti i piani. In ogni momento resta inoltre regolabile la profondità sui livelli di thinking <strong>Low</strong>, <strong>Medium</strong>, <strong>High</strong> ed <strong>Extra</strong> per i passaggi più delicati.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'La staffetta di Orchestrator: mente di frontiera e braccio veloce',
+        caption: 'Come Antigravity ottiene qualità architetturale massima risparmiando oltre metà della quota a cinque ore.',
+        nodes: [
+          { icon: 'brain', tone: 'blue', step: '1 · PIANIFICAZIONE', title: 'Planner Neon, Carbon o Argon', input: 'Richiesta multi-file + regole repository', action: 'Analizza dipendenze e rischi con thinking High o Extra fissando la sequenza esatta dei passi', output: 'Piano strutturato senza ambiguità' },
+          { icon: 'bolt', tone: 'green', step: '2 · ESECUZIONE RAPIDA', title: 'Executor Gemini Helium', input: 'Singoli task di codice dal piano', action: 'Modifica rapidamente i file, aggiorna importazioni e macina cicli di compilazione in parallelo', output: 'Patch applicate in pochi secondi' },
+          { icon: 'shield', tone: 'amber', step: '3 · CONTINUITÀ', title: 'Riserva automatica Hydrogen', input: 'Eventuale picco o saturazione rete', action: 'Subentra senza fermare il cantiere su qualunque piano mantenendo livelli di thinking regolabili', output: 'Zero blocchi operativi' },
+          { icon: 'check', tone: 'slate', step: '4 · COLLAUDO FINALE', title: 'Verifica del Planner sui test', input: 'Esito suite test e diff completati', action: 'Il modello pianificatore controlla la coerenza complessiva prima di chiudere l\'incarico', output: 'Codice certificato a quota minima' }
+        ]
+      },
       formulas: [
         {
           title: 'Risparmio di tempo e quota nel ciclo Orchestrator rispetto a un modello unico pesante',
@@ -92,6 +140,18 @@ const m4 = {
         'Lo sviluppo di servizi moderni richiede inoltre processi che rimangano attivi in sottofondo, come un server web locale o un osservatore di ricompilazione continua. Antigravity li governa tramite <strong>task daemon in background</strong> che sopravvivono alla fine del singolo comando. L\'agente avvia il demone senza restare fermo in attesa e senza sprecare token in controlli ripetitivi. Il motore di messaggistica reattiva risveglia infatti la sessione appena un task asincrono o un subagente termina il lavoro.',
         'Per impedire che piani progettuali e rapporti di collaudo spariscano lungo metri di messaggi scorrevoli, Antigravity raccoglie i documenti strutturati sotto forma di <strong>Artifacts verificabili</strong>. Un Artifact può essere un documento Markdown con diagrammi architetturali Mermaid o un widget HTML interattivo autocontenuto per l\'anteprima immediata. Può anche essere un segnalibro URL verso una pull request o un server locale attivo. Chi dirige il progetto esamina così un elaborato ordinato e aggiornabile anziché inseguire frammenti nella chat.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Squadra coordinata: subagenti, server daemon, Browser Subagent e Artifacts',
+        caption: 'Come Antigravity mantiene pulito il contesto principale e collauda davvero le pagine web come un utente.',
+        nodes: [
+          { icon: 'bot', tone: 'blue', step: '1 · INDAGINE PULITA', title: 'Subagenti research paralleli', input: 'Repository ampio e moduli multipli', action: 'Esplorano file e test in contesti isolati restituendo al coordinatore solo la sintesi utile', output: 'Chat principale leggera e lucida' },
+          { icon: 'cloud', tone: 'slate', step: '2 · SERVER VIVO', title: 'Task daemon in background', input: 'Comando dev server con IsDaemon', action: 'Mantiene attiva l\'app locale tra un turno e l\'altro con risveglio reattivo senza polling', output: 'Porta localhost pronta al test' },
+          { icon: 'check', tone: 'green', step: '3 · PROVA VISIVA', title: 'Collaudo Browser Subagent', input: 'URL locale renderizzato in JS', action: 'Apre il browser isolato, clicca pulsanti, compila form e controlla DOM e layout mobile', output: 'Bug visivi scovati prima del rilascio' },
+          { icon: 'doc', tone: 'amber', step: '4 · CONSEGNA', title: 'Artifacts strutturati', input: 'Piani, schemi Mermaid e widget HTML', action: 'Separa i documenti decisionali e le anteprime verificabili dal flusso dei messaggi', output: 'Revisione rapida nell\'Auxiliary Pane' }
+        ]
+      },
       code: {
         title: 'Orchestrazione coordinata di demone locale, Browser Subagent e Artifact di esito',
         lines: [
@@ -132,6 +192,18 @@ const m4 = {
         'Il terzo mattone sono gli <strong>Hooks</strong> configurati nel file <strong>hooks.json</strong>, veri cancelli deterministici agganciati agli eventi del ciclo di vita dell\'agente. Possono intervenire all\'avvio della sessione oppure immediatamente prima e dopo l\'invocazione di uno strumento specifico. Filtrando ad esempio le esecuzioni da terminale, uno script di hook blocca comandi distruttivi o avvia il linter appena viene salvato un file, senza mai dipendere dalla memoria probabilistica del modello.',
         'Completano l\'ecosistema di estensione i server <strong>Model Context Protocol</strong> dichiarati in <strong>mcp_config.json</strong> e i <strong>Plugins</strong> descritti da plugin.json. Lo standard aperto MCP connette l\'agente a database, tracker e servizi interni tramite canali locali stdio o remoti HTTPS con strumenti tipizzati. I Plugins confezionano infine in un solo pacchetto distribuibile Skills, Rules, configurazioni MCP e strumenti autenticati via OAuth verso Google Drive, Sheets, Docs, Gmail, Calendar, GitHub e Google Cloud.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'SCHEMA A STRATI',
+        title: 'L\'imbuto .agents/: memoria di squadra senza gonfiare il contesto',
+        caption: 'Come Antigravity separa regole permanenti, manuali caricati solo al bisogno e blocchi deterministici.',
+        layers: [
+          { icon: 'doc', tone: 'blue', tag: '1 · SEMPRE ATTIVE', title: 'Rules snelle (GEMINI.md e AGENTS.md)', detail: 'Massimo poche decine di righe su architettura, comandi di test ufficiali e divieti sui segreti.', meta: 'Lette a ogni turno' },
+          { icon: 'brain', tone: 'green', tag: '2 · PROGRESSIVE', title: 'Skills procedurali (SKILL.md)', detail: 'All\'avvio pesa solo l\'indice da 40 token; l\'intero manuale si apre solo se il compito lo richiede.', meta: 'Risparmio contesto 95%' },
+          { icon: 'shield', tone: 'red', tag: '3 · DETERMINISTICI', title: 'Hooks di ciclo (hooks.json)', detail: 'Script automatici PreToolUse e PostToolUse che bloccano comandi vietati e lanciano il linter.', meta: 'Infallibili al 100%' },
+          { icon: 'cloud', tone: 'amber', tag: '4 · CONNETTORI', title: 'Plugins OAuth e server MCP (mcp_config.json)', detail: 'Collegano in modo tipizzato e sicuro Google Workspace, GitHub, Google Cloud e database aziendali.', meta: 'Strumenti esterni' }
+        ]
+      },
       formulas: [
         {
           title: 'Risparmio di contesto grazie alla Progressive Disclosure sulle Skills',
@@ -176,6 +248,18 @@ const m4 = {
         'Se invece l\'obiettivo è già misurabile tramite una batteria di controlli ma richiede un lavoro lungo e profondo, entra in gioco il comando <strong>/goal</strong>. Con questa modalità l\'agente opera con tenacia supplementare e non si ferma finché tutti i requisiti e i test non risultano pienamente soddisfatti. Quando infine durante una sessione si corregge un errore sottile o si mette a punto un ambiente complesso, il comando <strong>/learn</strong> consolida la soluzione in una regola o Skill riutilizzabile.',
         'Tutta questa velocità poggia su due guardie di sicurezza irrinunciabili: il <strong>confine dei permessi</strong> e il <strong>collaudo automatico CI</strong>. Nelle impostazioni di progetto si attivano la <strong>Terminal Sandbox</strong> e politiche prudenti sui comandi come request-review o proceed-in-sandbox. Si bloccano inoltre scritture fuori dal workspace e navigazioni web verso domini non autorizzati. Nessun compito viene mai accettato sulla fiducia: chiude il cantiere soltanto il semaforo verde dell\'intera suite di test e dei controlli sui segreti.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'DIAGRAMMA DI FLUSSO',
+        title: 'Il ciclo di direzione ingegneristica: da /grill-me al semaforo verde CI',
+        caption: 'Nessuna riga di produzione viene toccata prima del piano approvato e nessun lavoro è finito senza test verdi.',
+        nodes: [
+          { icon: 'user', tone: 'amber', step: '1 · ALLINEAMENTO', title: 'Intervista /grill-me e /plan', input: 'Idea o specifica da NotebookLM', action: 'L\'agente fa emergere i casi dubbi e consegna in un Artifact la mappa dei file e dei test per il via libera', output: 'Piano firmato prima del codice' },
+          { icon: 'lock', tone: 'blue', step: '2 · RECINTO SICURO', title: 'Esecuzione in Terminal Sandbox', input: 'Comandi con proceed-in-sandbox', action: 'Opera confinato nella cartella di progetto con denylist attiva contro azioni distruttive o esterne', output: 'Macchina e segreti protetti' },
+          { icon: 'check', tone: 'green', step: '3 · VERIFICA OGGETTIVA', title: 'Tenacia /goal + suite CI e Browser', input: 'Codice modificato su più file', action: 'Esegue test unitari, controllo segreti e Browser Subagent correggendo finché tutto è verde', output: 'Zero regressioni silenziose' },
+          { icon: 'brain', tone: 'slate', step: '4 · CAPITALIZZAZIONE', title: 'Memoria permanente con /learn', input: 'Difetto risolto o setup complesso', action: 'Cristallizza la correzione in una nuova regola o Skill dentro .agents/ per tutto il team', output: 'Errore mai più ripetuto' }
+        ]
+      },
       code: {
         title: 'Protocollo in cinque mosse per dirigere una modifica critica senza regressioni',
         lines: [

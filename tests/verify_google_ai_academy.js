@@ -82,6 +82,7 @@ MODULES.forEach((m, mi) => {
     assert.ok(ch.table && ch.table.title && ch.table.headers.length >= 3 && ch.table.rows.length >= 3, `${ch.id}: tabella completa`);
     for (const r of ch.table.rows) assert.equal(r.length, ch.table.headers.length, `${ch.id}: colonne della tabella`);
     assert.ok(ch.choice && ch.choice.choice && ch.choice.alternative && ch.choice.why && ch.choice.tradeoff, `${ch.id}: scelta e prezzo`);
+    assert.ok(ch.diagram && ['flow', 'decision', 'compare', 'layers'].includes(ch.diagram.kind) && ch.diagram.badge && ch.diagram.title, `${ch.id}: diagramma visivo obbligatorio`);
     for (const f of ch.formulas || []) assert.ok(f.title && f.expr && f.example, `${ch.id}: formula completa`);
     if (ch.code) assert.ok(ch.code.title && Array.isArray(ch.code.lines) && ch.code.lines.length > 0, `${ch.id}: esempio tecnico completo`);
   }
@@ -92,8 +93,8 @@ MODULES.forEach((m, mi) => {
   assert.equal(m.checks, undefined, `${m.id}: nessuna domanda di verifica`);
   assert.equal(m.interview, undefined, `${m.id}: nessuna domanda da colloquio`);
   const w = countNetWords(m);
-  assert.ok(w >= 2600 && w <= 5500, `${m.id}: ${w} parole fuori dalla profondità richiesta`);
-  console.log(`  ✓ ${m.code} · ${m.title}: ${w} parole, ${m.chapters.length} capitoli`);
+  assert.ok(w >= 2600 && w <= 6800, `${m.id}: ${w} parole fuori dalla profondità richiesta`);
+  console.log(`  ✓ ${m.code} · ${m.title}: ${w} parole, ${m.chapters.length} capitoli, 5 diagrammi`);
 });
 assert.equal(totalChapters, 55, 'Attesi 55 capitoli totali');
 
@@ -270,12 +271,15 @@ for (const m of MODULES) {
     fe.click({ 'data-chap-idx': i });
     const h = fe.html();
     assert.ok(!/undefined|NaN/.test(h.replace(/<[^>]+>/g, ' ')), `${m.id} pagina ${i}: valori non definiti`);
-    if (i < m.chapters.length) assert.ok(h.includes('La scelta e il suo prezzo'), `${m.id} capitolo ${i + 1}: riquadro della scelta`);
+    if (i < m.chapters.length) {
+      assert.ok(h.includes('La scelta e il suo prezzo'), `${m.id} capitolo ${i + 1}: riquadro della scelta`);
+      assert.ok(h.includes('class="ac-diag"') && h.includes('<svg'), `${m.id} capitolo ${i + 1}: diagramma SVG renderizzato`);
+    }
   }
 }
 fe.click({ 'data-toggle-done': 'm2' });
 assert.equal(fe.nodes['global-progress-text'].textContent, '9%', 'Avanzamento globale aggiornato (1 di 11 = 9%)');
-console.log('✓ 3 schede verificate su tutti gli 11 moduli e 55 capitoli');
+console.log('✓ 3 schede e 55 diagrammi SVG verificati su tutti gli 11 moduli e 55 capitoli');
 
 console.log('\n=== 5. BACKEND GAS E PONTE PWA ===');
 const props = new Map();
@@ -387,7 +391,7 @@ console.log('✓ Backend GAS e PWA_Bridge.gs verificati');
       _assert.ok(maxW < 40, `${ch.id}: frase massima ${maxW} parole >= 40 (leggibilità mobile)`);
     }
   }
-  console.log('✓ Leggibilità mobile verificata (media <= 30 parole, max < 40 parole su tutti i 45 capitoli)');
+  console.log('✓ Leggibilità mobile verificata (media <= 30 parole, max < 40 parole su tutti i 55 capitoli)');
 })();
 
 console.log('\nTUTTI I CONTROLLI DELLA GOOGLE AI ECOSYSTEM ACADEMY v3.1 SUPERATI!');

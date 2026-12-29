@@ -20,6 +20,18 @@ const m11 = {
         'Quando il compito richiede più passaggi logici entrano in gioco tre architetture superiori. Il <strong>Prompt chaining</strong> spezza un lavoro complesso in prompt sequenziali con output intermedi ispezionabili, portando il controllo qualità a metà catena. Il <strong>Chain-of-Thought</strong> chiede al modello di esplicitare il ragionamento passo dopo passo prima del verdetto, rendendo verificabili calcoli e deduzioni. Lo schema <strong>ReAct</strong> alterna ragionamento e azioni esterne di ricerca o calcolo, costituendo il motore concettuale degli agenti.',
         'A valle del prompt agiscono i parametri di campionamento e sicurezza. La <strong>Temperature</strong> regola quanto nettamente il modello favorisce i token più probabili: abbassarla aumenta la coerenza tra risposte ripetute, ma non elimina mai un\'allucinazione causata da fatti assenti. Il parametro <strong>Top-P</strong> seleziona in modo adattivo il nucleo minimo di parole che raggiunge una probabilità cumulativa, a differenza del numero fisso di <strong>Top-K</strong>. Infine il tetto <strong>Max output tokens</strong> tronca a metà frase le risposte troppo lunghe, mentre i <strong>Safety settings</strong> fissano soglie di blocco per categoria di danno.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'SCALA DI INGEGNERIA OUTPUT',
+        title: 'Ordine economico obbligatorio per curare i difetti di un modello',
+        caption: 'Sali al gradino successivo solo quando il precedente non basta; non usare mai la temperatura per curare fatti mancanti.',
+        nodes: [
+          { icon: 'code', tone: 'green', step: '1 · MINUTI E ZERO INFRA', title: 'Prompt Engineering', input: 'Formato confuso o salti logici', action: 'Applica Role prompting, esempi Few-shot, Chain-of-Thought o Prompt chaining', output: 'Tono, schema e deduzioni stabili' },
+          { icon: 'db', tone: 'blue', step: '2 · FATTI AGGIORNATI', title: 'Grounding e RAG', input: 'Allucinazioni o knowledge cutoff', action: 'Ancora la risposta a dati first-party, third-party o Google Search', output: 'Fatti freschi e citazioni verificabili' },
+          { icon: 'brain', tone: 'amber', step: '3 · STILE PERSISTENTE', title: 'Prompt Tuning o Fine-Tuning', input: 'Gergo o formato ultra-specifico', action: 'Affina soft-prompt o pesi su esempi curati (mai per listini che cambiano)', output: 'Modello specializzato sul dominio' },
+          { icon: 'user', tone: 'red', step: '4 · PRESIDIO FINALE', title: 'Parametri, Safety e HITL', input: 'Pratica ad alto impatto reale', action: 'Calibra Max output tokens, Top-P, Safety settings e revisione umana', output: 'Decisione controllata prima dell\'effetto' }
+        ]
+      },
       formulas: [
         {
           title: 'Scala di costo e manutenzione delle leve di miglioramento dell\'output',
@@ -55,6 +67,18 @@ const m11 = {
         'Un errore frequente nei piloti è far provare lo strumento solo ad amministratori dotati di permessi completi, dimenticando di testare i confini di accesso reali prima dell\'apertura ai reparti. Sul fronte organizzativo occorre invece bilanciare la spinta <strong>Top-down</strong> della direzione, che fissa priorità, budget e regole d\'uso, con l\'energia <strong>Bottom-up</strong> dei team operativi che scoprono sul campo gli attriti quotidiani e diventano campioni interni di adozione.',
         'Infine, il valore va dimostrato con <strong>KPI di risultato aziendale</strong> fissati insieme a una linea di base prima del lancio: ore risparmiate per pratica, riduzione del costo per contatto, tasso di conversione o soddisfazione cliente. Contare solo il numero di prompt inviati o i punteggi su benchmark accademici pubblici misura l\'attività ma non il valore. Il calcolo del <strong>ROI</strong> deve sempre confrontare il beneficio totale con il costo totale di esercizio, inclusi preparazione dati, licenze, revisione umana e gestione del cambiamento.'
       ],
+      diagram: {
+        kind: 'flow',
+        badge: 'PERCORSO BUY-BEFORE-BUILD',
+        title: 'Dai sette passi di adozione Google Cloud al calcolo del ROI netto',
+        caption: 'Parti dal problema di business con baseline misurata e adotta sempre la soluzione pronta più semplice.',
+        nodes: [
+          { icon: 'check', tone: 'blue', step: 'PASSI 1–2 · VISIONE E DATI', title: 'Baseline e Readiness', input: 'Problema aziendale prioritario', action: 'Fissa KPI di risultato pre-lancio e verifica qualità dati, team e norme', output: 'Use case pronto o stop preventivo' },
+          { icon: 'office', tone: 'green', step: 'PASSO 3 · SELEZIONE', title: 'Scala Buy-before-Build', input: 'Requisiti business + vincoli tecnici', action: 'Valuta nell\'ordine: Ready-to-use → Grounded (Agent Search) → Tuned → Custom', output: 'Soluzione a minimo debito tecnico' },
+          { icon: 'shield', tone: 'amber', step: 'PASSI 4–5 · PILOTA SICURO', title: 'Utenti reali e governance', input: 'Reparto pilota con ACL normali', action: 'Testa i permessi non-admin sul campo e blinda IAM, SAIF e privacy', output: 'Evidenza verificata per scalare' },
+          { icon: 'bolt', tone: 'slate', step: 'PASSI 6–7 · SCALA E ROI', title: 'Adozione e misura valore', input: 'Guida Top-down + campioni Bottom-up', action: 'Integra nei processi core, accompagna le persone e misura KPI contro costi totali', output: 'ROI sostenibile e controllo drift' }
+        ]
+      },
       formulas: [
         {
           title: 'ROI netto di un\'iniziativa Gen AI su base annua',
@@ -102,6 +126,19 @@ const m11 = {
         'Per dare alle imprese un metodo organico, Google ha pubblicato il <strong>Secure AI Framework (SAIF)</strong>, un quadro volontario in <strong>sei elementi cardine</strong>. I primi tre chiedono di estendere solide fondamenta di sicurezza cloud, ampliare rilevamento e risposta alle minacce AI e automatizzare le difese. Gli altri tre impongono di armonizzare i controlli di piattaforma, adattare le difese tramite <em>red teaming</em> continuo e contestualizzare i rischi AI nei processi di business.',
         'Su Google Cloud l\'attuazione di SAIF poggia su un modello di <strong>responsabilità condivisa</strong>: Google blinda l\'infrastruttura fisica e la cifratura predefinita, mentre il cliente governa identità, dati e uso accettabile. Ricorda che la cifratura automatica non protegge mai un dato da chi ha ricevuto un permesso IAM eccessivo. Gli strumenti operativi lavorano in squadra: infrastruttura <em>secure-by-design</em>, <strong>IAM</strong> a privilegio minimo, <strong>Security Command Center</strong> per rilevare vulnerabilità di postura su tutta l\'organizzazione come bucket pubblici esposti, <strong>Model Armor</strong> sui prompt e monitoraggio continuo dei carichi.'
       ],
+      diagram: {
+        kind: 'layers',
+        badge: 'SCUDO SAIF END-TO-END',
+        title: 'Protezione delle cinque fasi del ciclo ML secondo il Secure AI Framework',
+        caption: 'Un attaccante colpisce sempre l\'anello più debole: la sola cifratura automatica non sostituisce mai IAM e ACL.',
+        layers: [
+          { icon: 'db', tone: 'amber', tag: '1 · INGESTIONE DATI', title: 'Difesa contro il Data Poisoning', detail: 'Controllo di provenienza delle fonti, filtro anomalie e versioning dei dataset prima del training.', meta: 'Integrità a monte' },
+          { icon: 'lock', tone: 'blue', tag: '2 · GROUNDING E RAG', title: 'Filtri ACL sull\'utente interrogante', detail: 'L\'indice documentale restituisce solo brani che lo specifico dipendente ha il permesso di leggere.', meta: 'Zero fughe interne' },
+          { icon: 'shield', tone: 'red', tag: '3 · INFERENZA E AGENTI', title: 'Model Armor e Red Teaming continuo', detail: 'Blocca Evasion, Prompt injection e jailbreak in tempo reale su input utente e documenti esterni.', meta: 'Difesa attiva' },
+          { icon: 'alert', tone: 'green', tag: '4 · POSTURA CLOUD', title: 'Security Command Center e IAM minimo', detail: 'Intercetta bucket pubblici o errori di configurazione nell\'organizzazione e restringe i permessi.', meta: 'Responsabilità cliente' },
+          { icon: 'check', tone: 'slate', tag: '5 · ESERCIZIO CONTINUO', title: 'Cloud Audit Logs e monitoraggio carichi', detail: 'Automatizza rilevamento minacce e allinea i controlli tecnici al rischio reale di business.', meta: '6 pilastri SAIF' }
+        ]
+      },
       table: {
         title: 'Mappa delle minacce AI, fase colpita e presidio Google Cloud secondo SAIF',
         headers: ['Minaccia o vulnerabilità', 'Fase del ciclo ML colpita', 'Perché il controllo classico fallisce', 'Presidio efficace su Google Cloud'],
@@ -130,6 +167,51 @@ const m11 = {
         'Anche <strong>Trasparenza</strong> e <strong>Spiegabilità</strong> rispondono a due domande diverse. La trasparenza opera a livello di sistema: dichiarare apertamente all\'utente che sta interagendo con un\'intelligenza artificiale e documentare limiti e scopo del modello tramite <em>Model Cards</em>. La spiegabilità riguarda invece il singolo verdetto tramite <em>feature attributions</em> calcolate sul modello stesso. Una giustificazione scritta a posteriori da un LLM può infatti suonare fluida senza riflettere davvero ciò che ha guidato la decisione.',
         'Infine, l\'<strong>Equità (Fairness)</strong> contro i <em>bias</em> non si dimostra mai guardando solo l\'accuratezza media globale o cancellando la colonna del genere o della regione, perché restano variabili proxy correlate. L\'unica prova valida consiste nel <strong>misurare tassi di errore ed esiti separatamente per ciascun sottogruppo</strong>. Sui contenuti multimediali generati, la filigrana impercettibile <strong>SynthID</strong> tutela la tracciabilità dell\'origine artificiale, mentre sulle decisioni ad alto impatto per le persone resta obbligatorio il presidio <strong>Human-in-the-Loop</strong> graduato per rischio prima che l\'esito produca effetti.'
       ],
+      diagram: {
+        kind: 'compare',
+        badge: 'ARCHITETTURA RESPONSIBLE AI',
+        title: 'Privacy differenziata, Equità per sottogruppi e Accountability umana',
+        caption: 'Come scegliere tra trasformazione irreversibile e token reversibili, garantendo equità verificata e controllo umano.',
+        bridge: { label: 'REGOLA D\'ORO DI ACCOUNTABILITY', detail: 'L\'azienda resta sempre responsabile delle decisioni: nessun prompt con PII va in chat consumer e l\'umano firma i casi critici.' },
+        zones: [
+          {
+            icon: 'lock',
+            tone: 'red',
+            badge: 'IRREVERSIBILE · STUDIO E TEST',
+            title: 'Anonimizzazione completa',
+            items: [
+              'Spezza per sempre ogni legame con l\'individuo',
+              'Offusca anche quasi-identificatori (CAP, nascita, ruolo)',
+              'Scelta obbligata per dataset esportati in ambienti di test'
+            ],
+            rule: 'Rimuovere solo nome e cognome lascia l\'utente re-identificabile.'
+          },
+          {
+            icon: 'shield',
+            tone: 'blue',
+            badge: 'REVERSIBILE · FLUSSI VIVI',
+            title: 'Pseudonimizzazione con chiave separata',
+            items: [
+              'Sostituisce le PII con codici ricollegabili via chiave protetta',
+              'Permette di riassociare l\'esito al cliente a fine lavorazione',
+              'Resta a tutti gli effetti dato personale soggetto al GDPR'
+            ],
+            rule: 'Custodisci la tabella di raccordo in un caveau IAM distinto.'
+          },
+          {
+            icon: 'user',
+            tone: 'green',
+            badge: 'FAIRNESS · SYNTHID · HITL',
+            title: 'Equità, trasparenza e controllo',
+            items: [
+              'Misura gli errori su ogni singolo sottogruppo, mai solo la media',
+              'Usa feature attributions o citazioni (non scuse scritte dopo)',
+              'Applica Model Cards, SynthID sui media e approvazione HITL'
+            ],
+            rule: 'Togliere una colonna non cancella le variabili proxy.'
+          }
+        ]
+      },
       table: {
         title: 'Le cinque dimensioni della Responsible AI e come verificarle concretamente',
         headers: ['Dimensione', 'Domanda di controllo per il leader', 'Evidenza concreta richiesta', 'Falsa sicurezza da respingere'],
@@ -157,6 +239,19 @@ const m11 = {
         'La dinamica delle domande segue uno schema costante: tre righe descrivono un\'azienda, un obiettivo concreto e un <strong>vincolo dominante</strong> come rapidità di avvio, freschezza dei dati, riservatezza, assenza di sviluppatori ML o controllo dei costi. I tre distrattori sbagliati raramente citano tecnologie inesistenti: propongono quasi sempre prodotti o tecniche reali di Google Cloud applicati però al problema sbagliato o con uno sforzo ingegneristico sproporzionato.',
         'Per superare la prova al primo tentativo occorre allenare il riflesso sulle <strong>trappole classiche</strong>. Se i fatti aziendali cambiano ogni settimana, il fine-tuning è sempre la risposta errata e vince il Grounding con RAG. Se il modello inventa fatti mancanti, abbassare la temperatura non serve. Se un prodotto pronto come Gemini for Workspace, Gemini Enterprise o Agent Search copre già il bisogno, avviare uno sviluppo custom o addestrare un modello da zero è un distrattore. E nelle decisioni ad alto impatto, qualunque opzione che elimini la revisione umana in nome della velocità va scartata.'
       ],
+      diagram: {
+        kind: 'decision',
+        badge: 'METODO D\'ESAME IN 90 SECONDI',
+        title: 'Filtro anti-trappola per risolvere uno scenario Generative AI Leader',
+        caption: 'Cerchia il vincolo dominante nel testo e scarta subito le opzioni sproporzionate o i falsi rimedi.',
+        gates: [
+          { question: 'I fatti aziendali cambiano spesso oppure il modello allucina dati mancanti?', yesTarget: 'Scegli Grounding / RAG su Data Store', yesDetail: 'Scarta sempre Fine-Tuning periodico e Temperature zero: la freschezza richiede fonti collegate.', noLabel: 'Cerca il prodotto pronto → bivio 2' },
+          { question: 'Serve ricerca interna per dipendenti, ricerca per clienti esterni o lettura moduli PDF?', yesTarget: 'Applica Buy-before-Build gestito', yesDetail: 'Dipendenti su SharePoint/Jira = Gemini Enterprise; sito clienti = Agent Search; fatture = Document AI.', noLabel: 'Scenario contact center → bivio 3' },
+          { question: 'Lo scenario chiede di supportare l\'operatore umano dal vivo durante la chiamata?', yesTarget: 'Seleziona Agent Assist', yesDetail: 'Conversational Agents parla col cliente prima; Conversational Insights analizza a posteriori.', noLabel: 'Vincolo team senza ML o server fisici → bivio 4' },
+          { question: 'Dati proprietari etichettati senza ingegneri ML, oppure obbligo di esecuzione in sede?', yesTarget: 'Agent Platform AutoML o Gemma / Distributed Cloud', yesDetail: 'Zero codice ML = AutoML; pesi aperti scaricabili = Gemma; Gemini nel tuo data center = Distributed Cloud.', noLabel: 'Decisione critica su salute, credito o diritti' }
+        ],
+        fallback: { title: 'Imponi sempre Human-in-the-Loop preventivo', detail: 'Elimina qualsiasi distrattore che sostituisce la conferma umana su decisioni ad alto rischio con i soli Safety settings.' }
+      },
       formulas: [
         {
           title: 'Ripartizione strategica dello studio e bussola del tempo in esame',
